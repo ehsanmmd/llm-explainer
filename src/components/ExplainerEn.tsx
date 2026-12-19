@@ -10,6 +10,7 @@ import { OrderDemo } from "@/components/OrderDemo";
 import { ParametersDemo } from "@/components/ParametersDemo";
 import { PipelineTrace } from "@/components/PipelineTrace";
 import { QkvDemo } from "@/components/QkvDemo";
+import { SectionFeedback } from "@/components/SectionFeedback";
 import { TokenizerDemo } from "@/components/TokenizerDemo";
 import { TrainingPullDemo } from "@/components/TrainingPullDemo";
 import { TrainingStepDemo } from "@/components/TrainingStepDemo";
@@ -223,6 +224,8 @@ export function ExplainerEn() {
       </BridgeQuestion>
 
       {/* 2. IDs */}
+      <SectionFeedback sectionId="tokens" lang="en" />
+
       <SectionHeading id="ids">
         2. Why the ID itself is useless for math
       </SectionHeading>
@@ -270,6 +273,8 @@ export function ExplainerEn() {
       </Card>
 
       {/* 3. Embeddings */}
+      <SectionFeedback sectionId="ids" lang="en" />
+
       <SectionHeading id="embedding">
         3. The fix: the ID is just an address, the row’s content is a vector
       </SectionHeading>
@@ -365,6 +370,8 @@ export function ExplainerEn() {
       </BridgeQuestion>
 
       {/* 4. Distributional semantics */}
+      <SectionFeedback sectionId="embedding" lang="en" />
+
       <SectionHeading id="distributional">
         4. Why these embeddings are so cool in the first place
       </SectionHeading>
@@ -393,6 +400,8 @@ export function ExplainerEn() {
       </Aside>
 
       {/* 5. Contextual embeddings */}
+      <SectionFeedback sectionId="distributional" lang="en" />
+
       <SectionHeading id="contextual">
         5. But this isn’t just word embeddings
       </SectionHeading>
@@ -433,6 +442,8 @@ export function ExplainerEn() {
       </BridgeQuestion>
 
       {/* 6. Attention */}
+      <SectionFeedback sectionId="contextual" lang="en" />
+
       <SectionHeading id="attention">6. What’s Attention?</SectionHeading>
       <Lead>Take this sentence:</Lead>
       <div className="mt-5">
@@ -450,6 +461,8 @@ export function ExplainerEn() {
       <PartDivider part={PARTS.en[1]} lang="en" />
 
       {/* 7. QKV */}
+      <SectionFeedback sectionId="attention" lang="en" />
+
       <SectionHeading id="qkv">
         7. Behind the scenes of Attention: Query, Key, and Value
       </SectionHeading>
@@ -532,6 +545,8 @@ export function ExplainerEn() {
       </BridgeQuestion>
 
       {/* 8. Position */}
+      <SectionFeedback sectionId="qkv" lang="en" />
+
       <SectionHeading id="position">
         8. Why the model needs position info
       </SectionHeading>
@@ -607,6 +622,8 @@ export function ExplainerEn() {
       </Recap>
 
       {/* 9. MLP */}
+      <SectionFeedback sectionId="position" lang="en" />
+
       <SectionHeading id="mlp">
         9. What does the Feed-Forward Network (MLP) do?
       </SectionHeading>
@@ -704,6 +721,8 @@ export function ExplainerEn() {
       </BridgeQuestion>
 
       {/* 10. Transformer */}
+      <SectionFeedback sectionId="mlp" lang="en" />
+
       <SectionHeading id="transformer">
         10. Putting the pieces together: the Transformer architecture
       </SectionHeading>
@@ -841,6 +860,8 @@ export function ExplainerEn() {
       </BridgeQuestion>
 
       {/* 11. Training */}
+      <SectionFeedback sectionId="transformer" lang="en" />
+
       <SectionHeading id="training">
         11. So what happens during Training?
       </SectionHeading>
@@ -929,6 +950,8 @@ export function ExplainerEn() {
       </Recap>
 
       {/* 12. Learns */}
+      <SectionFeedback sectionId="training" lang="en" />
+
       <SectionHeading id="learns">
         12. The model really does learn “the next word”
       </SectionHeading>
@@ -985,6 +1008,8 @@ export function ExplainerEn() {
       </Recap>
 
       {/* 13. Parameters */}
+      <SectionFeedback sectionId="learns" lang="en" />
+
       <SectionHeading id="parameters">
         13. What are Parameters?
       </SectionHeading>
@@ -1064,6 +1089,8 @@ export function ExplainerEn() {
       </BridgeQuestion>
 
       {/* 14. Pipeline */}
+      <SectionFeedback sectionId="parameters" lang="en" />
+
       <SectionHeading id="pipeline">
         14. A nice mental picture of the whole thing
       </SectionHeading>
@@ -1093,6 +1120,8 @@ export function ExplainerEn() {
       </Recap>
 
       {/* 15. Knowledge */}
+      <SectionFeedback sectionId="pipeline" lang="en" />
+
       <SectionHeading id="knowledge">
         15. Where does “knowledge” live in an LLM?
       </SectionHeading>
@@ -1163,6 +1192,8 @@ export function ExplainerEn() {
       </Recap>
 
       {/* 16. Context window */}
+      <SectionFeedback sectionId="knowledge" lang="en" />
+
       <SectionHeading id="context-window">
         16. What’s a Context Window?
       </SectionHeading>
@@ -1231,6 +1262,8 @@ export function ExplainerEn() {
       </Recap>
 
       {/* 17. Meaning */}
+      <SectionFeedback sectionId="context-window" lang="en" />
+
       <SectionHeading id="understanding">
         17. Where does the model “understand” meaning?
       </SectionHeading>
@@ -1311,6 +1344,8 @@ export function ExplainerEn() {
       </Recap>
 
       {/* Summary */}
+      <SectionFeedback sectionId="understanding" lang="en" />
+
       <SectionHeading id="summary">
         If we had to sum up the whole thing in 6 concepts
       </SectionHeading>

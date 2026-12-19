@@ -20,6 +20,7 @@ Built with Next.js (App Router), React, TypeScript, and Tailwind CSS. Vazirmatn 
 - Parameter memory calculator with model-size presets and precision choices
 - 9-step pipeline walkthrough from text to next-token probabilities
 - Context window demo and a collapsible 23-term glossary
+- Per-section “Helpful / Not helpful” buttons with anonymous vote counts
 - Light/dark theme, sticky desktop TOC, mobile drawer navigation, and a reading progress bar
 - Persian (RTL) and English (LTR) versions with a language switcher that preserves the current section
 - Accessible controls and live regions, reduced-motion support
@@ -49,6 +50,15 @@ pnpm start
 ## Deployment
 
 The project is a standard Next.js app and can be deployed to Vercel or any Node.js host. Import the repository and use the default build settings; no extra configuration is required.
+
+### Feedback storage
+
+The “Helpful / Not helpful” buttons send an anonymous vote (section, language, and up/down only) to `POST /api/feedback`.
+
+- **Local / self-hosted Node:** votes are counted in `.data/feedback.json` (gitignored).
+- **Vercel / serverless:** connect an Upstash Redis database (for example from the Vercel Marketplace) and set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Votes are stored as fields in the `llm-explainer:feedback` hash (for example `fa:attention:up`).
+
+You can view the aggregated counts at `/feedback` (Persian) or `/en/feedback` (English). Those pages are marked `noindex`.
 
 ## License
 

@@ -10,6 +10,7 @@ import { OrderDemo } from "@/components/OrderDemo";
 import { ParametersDemo } from "@/components/ParametersDemo";
 import { PipelineTrace } from "@/components/PipelineTrace";
 import { QkvDemo } from "@/components/QkvDemo";
+import { SectionFeedback } from "@/components/SectionFeedback";
 import { TokenizerDemo } from "@/components/TokenizerDemo";
 import { TrainingPullDemo } from "@/components/TrainingPullDemo";
 import { TrainingStepDemo } from "@/components/TrainingStepDemo";
@@ -222,6 +223,8 @@ export function ExplainerFa() {
         </BridgeQuestion>
 
         {/* 2. IDs */}
+        <SectionFeedback sectionId="tokens" lang="fa" />
+
         <SectionHeading id="ids">
           ۲. چرا خود ID به درد محاسبه نمی خوره؟
         </SectionHeading>
@@ -267,6 +270,8 @@ export function ExplainerFa() {
         </Card>
 
         {/* 3. Embeddings */}
+        <SectionFeedback sectionId="ids" lang="fa" />
+
         <SectionHeading id="embedding">
           ۳. راه حل: ID فقط آدرسه، محتوای ردیف یه Vector ه
         </SectionHeading>
@@ -356,6 +361,8 @@ export function ExplainerFa() {
         </BridgeQuestion>
 
         {/* 4. Distributional semantics */}
+        <SectionFeedback sectionId="embedding" lang="fa" />
+
         <SectionHeading id="distributional">
           ۴. چرا این embeddingها اصلاً این قدر جالبن؟
         </SectionHeading>
@@ -384,6 +391,8 @@ export function ExplainerFa() {
         </Aside>
 
         {/* 5. Contextual embeddings */}
+        <SectionFeedback sectionId="distributional" lang="fa" />
+
         <SectionHeading id="contextual">
           ۵. ولی این فقط Word Embedding نیست
         </SectionHeading>
@@ -422,6 +431,8 @@ export function ExplainerFa() {
         </BridgeQuestion>
 
         {/* 6. Attention */}
+        <SectionFeedback sectionId="contextual" lang="fa" />
+
         <SectionHeading id="attention">۶. Attention چیه؟</SectionHeading>
         <Lead>این جمله رو در نظر بگیر:</Lead>
         <div className="mt-5">
@@ -438,6 +449,8 @@ export function ExplainerFa() {
         <PartDivider part={PARTS.fa[1]} lang="fa" />
 
         {/* 7. QKV */}
+        <SectionFeedback sectionId="attention" lang="fa" />
+
         <SectionHeading id="qkv">
           ۷. پشت صحنهٔ Attention: Query، Key و Value
         </SectionHeading>
@@ -514,6 +527,8 @@ export function ExplainerFa() {
         </BridgeQuestion>
 
         {/* 8. Position */}
+        <SectionFeedback sectionId="qkv" lang="fa" />
+
         <SectionHeading id="position">
           ۸. چرا مدل به اطلاعات موقعیت نیاز داره؟
         </SectionHeading>
@@ -586,6 +601,8 @@ export function ExplainerFa() {
         </Recap>
 
         {/* 9. MLP */}
+        <SectionFeedback sectionId="position" lang="fa" />
+
         <SectionHeading id="mlp">
           ۹. Feed-Forward Network (MLP) چیکار می کنه؟
         </SectionHeading>
@@ -681,6 +698,8 @@ export function ExplainerFa() {
         </BridgeQuestion>
 
         {/* 10. Transformer */}
+        <SectionFeedback sectionId="mlp" lang="fa" />
+
         <SectionHeading id="transformer">
           ۱۰. کنار هم گذاشتن تکه ها: معماری Transformer
         </SectionHeading>
@@ -813,6 +832,8 @@ export function ExplainerFa() {
         </BridgeQuestion>
 
         {/* 11. Training */}
+        <SectionFeedback sectionId="transformer" lang="fa" />
+
         <SectionHeading id="training">
           ۱۱. حالا موقع Training چه اتفاقی می افته؟
         </SectionHeading>
@@ -898,6 +919,8 @@ export function ExplainerFa() {
         </Recap>
 
         {/* 12. Learns */}
+        <SectionFeedback sectionId="training" lang="fa" />
+
         <SectionHeading id="learns">
           ۱۲. مدل واقعاً «کلمهٔ بعدی» رو یاد می گیره
         </SectionHeading>
@@ -952,6 +975,8 @@ export function ExplainerFa() {
         </Recap>
 
         {/* 13. Parameters */}
+        <SectionFeedback sectionId="learns" lang="fa" />
+
         <SectionHeading id="parameters">۱۳. Parameters چیه؟</SectionHeading>
         <Lead>
           وقتی می گیم یه مدل X میلیارد parameter داره، یعنی تو کل شبکه اش X
@@ -1026,6 +1051,8 @@ export function ExplainerFa() {
         </BridgeQuestion>
 
         {/* 14. Pipeline */}
+        <SectionFeedback sectionId="parameters" lang="fa" />
+
         <SectionHeading id="pipeline">
           ۱۴. یه تصویر ذهنی خوب از کل ماجرا
         </SectionHeading>
@@ -1054,6 +1081,8 @@ export function ExplainerFa() {
         </Recap>
 
         {/* 15. Knowledge */}
+        <SectionFeedback sectionId="pipeline" lang="fa" />
+
         <SectionHeading id="knowledge">
           ۱۵. «دانش» تو یه LLM کجاست؟
         </SectionHeading>
@@ -1127,6 +1156,8 @@ export function ExplainerFa() {
         </Recap>
 
         {/* 16. Context window */}
+        <SectionFeedback sectionId="knowledge" lang="fa" />
+
         <SectionHeading id="context-window">
           ۱۶. Context Window چیه؟
         </SectionHeading>
@@ -1193,6 +1224,8 @@ export function ExplainerFa() {
         </Recap>
 
         {/* 17. Meaning */}
+        <SectionFeedback sectionId="context-window" lang="fa" />
+
         <SectionHeading id="understanding">
           ۱۷. مدل از کجا «معنی» رو می فهمه؟
         </SectionHeading>
@@ -1270,6 +1303,8 @@ export function ExplainerFa() {
         </Recap>
 
         {/* Summary */}
+        <SectionFeedback sectionId="understanding" lang="fa" />
+
         <SectionHeading id="summary">
           اگه بخوایم کل موضوع رو تو ۶ مفهوم خلاصه کنیم
         </SectionHeading>

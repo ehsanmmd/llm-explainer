@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useReaderProgress } from "@/hooks/useReaderProgress";
 import type { Lang } from "@/lib/format";
@@ -9,10 +9,17 @@ import { TocList } from "./TocList";
 
 export function SiteHeader({ lang }: { lang: Lang }) {
   const router = useRouter();
+  const pathname = usePathname();
   const { active, progress } = useReaderProgress();
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const isFa = lang === "fa";
+  const homeHref =
+    (isFa ? pathname === "/" : pathname === "/en")
+      ? "#intro"
+      : isFa
+        ? "/#intro"
+        : "/en#intro";
 
   const copy = {
     brand: isFa ? "توکن چیه؟" : "What’s a Token?",
@@ -56,7 +63,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
     <header className="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur-md">
       <div className="relative mx-auto flex h-14 max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a
-          href="#intro"
+          href={homeHref}
           className="group flex items-center gap-2.5"
           aria-label={copy.brandAria}
         >
