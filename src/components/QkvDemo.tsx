@@ -67,12 +67,21 @@ export function QkvDemo({ lang }: { lang: Lang }) {
       <div aria-live="polite" className="mt-4 flex flex-col gap-3">
         <div className="rounded-xl border border-border bg-surface-2 p-3.5">
           <p className="text-[0.76rem] font-bold text-accent">
-            {isFa ? "۱. Query — «" : "1. Query — what does “"}
+            {isFa
+              ? "۱. Query — «"
+              : "1. Query — what does “"}
             <span dir="ltr">{queryToken.text}</span>
-            {isFa ? "» چی لازم داره؟" : "” need?"}
+            {isFa
+              ? "» به زبان آدمی چی لازم داره؟"
+              : "” need, in plain English?"}
           </p>
           <p className="mt-1.5 text-[0.88rem] leading-loose text-ink">
             {queryToken.query[lang]}
+          </p>
+          <p className="mt-2 rounded-lg bg-surface px-3 py-2 text-[0.78rem] leading-loose text-muted">
+            {isFa
+              ? "این جمله‌ها رو ما آدم‌ها برای فهم راحت‌تر نوشتیم؛ مدل واقعاً برچسبی مثل «صفت» یا «ضمیر» نداره. Query و Key در واقع فقط بردارهای عددیان و مدل در training یاد گرفته کدوم الگوها رو برجسته کنه — ما این رفتار رو به زبان آدمی این‌طور توصیف می‌کنیم."
+              : "These sentences are our human-friendly descriptions; the model doesn’t actually have labels like “adjective” or “pronoun.” Query and Key are really just numeric vectors, and the model learned during training which patterns to highlight — we’re just describing that behavior in plain English."}
           </p>
         </div>
 
