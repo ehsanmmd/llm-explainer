@@ -80,7 +80,7 @@ export function QkvDemo({ lang }: { lang: Lang }) {
           </p>
           <p className="mt-2 rounded-lg bg-surface px-3 py-2 text-[0.78rem] leading-loose text-muted">
             {isFa
-              ? "این جمله‌ها رو ما آدم‌ها برای فهم راحت‌تر نوشتیم؛ مدل واقعاً برچسبی مثل «صفت» یا «ضمیر» نداره. Query و Key در واقع فقط بردارهای عددیان و مدل در training یاد گرفته کدوم الگوها رو برجسته کنه — ما این رفتار رو به زبان آدمی این‌طور توصیف می‌کنیم."
+              ? "این جمله‌ها رو ما آدم‌ها برای فهم راحت‌تر نوشتیم؛ مدل واقعاً برچسبی مثل «صفت» یا «ضمیر» نداره. Query و Key در واقع فقط بردارهای عددی‌اند و مدل در training یاد گرفته کدوم الگوها رو برجسته کنه — ما این رفتار رو به زبان آدمی این‌طور توصیف می‌کنیم."
               : "These sentences are our human-friendly descriptions; the model doesn’t actually have labels like “adjective” or “pronoun.” Query and Key are really just numeric vectors, and the model learned during training which patterns to highlight — we’re just describing that behavior in plain English."}
           </p>
         </div>
