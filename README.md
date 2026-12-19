@@ -13,7 +13,7 @@ Built with Next.js (App Router), React, TypeScript, and Tailwind CSS. Vazirmatn 
 - A real tokenizer demo powered by `gpt-tokenizer` (`o200k_base`), lazy-loaded in the browser
 - Persian/English token comparison with real token counts
 - Interactive embedding explorer with clickable points, Euclidean distance, and per-word vector dimensions
-- Contextual embedding (`bank`) gauge that shifts as context words are toggled on and off
+- Contextual embedding (`mouse`) demo that shifts as surrounding words are toggled on and off
 - Attention explorer and a step-by-step Query/Key/Value demo
 - Positional information, feed-forward network, and transformer block demos
 - Training loop with loss, gradient, and learning-rate controls

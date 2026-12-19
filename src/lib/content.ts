@@ -536,57 +536,61 @@ export const EMBED_WORDS: Record<string, number[]> = {
   banana: [0.1, 0.9, 0.2, 0.8, 0.1],
 };
 
-export type BankContextWord = { word: string; weight: number };
-export type BankSentence = {
-  id: "finance" | "river";
-  text: string;
+export type ContextWord = { word: string; weight: number };
+export type ContextSentence = {
+  id: "animal" | "computer";
+  emoji: string;
   meaning: string;
-  pole: "finance" | "river";
-  context: BankContextWord[];
+  text: string;
+  context: ContextWord[];
 };
 
-export const BANK_SENTENCES: Record<Lang, readonly BankSentence[]> = {
+export const CONTEXT_SENTENCES: Record<Lang, readonly ContextSentence[]> = {
   fa: [
     {
-      id: "finance",
-      text: "I went to the bank to deposit money.",
-      meaning: "💰 نهاد مالی (بانک)",
-      pole: "finance",
+      id: "animal",
+      emoji: "🐭",
+      meaning: "موشِ حیوان",
+      text: "The mouse hid in its hole when the cat came home.",
       context: [
-        { word: "deposit", weight: 60 },
-        { word: "money", weight: 40 },
+        { word: "hid", weight: 25 },
+        { word: "hole", weight: 35 },
+        { word: "cat", weight: 40 },
       ],
     },
     {
-      id: "river",
-      text: "I sat on the bank of the river.",
-      meaning: "🏞️ کنار رودخانه",
-      pole: "river",
+      id: "computer",
+      emoji: "🖱️",
+      meaning: "ماوسِ کامپیوتر",
+      text: "Click the mouse button to open the menu.",
       context: [
-        { word: "river", weight: 65 },
-        { word: "sat", weight: 35 },
+        { word: "click", weight: 35 },
+        { word: "button", weight: 40 },
+        { word: "menu", weight: 25 },
       ],
     },
   ],
   en: [
     {
-      id: "finance",
-      text: "I went to the bank to deposit money.",
-      meaning: "💰 Financial institution (bank)",
-      pole: "finance",
+      id: "animal",
+      emoji: "🐭",
+      meaning: "animal mouse",
+      text: "The mouse hid in its hole when the cat came home.",
       context: [
-        { word: "deposit", weight: 60 },
-        { word: "money", weight: 40 },
+        { word: "hid", weight: 25 },
+        { word: "hole", weight: 35 },
+        { word: "cat", weight: 40 },
       ],
     },
     {
-      id: "river",
-      text: "I sat on the bank of the river.",
-      meaning: "🏞️ Riverbank",
-      pole: "river",
+      id: "computer",
+      emoji: "🖱️",
+      meaning: "computer mouse",
+      text: "Click the mouse button to open the menu.",
       context: [
-        { word: "river", weight: 65 },
-        { word: "sat", weight: 35 },
+        { word: "click", weight: 35 },
+        { word: "button", weight: 40 },
+        { word: "menu", weight: 25 },
       ],
     },
   ],

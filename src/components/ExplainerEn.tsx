@@ -1,5 +1,5 @@
 import { AttentionDemo } from "@/components/AttentionDemo";
-import { BankDemo } from "@/components/BankDemo";
+import { ContextDemo } from "@/components/ContextDemo";
 import { CompareDemo } from "@/components/CompareDemo";
 import { ContextWindowDemo } from "@/components/ContextWindowDemo";
 import { EmbeddingScatter } from "@/components/EmbeddingScatter";
@@ -404,12 +404,12 @@ export function ExplainerEn() {
       </Lead>
 
       <div className="mt-5">
-        <BankDemo lang="en" />
+        <ContextDemo lang="en" />
       </div>
 
       <Note className="mt-4">
-        The initial embedding of the word <InlineCode>bank</InlineCode> is the
-        same in both sentences. But the model has to be able to build a
+        The initial embedding of the word <InlineCode>mouse</InlineCode> is
+        the same in both sentences. But the model has to be able to build a
         different vector for each sentence based on the surrounding words (the
         context). That’s exactly what{" "}
         <strong className="font-bold text-ink">Attention</strong> does.
@@ -421,8 +421,8 @@ export function ExplainerEn() {
         starts out as the embedding, but after each processing step (like
         Attention) it gets updated and gathers more info from the surrounding
         words. For example, after Attention, the representation of{" "}
-        <InlineCode>bank</InlineCode> moves closer to “financial bank” in the
-        first sentence and closer to “riverbank” in the second.
+        <InlineCode>mouse</InlineCode> moves closer to “animal mouse” in the
+        first sentence and closer to “computer mouse” in the second.
       </Aside>
 
       <BridgeQuestion>
@@ -1243,9 +1243,9 @@ export function ExplainerEn() {
               <strong className="font-bold text-ink">
                 Attention: meaning depends on context.
               </strong>{" "}
-              The word <InlineCode>bank</InlineCode> gets a different
-              representation in “riverbank” and “bank account,” because
-              Attention brings info from the surrounding words into it.
+              The word <InlineCode>mouse</InlineCode> gets a different
+              representation in “mouse hid in its hole” and “mouse button,”
+              because Attention brings info from the surrounding words into it.
             </p>
           </div>
           <div className="flex gap-3 py-3">

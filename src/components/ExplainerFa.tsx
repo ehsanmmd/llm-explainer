@@ -1,5 +1,5 @@
 import { AttentionDemo } from "@/components/AttentionDemo";
-import { BankDemo } from "@/components/BankDemo";
+import { ContextDemo } from "@/components/ContextDemo";
 import { CompareDemo } from "@/components/CompareDemo";
 import { ContextWindowDemo } from "@/components/ContextWindowDemo";
 import { EmbeddingScatter } from "@/components/EmbeddingScatter";
@@ -395,11 +395,11 @@ export function ExplainerFa() {
         </Lead>
 
         <div className="mt-5">
-          <BankDemo lang="fa" />
+          <ContextDemo lang="fa" />
         </div>
 
         <Note className="mt-4">
-          embedding اولیهٔ کلمهٔ <InlineCode>bank</InlineCode> تو هر دو جمله
+          embedding اولیهٔ کلمهٔ <InlineCode>mouse</InlineCode> تو هر دو جمله
           یکیه. ولی مدل باید بتونه بر اساس کلمه‌های اطرافش (یعنی context)، برای
           هر جمله یه Vector متفاوت بسازه. این دقیقاً همون کاریه که{" "}
           <strong className="font-bold text-ink">Attention</strong> انجام می‌ده.
@@ -410,8 +410,9 @@ export function ExplainerFa() {
           می‌گیم <strong className="font-bold">بازنمایی (representation)</strong>.
           شروعش همون embedding ه، ولی بعد از هر مرحلهٔ پردازش (مثل Attention) به
           روز می‌شه و اطلاعات بیشتری از کلمه‌های اطراف توش جمع می‌شه. مثلاً
-          بازنمایی <InlineCode>bank</InlineCode> بعد از Attention، تو جملهٔ اول
-          به معنی «بانک» نزدیک می‌شه و تو جملهٔ دوم به معنی «کنار رودخانه».
+          بازنمایی <InlineCode>mouse</InlineCode> بعد از Attention، تو جملهٔ
+          اول به معنی «موشِ حیوان» نزدیک می‌شه و تو جملهٔ دوم به معنی «ماوسِ
+          کامپیوتر».
         </Aside>
 
         <BridgeQuestion>
@@ -1206,8 +1207,8 @@ export function ExplainerFa() {
                 <strong className="font-bold text-ink">
                   Attention: معنی به context وابسته می‌شه.
                 </strong>{" "}
-                کلمهٔ <InlineCode>bank</InlineCode> تو «کنار رودخانه» و «حساب
-                بانکی» بازنمایی متفاوتی می‌گیره، چون Attention اطلاعات
+                کلمهٔ <InlineCode>mouse</InlineCode> تو «موشِ حیوان» و «ماوسِ
+                کامپیوتر» بازنمایی متفاوتی می‌گیره، چون Attention اطلاعات
                 کلمه‌های اطراف رو واردش می‌کنه.
               </p>
             </div>
