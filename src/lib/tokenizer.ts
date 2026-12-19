@@ -1,3 +1,8 @@
+export type TokenPiece = {
+  id: number | null;
+  text: string;
+};
+
 export const TOKEN_COLORS = [
   "tok1",
   "tok2",

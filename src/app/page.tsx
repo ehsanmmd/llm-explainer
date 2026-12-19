@@ -3,16 +3,20 @@ import { BankDemo } from "@/components/BankDemo";
 import { CompareDemo } from "@/components/CompareDemo";
 import { ContextWindowDemo } from "@/components/ContextWindowDemo";
 import { EmbeddingScatter } from "@/components/EmbeddingScatter";
+import { Glossary } from "@/components/Glossary";
+import { MlpDemo } from "@/components/MlpDemo";
 import { NextTokenDemo } from "@/components/NextTokenDemo";
 import { OrderDemo } from "@/components/OrderDemo";
+import { ParametersDemo } from "@/components/ParametersDemo";
 import { PipelineTrace } from "@/components/PipelineTrace";
+import { QkvDemo } from "@/components/QkvDemo";
 import { SidebarToc } from "@/components/SidebarToc";
 import { TokenizerDemo } from "@/components/TokenizerDemo";
 import { TrainingPullDemo } from "@/components/TrainingPullDemo";
 import { TrainingStepDemo } from "@/components/TrainingStepDemo";
+import { TransformerBlockDemo } from "@/components/TransformerBlockDemo";
 import {
   Aside,
-  BarRow,
   BridgeQuestion,
   Card,
   FlowArrow,
@@ -20,9 +24,11 @@ import {
   InlineCode,
   Lead,
   Note,
+  PartDivider,
+  Recap,
   SectionHeading,
 } from "@/components/ui";
-import { QKV_ROWS } from "@/lib/content";
+import { PARTS } from "@/lib/content";
 
 const ID_POINTS = [
   { label: "cat", value: "1", position: "10%" },
@@ -32,12 +38,24 @@ const ID_POINTS = [
 ];
 
 const SUMMARY_ITEMS = [
-  ["۱.", "Tokenization", "text → tokens"],
-  ["۲.", "Embedding", "token → vector"],
-  ["۳.", "Transformer", "vectors → contextual representations"],
-  ["۴.", "Attention", "هر token به tokenهای مرتبط توجه میکند"],
-  ["۵.", "Training", "prediction → loss → backprop → update → تکرار میلیاردها بار"],
-  ["۶.", "Generation", "context → probability → next token → تکرار"],
+  ["۱.", "Tokenization", "text → tokens → ID"],
+  ["۲.", "Embedding + Position", "token → vector + اطلاعات موقعیت"],
+  [
+    "۳.",
+    "Transformer",
+    "Attention + MLP + Residual/Norm، ده‌ها بار تکرار",
+  ],
+  [
+    "۴.",
+    "Training",
+    "prediction → loss → gradient → update با learning rate",
+  ],
+  ["۵.", "Parameters", "وزن‌های یادگرفته‌شده؛ دانش پخش‌شده، نه دیتابیس"],
+  [
+    "۶.",
+    "Generation + Context",
+    "پنجرهٔ محدود context → احتمال توکن بعدی → تکرار",
+  ],
 ];
 
 export default function Home() {
@@ -93,6 +111,8 @@ export default function Home() {
           ساده شدهٔ همین احتماله.
         </Note>
 
+        <PartDivider part={PARTS[0]} />
+
         <BridgeQuestion>
           خب، فهمیدیم مدل همیشه داره «توکن بعدی» رو حدس می‌زنه. ولی این توکن
           دقیقاً چیه؟ همون کلمه‌ست؟ یا چیز دیگه‌ای؟
@@ -106,8 +126,8 @@ export default function Home() {
           مدل‌های زبانی مثل ChatGPT یا Claude متن رو کلمه به کلمه نمی‌خونن؛
           می‌شکننش به تکه‌های کوچیک‌تر به اسم{" "}
           <strong className="font-bold text-ink">توکن</strong>. هر توکن می‌تونه
-          یه کلمهٔ کامل باشه، بخشی از یه کلمه، یا حتی یه علامت نگارشی. چیزی که
-          تایپ می‌کنی رو پایین ببین که چطور تکه تکه می‌شه.
+          یه کلمهٔ کامل باشه، بخشی از یه کلمه، یا حتی یه علامت نگارشی. پایین یه
+          متن بنویس و ببین یه توکنایزر واقعی چطور تکه‌تکه‌اش می‌کنه.
         </Lead>
 
         <div className="mt-5">
@@ -115,44 +135,52 @@ export default function Home() {
         </div>
 
         <Aside>
-          این یه شبیه‌سازی آموزشی و ساده شده از الگوریتم تقسیم‌بندی توکن‌هاست
-          (شبیه ایدهٔ <InlineCode>BPE</InlineCode> که تو GPT و خیلی مدل‌های دیگه
-          استفاده می‌شه)، نه خروجی دقیق یه توکنایزر واقعی. هدف اینه که حس کنی
-          چرا کلمات بلندتر و کلمات نادر، به چند توکن تقسیم می‌شن؛ ولی شماره و
-          مرز دقیق توکن‌ها تو هر مدل واقعی می‌تونه فرق داشته باشه.
+          این دمو یه شبیه‌سازی آموزشی نیست؛ یه توکنایزر واقعیه: از{" "}
+          <InlineCode>o200k_base</InlineCode> استفاده می‌کنه، همون BPEای که تو
+          مدل‌های جدیدتر OpenAI (مثل خانوادهٔ GPT-4o) به کار می‌ره. همهٔ محاسبات
+          تو مرورگر خودت انجام می‌شه و متنت جایی فرستاده نمی‌شه. مدل‌های دیگه
+          (Claude، Llama، Gemini و...) توکنایزر خودشون رو دارن؛ برای همین ممکنه
+          همون جمله رو جور دیگه‌ای تکه‌تکه کنن.
         </Aside>
 
         <div className="mt-5">
           <CompareDemo />
         </div>
 
+        <Note className="mt-4">
+          همین موضوع تو فارسی مهم‌تره: یه جملهٔ فارسی ممکنه از معادل انگلیسی‌اش
+          توکن بیشتری بگیره (تو مثال‌های بالا حدود ۱٫۳ تا ۱٫۴ برابر). این یعنی
+          هزینهٔ بیشتر، سرعت کمتر و پر شدن سریع‌تر پنجرهٔ context.
+        </Note>
+
         <p className="mt-8 text-[0.98rem] leading-loose text-ink/85">
           مدل مستقیماً با خود متنِ توکن‌ها (مثل <InlineCode>cat</InlineCode> یا{" "}
           <InlineCode>love</InlineCode>) کار نمی‌کنه. توکنایزر یه جدول از قبل
           آماده (vocabulary) داره و هر توکن توش یه شمارهٔ مخصوص به خودش داره —
-          مثلاً:
+          مثلاً تو همون توکنایزر <InlineCode>o200k_base</InlineCode>، جملهٔ{" "}
+          <InlineCode>I love programming</InlineCode> این‌جوری شماره می‌گیره:
         </p>
 
         <Card className="mt-4">
           <div className="divide-y divide-dashed divide-border">
             <div dir="ltr" className="py-2 text-start text-[0.95rem]">
-              <InlineCode>&quot;I&quot;</InlineCode> → 42
+              <InlineCode>&quot;I&quot;</InlineCode> → 40
             </div>
             <div dir="ltr" className="py-2 text-start text-[0.95rem]">
-              <InlineCode>&quot; love&quot;</InlineCode> → 1837
+              <InlineCode>&quot; love&quot;</InlineCode> → 3047
             </div>
             <div dir="ltr" className="py-2 text-start text-[0.95rem]">
-              <InlineCode>&quot; programming&quot;</InlineCode> → 9271
+              <InlineCode>&quot; programming&quot;</InlineCode> → 23238
             </div>
           </div>
         </Card>
 
         <Aside>
-          به این شماره می‌گن <strong className="font-bold">ID</strong> توکن، و
-          تو توکنایزر واقعاً وجود داره. ولی نقشش فقط شبیه شمارهٔ پلاک یه خونه‌ست:
-          آدرس رو مشخص می‌کنه و ویژگی‌ای از خود توکن نیست. مدل با خود این عدد
-          محاسبه نمی‌کنه؛ ازش فقط برای پیدا کردن ردیف همون توکن تو جدول
-          embedding استفاده می‌شه.
+          به این شماره می‌گن <strong className="font-bold">ID</strong> توکن —
+          همون عددهایی که تو دموی بالا زیر توکن‌ها دیدی. نقشش فقط شبیه
+          شمارهٔ پلاک یه خونه‌ست: آدرس رو مشخص می‌کنه و ویژگی‌ای از خود توکن
+          نیست. مدل با خود این عدد محاسبه نمی‌کنه؛ ازش فقط برای پیدا کردن ردیف
+          همون توکن تو جدول embedding استفاده می‌شه.
         </Aside>
 
         <Card>
@@ -170,7 +198,7 @@ export default function Home() {
             <FlowStep>
               ID
               <br />
-              <InlineCode>1837</InlineCode>
+              <InlineCode>3047</InlineCode>
               <br />
               <span className="text-[0.78rem] font-normal text-muted">
                 فقط آدرس ردیف
@@ -179,7 +207,7 @@ export default function Home() {
             <FlowArrow direction="left" className="hidden sm:inline" />
             <FlowArrow className="sm:hidden" />
             <FlowStep accent>
-              ردیف ۱۸۳۷ جدول embedding
+              ردیف ۳۰۴۷ جدول embedding
               <br />
               <InlineCode>[0.12, −0.80, …]</InlineCode>
               <br />
@@ -401,26 +429,34 @@ export default function Home() {
           <AttentionDemo />
         </div>
 
+        <PartDivider part={PARTS[1]} />
+
         {/* 7. QKV */}
         <SectionHeading id="qkv">
           ۷. پشت صحنهٔ Attention: Query، Key و Value
         </SectionHeading>
         <Lead>
-          درصدهایی که بالا دیدی از یه محاسبهٔ سه مرحله‌ای میان. ایده‌ش شبیه گشتن
-          تو یه کتابخونه‌ست: اول سؤالت رو مشخص می‌کنی، بعد برچسب کتاب‌ها رو با
-          سؤالت مقایسه می‌کنی، و آخرش محتوای کتاب‌هایی رو می‌خونی که بیشتر به
-          سؤالت می‌خورن.
+          همون درصدهایی که تو بخش قبل دیدی، از یه محاسبهٔ سه‌مرحله‌ای درمی‌آن.
+          اسم این محاسبه QKV ه: Query، Key و Value. اولش سه تا حرف عجیب به نظر
+          میاد، ولی ایده‌ش ساده‌ست: هر توکن همزمان سه نقش مختلف می‌گیره.
         </Lead>
 
         <Card className="mt-5">
           <p className="text-[0.9rem] font-semibold text-ink">
-            سه نقش، برای هر توکن
+            چرا اصلاً Q، K و V؟ چرا همون embeddingها رو مستقیم مقایسه نمی‌کنیم؟
+          </p>
+          <p className="mt-2 text-[0.9rem] leading-loose text-muted">
+            اگه فقط embeddingها رو مقایسه می‌کردیم، مدل فقط می‌تونست بگه «این
+            دو تا کلمه شبیه‌ان». ولی برای فهمیدن یه جمله، مدل باید بتونه بپرسه
+            «برای فهمیدن این توکن، به چه نوع اطلاعاتی نیاز دارم؟» و هر توکن هم
+            بگه «من چه نوع اطلاعاتی دارم». این دوتا لزوماً یه چیز نیستن. برای
+            همین مدل از بازنمایی هر توکن سه نسخهٔ جدا می‌سازه:
           </p>
           <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
             <div className="rounded-xl border border-border bg-surface-2 p-3 text-[0.84rem] leading-loose text-ink">
               <strong className="font-bold">Query (سؤال)</strong>
               <br />
-              توکنی که داره بازنمایی‌ش به روز می‌شه می‌پرسه: «من چه نوع
+              توکنی که داره بازنمایی‌ش به‌روز می‌شه می‌پرسه: «من چه نوع
               اطلاعاتی لازم دارم؟»
             </div>
             <div className="rounded-xl border border-border bg-surface-2 p-3 text-[0.84rem] leading-loose text-ink">
@@ -435,62 +471,35 @@ export default function Home() {
             </div>
           </div>
           <p className="mt-3 text-[0.82rem] leading-loose text-muted">
-            هر توکن هر سه تا رو داره. هر سه از بازنمایی خودِ توکن ساخته می‌شن
-            (با ضرب شدن تو سه ماتریس وزنِ جدا که تو training یاد گرفته شدن).
+            هر توکن هر سه تا رو داره. هر سه از بازنمایی خودِ توکن ساخته می‌شن؛
+            با سه ماتریس وزنِ جدا که مدل تو training یاد گرفته. (ماتریس وزن یعنی
+            یه جدول از عددها که مدل با دیدن داده، خودش تنظیمش می‌کنه.)
           </p>
         </Card>
 
-        <Card className="mt-4">
-          <p className="text-[0.82rem] font-semibold text-muted">
-            ۱. سؤال (Query): «it» می‌پرسه
-          </p>
-          <Note className="mt-2 mb-4">
-            من یه ضمیرم و دنبال اینم که به چی اشاره می‌کنم. دنبال یه موجود
-            جاندار می‌گردم که بتونه «خسته» بشه، نه یه مکان و نه یه فعل.
-          </Note>
+        <p className="mt-5 text-[0.92rem] leading-loose text-muted">
+          حالا همون سه مرحله رو یه بار به شکل تعاملی ببین. یه Query انتخاب کن
+          و نگاه کن چطور با Keyها مقایسه می‌شه و Valueها با چه نسبتی قاطی
+          می‌شن:
+        </p>
 
-          <p className="text-[0.82rem] font-semibold text-muted">
-            ۲. مقایسه با برچسب‌ها (Key)
-          </p>
-          <p className="mt-2 mb-3 text-[0.9rem] leading-loose text-muted">
-            مدل سؤال «it» رو با برچسب هر کلمه مقایسه می‌کنه. هرچی برچسب به سؤال
-            نزدیک‌تر باشه، امتیازش بیشتره. بعد امتیازها به درصد تبدیل می‌شن،
-            طوری که جمعشون ۱۰۰ بشه:
-          </p>
-          <div className="flex flex-col gap-2">
-            {QKV_ROWS.map((row) => (
-              <BarRow
-                key={row.word}
-                pct={row.pct}
-                label={
-                  <>
-                    <b dir="ltr">{row.word}</b> — برچسب: {row.key}
-                  </>
-                }
-              />
-            ))}
-          </div>
-
-          <p className="mt-5 text-[0.82rem] font-semibold text-muted">
-            ۳. ترکیب محتوا (Value)
-          </p>
-          <p className="mt-2 text-[0.9rem] leading-loose text-muted">
-            بازنمایی جدیدِ «it» مخلوطی از Valueِ همهٔ کلمه‌هاست، به نسبت همین
-            درصدها: ۷۲٪ از اطلاعات <InlineCode>animal</InlineCode>، ۱۰٪ از{" "}
-            <InlineCode>tired</InlineCode> و همین طور تا آخر. نتیجه اینه که
-            بازنمایی «it» حالا بیشترین اطلاعات رو از{" "}
-            <InlineCode>animal</InlineCode> داره. یعنی مدل فهمیده «it» به animal
-            اشاره می‌کنه، بدون این که کسی این رو بهش گفته باشه.
-          </p>
-        </Card>
+        <div className="mt-4">
+          <QkvDemo />
+        </div>
 
         <Aside>
-          برچسب‌های فارسیِ بالا (جاندار، مکان، فعل و ...) فقط برای فهمیدنِ ایده‌ن.
           تو واقعیت Query و Key و Value هر کدوم یه لیست از عدد هستن، و مدل خودش
-          تو training یاد می‌گیره چه برچسبی بده. هیچ آدمی اون‌ها رو تعیین نکرده.
-          مقایسه هم با ضرب داخلی دو Vector انجام می‌شه: هرچی دو Vector هم‌جهت‌تر
-          باشن، امتیاز بالاتره.
+          تو training یاد می‌گیره چه الگوهایی رو برجسته کنه؛ هیچ آدمی اون‌ها رو
+          تعیین نکرده. مقایسه هم با ضرب داخلی دو Vector انجام می‌شه: هرچی دو
+          Vector هم‌جهت‌تر باشن، امتیاز بالاتره. بعد softmax اون امتیازها رو به
+          وزن‌هایی تبدیل می‌کنه که جمعشون ۱ (یا همون ۱۰۰٪) ه.
         </Aside>
+
+        <Recap>
+          Query می‌پرسه «چه چیزی لازم دارم؟»، Key می‌گه «چه چیزی دارم؟» و Value
+          محتواییه که تحویل داده می‌شه؛ امتیاز هر کلمه هم از مقایسهٔ Query با
+          Key اون کلمه درمی‌آد و با softmax به درصد تبدیل می‌شه.
+        </Recap>
 
         <BridgeQuestion>
           خب، Attention به هر توکن کمک می‌کنه از توکن‌های مرتبط اطلاعات بگیره. ولی
@@ -503,32 +512,82 @@ export default function Home() {
           ۸. چرا مدل به اطلاعات موقعیت نیاز داره؟
         </SectionHeading>
         <Lead>
-          Attention هر توکن رو با همهٔ توکن‌های دیگه مقایسه می‌کنه، ولی تو این
-          مقایسه فرقی نمی‌کنه کدوم توکن اول اومده و کدوم آخر. یعنی اگه فقط
-          بازنمایی کلمه‌ها رو به مدل بدیم، این دو جمله برای مدل دقیقاً یکی‌ان:
-          کلمه‌هاشون یکیه و فقط ترتیب شون فرق داره.
+          Attention یه نقطه‌ضعف داره: ترتیب کلمه‌ها رو به‌خودی‌خود نمی‌فهمه. اگه
+          فقط embedding کلمه‌ها رو به مدل بدیم، «سگ، مرد رو گاز گرفت» و «مرد، سگ
+          رو گاز گرفت» از نظر مدل فقط یه مجموعهٔ کلمه‌ان:{" "}
+          <InlineCode>{"{dog, bites, man}"}</InlineCode>. یعنی مدل می‌فهمه چه
+          کلمه‌هایی تو جمله هست، ولی نمی‌فهمه کی فاعله و کی مفعول.
         </Lead>
 
         <div className="mt-5">
           <OrderDemo />
         </div>
 
-        <Note className="mt-4">
-          اطلاعات موقعیت چطور اضافه می‌شه؟ تو روش اولیه، یه Vector که فقط به
-          جایگاه بستگی داره (مثلاً Vector جایگاه ۱ با Vector جایگاه ۳ فرق داره)
-          به Vector هر توکن اضافه می‌شه. تو معماری‌های مدرن روشی به اسم{" "}
-          <strong className="font-bold text-ink">RoPE</strong> (چرخش موقعیتی)
-          رایجه که به جای جمع کردن، Vectorهای Query و Key رو بسته به جایگاه
-          توکن می‌چرخونه.
-        </Note>
+        <Card className="mt-4">
+          <p className="text-[0.9rem] font-semibold text-ink">
+            خب، موقعیت رو چطور به مدل می‌دیم؟
+          </p>
+          <p className="mt-2 text-[0.9rem] leading-loose text-muted">
+            ساده‌ترین راه اینه که برای هر جایگاه یه Vector موقعیت بسازیم و اون رو
+            به embedding همون توکن جمع کنیم. یعنی هر توکن علاوه بر «معنی»، یه
+            «نشونهٔ جایگاه» هم با خودش داره.
+          </p>
+          <div className="mt-4 flex flex-col items-center gap-1.5 sm:flex-row sm:justify-center">
+            <FlowStep>
+              Embedding «سگ»
+              <br />
+              <InlineCode>[0.2, −0.4, …]</InlineCode>
+            </FlowStep>
+            <FlowArrow direction="left" className="hidden sm:inline" />
+            <FlowArrow className="sm:hidden" />
+            <FlowStep accent>
+              + موقعیت ۱
+              <br />
+              <InlineCode>[0.0, 0.1, …]</InlineCode>
+            </FlowStep>
+            <FlowArrow direction="left" className="hidden sm:inline" />
+            <FlowArrow className="sm:hidden" />
+            <FlowStep>
+              بردار جدید
+              <br />
+              <span className="text-[0.78rem] font-normal text-muted">
+                معنی + موقعیت
+              </span>
+            </FlowStep>
+          </div>
+          <p className="mt-3 text-[0.82rem] leading-loose text-muted">
+            این عددها فقط مثال‌ان. تو واقعیت، Vector موقعیت یا با یه فرمول ساخته
+            می‌شه یا خود مدل تو training یادش می‌گیره.
+          </p>
+        </Card>
+
+        <details className="mt-4 rounded-xl border border-border bg-surface px-4 py-3">
+          <summary className="cursor-pointer list-none text-[0.86rem] font-bold text-ink [&::-webkit-details-marker]:hidden">
+            اگه کنجکاوی: RoPE چیه و چرا این‌قدر رایجه؟
+          </summary>
+          <p className="mt-2 text-[0.86rem] leading-loose text-muted">
+            RoPE (چرخش موقعیتی) یه روش مدرن‌تره. به جای این که یه Vector موقعیت
+            به همه‌چیز جمع کنه، Query و Key هر توکن رو با یه زاویهٔ وابسته به
+            جایگاه می‌چرخونه. نتیجه‌ش اینه که مدل می‌تونه فاصلهٔ نسبی کلمه‌ها رو
+            بهتر بفهمه و تو contextهای طولانی‌تر معمولاً بهتر کار می‌کنه.
+          </p>
+        </details>
+
+        <Recap>
+          Attention ترتیب رو به‌خودی‌خود نمی‌فهمه؛ برای همین قبل از ورود به
+          Attention، به هر توکن یه نشونهٔ موقعیت می‌دیم. حالا «سگ مرد رو گاز
+          گرفت» با «مرد سگ رو گاز گرفت» فرق می‌کنه.
+        </Recap>
 
         {/* 9. MLP */}
         <SectionHeading id="mlp">
           ۹. Feed-Forward Network (MLP) چیکار می‌کنه؟
         </SectionHeading>
         <Lead>
-          بعد از Attention، بازنمایی هر token وارد یه شبکهٔ عصبی دیگه می‌شه که
-          معمولاً بهش Feed-Forward Network یا MLP می‌گن. فرق نقش این دو مهمه:
+          بعد از Attention، بازنمایی هر توکن وارد یه شبکهٔ عصبی کوچیک می‌شه که
+          معمولاً بهش Feed-Forward Network یا MLP می‌گن. اگه Attention می‌پرسه
+          «از کجا اطلاعات بگیرم؟»، MLP می‌پرسه «این اطلاعات رو چطور پردازش
+          کنم؟»
         </Lead>
 
         <Card className="mt-5">
@@ -537,7 +596,7 @@ export default function Home() {
               بازنمایی بعد از Attention
               <br />
               <span className="text-[0.78rem] font-normal text-muted">
-                «به چی توجه کنم؟»
+                «اطلاعات رو جمع کن»
               </span>
             </FlowStep>
             <FlowArrow direction="left" className="hidden sm:inline" />
@@ -546,20 +605,55 @@ export default function Home() {
               MLP
               <br />
               <span className="text-[0.78rem] font-normal text-muted">
-                «با این اطلاعات چیکار کنم؟»
+                «پردازشش کن»
               </span>
             </FlowStep>
             <FlowArrow direction="left" className="hidden sm:inline" />
             <FlowArrow className="sm:hidden" />
-            <FlowStep>بازنمایی جدید</FlowStep>
+            <FlowStep>
+              بازنمایی جدید
+              <br />
+              <span className="text-[0.78rem] font-normal text-muted">
+                «آماده‌تر برای لایهٔ بعد»
+              </span>
+            </FlowStep>
           </div>
         </Card>
 
+        <Card className="mt-4">
+          <p className="text-[0.9rem] font-semibold text-ink">
+            یه مثال ملموس‌تر
+          </p>
+          <p className="mt-2 text-[0.9rem] leading-loose text-muted">
+            فرض کن تو جملهٔ «پایتخت فرانسه پاریسه»، بازنمایی کلمهٔ{" "}
+            <InlineCode>France</InlineCode> بعد از Attention یه سری اطلاعات از
+            «پایتخت» و «کشور» توش جمع شده. MLP این ویژگی‌ها رو با هم ترکیب
+            می‌کنه و ویژگی‌های مرتبط با «پاریس» رو پررنگ‌تر می‌کنه تا مدل راحت‌تر
+            بتونه توکن بعدی رو درست حدس بزنه.
+          </p>
+          <p className="mt-2 text-[0.82rem] leading-loose text-muted">
+            البته این یه تصویر ساده‌شده‌ست؛ تو واقعیت این ویژگی‌ها اسم و برچسب
+            تمیز و قابل‌خوندنی ندارن.
+          </p>
+        </Card>
+
+        <div className="mt-4">
+          <MlpDemo />
+        </div>
+
         <Aside>
-          Attention بین tokenها ارتباط برقرار می‌کنه (اطلاعات رو بین کلمات جابه‌جا
-          می‌کنه)، ولی MLP روی بازنمایی هر token، کاملاً مستقل و جداگانه، یه
-          تبدیل ریاضی انجام می‌ده.
+          Attention بین توکن‌ها ارتباط برقرار می‌کنه (اطلاعات رو بین کلمات جابه‌جا
+          می‌کنه)، ولی MLP روی بازنمایی هر توکن، کاملاً مستقل و جداگانه، یه
+          تبدیل غیرخطی انجام می‌ده. بعضی از پژوهش‌ها نشون می‌دن که بخش قابل‌توجهی
+          از دانش مدل هم تو همین لایه‌های MLP ذخیره می‌شه.
         </Aside>
+
+        <Recap>
+          Attention اطلاعات کلمه‌های مختلف رو کنار هم جمع می‌کنه، ولی MLP روی
+          بازنمایی هر توکن، جداگانه، یه تبدیل غیرخطی انجام می‌ده: اول پهن‌ترش
+          می‌کنه، بعد ویژگی‌های مهم رو فعال می‌کنه و آخرش دوباره جمع‌وجورش
+          می‌کنه تا بازنمایی مفیدتری بسازه.
+        </Recap>
 
         <BridgeQuestion>
           خب، الان Attention، MLP و اطلاعات موقعیت رو جدا جدا می‌شناسیم. ولی این
@@ -574,7 +668,8 @@ export default function Home() {
           جواب، معماری‌ای به اسم{" "}
           <strong className="font-bold text-ink">Transformer</strong> ه که پایهٔ
           تقریباً همهٔ LLMهای امروزیه. خبر خوب اینه که هیچ تکهٔ ناشناخته‌ای تو
-          دیاگرامش نیست و همه‌شون رو قبلاً جداگانه دیدی:
+          دیاگرامش نیست و همه‌شون رو قبلاً جداگانه دیدی. اول نمای کلی رو ببین،
+          بعد می‌ریم تو یه بلوک و از نزدیک می‌بینیم داخلش چی خبره.
         </Lead>
 
         <Card className="mt-5">
@@ -583,22 +678,23 @@ export default function Home() {
             <FlowArrow />
             <FlowStep className="min-w-48">Token Embeddings</FlowStep>
             <FlowArrow />
-            <FlowStep className="min-w-48">+ Positional Information</FlowStep>
+            <FlowStep className="min-w-48">
+              <span dir="ltr">+ Positional Information</span>
+            </FlowStep>
             <FlowArrow />
             <div className="relative my-2 w-full max-w-xs rounded-2xl border-[1.5px] border-dashed border-accent p-3.5 pt-5">
               <span className="absolute -top-2.5 end-3 rounded-full bg-accent px-2.5 py-0.5 text-[0.68rem] font-bold text-white">
-                × چندین بار
+                N بار تکرار
               </span>
               <div className="flex flex-col gap-2">
                 <div className="rounded-lg border border-border bg-surface-2 px-3 py-1.5 text-center text-[0.82rem] text-ink">
-                  Self-Attention
+                  یک بلوک Transformer
                 </div>
-                <div className="rounded-lg border border-border bg-surface-2 px-3 py-1.5 text-center text-[0.82rem] text-ink">
-                  Feed-Forward Network (MLP)
-                </div>
-                <div className="rounded-lg border border-border bg-surface-2 px-3 py-1.5 text-center text-[0.82rem] text-ink">
-                  Normalization
-                </div>
+                <p className="text-center text-[0.76rem] leading-relaxed text-muted">
+                  Attention + MLP
+                  <br />
+                  با Residual و Normalization
+                </p>
               </div>
             </div>
             <FlowArrow />
@@ -610,40 +706,85 @@ export default function Home() {
           </div>
         </Card>
 
+        <div className="mt-4">
+          <TransformerBlockDemo />
+        </div>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <Card>
+            <p className="text-[0.9rem] font-semibold text-ink">
+              Residual Connection: چرا خروجی رو با ورودی جمع می‌کنیم؟
+            </p>
+            <p className="mt-2 text-[0.88rem] leading-loose text-muted">
+              هر نیمهٔ بلوک یه مسیر میان‌بر داره: ورودی رو نگه می‌داره و با
+              خروجی جمعش می‌کنه. اینجوری اگه Attention یا MLP چیزی رو خراب کرد،
+              اطلاعات قبلی کامل از بین نمی‌ره. علاوه بر این، موقع training
+              gradient راحت‌تر به لایه‌های پایین برمی‌گرده و شبکه‌های خیلی عمیق
+              قابل‌train می‌شن.
+            </p>
+            <p className="mt-2 text-[0.82rem] leading-loose text-muted">
+              به زبان ساده: «چیز جدید یاد بگیر، ولی چیزهای قبلی رو هم دور
+              نریز.»
+            </p>
+          </Card>
+
+          <Card>
+            <p className="text-[0.9rem] font-semibold text-ink">
+              Normalization: چرا عددها رو متعادل می‌کنیم؟
+            </p>
+            <p className="mt-2 text-[0.88rem] leading-loose text-muted">
+              وقتی اطلاعات از ده‌ها لایه رد می‌شن، عددها می‌تونن خیلی بزرگ یا
+              خیلی کوچیک بشن. نرمال‌سازی مقیاسشون رو متعادل نگه می‌داره تا
+              محاسبه‌ها پایدار بمونن و training سریع‌تر و راحت‌تر پیش بره. این
+              کار معنی اطلاعات رو عوض نمی‌کنه؛ فقط مقیاس عددها رو تنظیم می‌کنه.
+            </p>
+          </Card>
+        </div>
+
         <Card className="mt-4">
           <p className="text-[0.9rem] font-semibold text-ink">
-            هر تیکه رو کجا دیدیم؟
+            Multi-Head Attention یعنی چند تا Attention موازی
           </p>
-          <div className="mt-3 divide-y divide-dashed divide-border">
-            <div className="py-2.5 text-[0.9rem] leading-loose text-ink">
-              🧩 <strong className="font-bold">Tokens / Token Embeddings</strong> —
-              همون چیزی که تو بخش «توکن» و «ID/Vector/Embedding» دیدیم.
-            </div>
-            <div className="py-2.5 text-[0.9rem] leading-loose text-ink">
-              📍 <strong className="font-bold">+ Positional Information</strong> —
-              همین چند قدم قبل: چون Embedding به تنهایی ترتیب کلمات رو نشون
-              نمی‌داد.
-            </div>
-            <div className="py-2.5 text-[0.9rem] leading-loose text-ink">
-              👀 <strong className="font-bold">Self-Attention</strong> — بخش «it
-              → animal»: هر token به tokenهای مرتبط توجه می‌کنه.
-            </div>
-            <div className="py-2.5 text-[0.9rem] leading-loose text-ink">
-              🔧 <strong className="font-bold">Feed-Forward Network</strong> —
-              همین چند قدم قبل: روی بازنمایی هر token، جدا جدا، یه تبدیل انجام
-              می‌ده.
-            </div>
-            <div className="py-2.5 text-[0.9rem] leading-loose text-ink">
-              🎯 <strong className="font-bold">Probability of next token</strong> —
-              نتیجهٔ نهایی، بعد از عبور از همهٔ این مراحل.
-            </div>
-          </div>
+          <p className="mt-2 text-[0.9rem] leading-loose text-muted">
+            به جای این که فقط یه Attention داشته باشیم، چند تا Attention موازی
+            داریم که هر کدوم یه جور به جمله نگاه می‌کنن. مثلاً تو جملهٔ «سگ
+            کوچیک مرد رو گاز گرفت»، یه head ممکنه بیشتر روی رابطهٔ فاعل و فعل
+            تمرکز کنه، یکی روی «سگ کوچیک» و یکی روی این که «گاز گرفت» به چه
+            کسی مربوطه. آخرش نتیجهٔ همهٔ headها با هم ترکیب می‌شه.
+          </p>
+          <p className="mt-2 text-[0.82rem] leading-loose text-muted">
+            البته هیچ‌کس به headها نمی‌گه «تو مسئول فاعل و مفعولی». این نقش‌ها
+            خودشون تو training شکل می‌گیرن و لزوماً به این تمیزی نیستن.
+          </p>
         </Card>
 
+        <details className="mt-4 rounded-xl border border-border bg-surface px-4 py-3">
+          <summary className="cursor-pointer list-none text-[0.86rem] font-bold text-ink [&::-webkit-details-marker]:hidden">
+            اگه کنجکاوی: لایه‌های اول و آخر چه فرقی دارن؟
+          </summary>
+          <p className="mt-2 text-[0.86rem] leading-loose text-muted">
+            به‌طور خیلی تقریبی، لایه‌های اول بیشتر روی الگوهای محلی و ساختار
+            جمله کار می‌کنن، لایه‌های میانی مفاهیم و رابطه‌های معنایی رو
+            پررنگ‌تر می‌کنن و لایه‌های آخر بیشتر به چیزی نزدیک می‌شن که برای
+            پیش‌بینی توکن بعدی لازمه. این یه تصویر کلیه، نه قانون دقیق؛ تو
+            مدل‌های واقعی مرزها مبهمه و همه‌چیز به هم پیچیده‌ست.
+          </p>
+        </details>
+
         <Aside>
-          این بلاک (Attention + MLP) فقط یه بار اجرا نمی‌شه — ده‌ها یا صدها بار
-          پشت سرهم تکرار می‌شه، و هر بار، بازنمایی هر token یه کم دقیق‌تر می‌شه.
+          هر بلوک فقط یه بار اجرا نمی‌شه؛ ده‌ها یا صدها بلوک پشت سر هم قرار
+          می‌گیرن و هر کدوم بازنمایی‌ها رو یه کم دقیق‌تر می‌کنه. عمق بیشتر یعنی
+          ظرفیت بیشتر برای یاد گرفتن الگوهای پیچیده، ولی هزینهٔ محاسبه و حافظه
+          هم بیشتر می‌شه.
         </Aside>
+
+        <Recap>
+          ترنسفورمر یه بلوک تکرارشونده‌ست: نرمال‌سازی → Attention → جمع با
+          ورودی → نرمال‌سازی → MLP → جمع با ورودی. همین بلوک ده‌ها بار تکرار
+          می‌شه و آخرش از بازنمایی نهایی، احتمال توکن بعدی ساخته می‌شه.
+        </Recap>
+
+        <PartDivider part={PARTS[2]} />
 
         <BridgeQuestion>
           خب، حالا یه معماری کامل داریم که می‌تونه متن رو پردازش کنه. ولی خود این
@@ -668,14 +809,73 @@ export default function Home() {
           <TrainingStepDemo />
         </div>
 
+        <Card className="mt-4">
+          <p className="text-[0.9rem] font-semibold text-ink">
+            چهار قدمی که تو دمو دیدی
+          </p>
+          <div className="mt-3 divide-y divide-dashed divide-border">
+            <div className="flex gap-3 py-2.5">
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[0.72rem] font-bold text-accent">
+                ۱
+              </span>
+              <p className="text-[0.88rem] leading-loose text-muted">
+                <strong className="font-bold text-ink">پیش‌بینی:</strong> مدل
+                برای همهٔ توکن‌های ممکن یه احتمال می‌ده. اولش چون چیزی یاد
+                نگرفته، احتمال‌ها تقریباً برابرن.
+              </p>
+            </div>
+            <div className="flex gap-3 py-2.5">
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[0.72rem] font-bold text-accent">
+                ۲
+              </span>
+              <p className="text-[0.88rem] leading-loose text-muted">
+                <strong className="font-bold text-ink">Loss:</strong> احتمال
+                جواب درست با یه عدد مقایسه می‌شه. اگه احتمال جواب درست کم
+                باشه، loss بالا می‌ره. برای همین می‌گیم training یعنی کم کردن
+                loss.
+              </p>
+            </div>
+            <div className="flex gap-3 py-2.5">
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[0.72rem] font-bold text-accent">
+                ۳
+              </span>
+              <p className="text-[0.88rem] leading-loose text-muted">
+                <strong className="font-bold text-ink">Gradient:</strong> مدل
+                حساب می‌کنه هر وزن باید به کدوم سمت و چه قدر تغییر کنه تا loss
+                کمتر بشه. این جهت، برای میلیاردها پارامتر جداگانه حساب می‌شه.
+              </p>
+            </div>
+            <div className="flex gap-3 py-2.5">
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[0.72rem] font-bold text-accent">
+                ۴
+              </span>
+              <p className="text-[0.88rem] leading-loose text-muted">
+                <strong className="font-bold text-ink">آپدیت وزن‌ها:</strong>{" "}
+                هر وزن یه قدم کوچیک در جهت gradient برداشته. اندازهٔ این قدم رو{" "}
+                <strong className="font-bold text-ink">learning rate</strong>{" "}
+                تعیین می‌کنه.
+              </p>
+            </div>
+          </div>
+        </Card>
+
         <Note className="mt-4">
-          این دقیقاً همون چرخهٔ{" "}
-          <InlineCode>
-            prediction → loss → gradient → update weights
-          </InlineCode>
-          ه. اینجا با چندتا کلیک شبیه‌سازی‌ش کردیم؛ تو واقعیت این چرخه میلیاردها
-          بار، روی حجم عظیمی از داده، تکرار می‌شه.
+          تو واقعیت، یه جملهٔ بلند فقط یه مثال آموزشی نیست: هر جای جمله یه مثال
+          جداست. مثلاً از{" "}
+          <InlineCode>The cat is sitting on the</InlineCode> باید{" "}
+          <InlineCode>mat</InlineCode> رو حدس بزنه، و از{" "}
+          <InlineCode>The cat is sitting on the mat</InlineCode> باید{" "}
+          <InlineCode>.</InlineCode> رو. مدل معمولاً این مثال‌ها رو دسته‌دسته
+          (batch) پردازش می‌کنه و همین چرخه میلیاردها بار، روی حجم عظیمی از
+          داده، تکرار می‌شه.
         </Note>
+
+        <Recap>
+          برای هر جای متن، مدل یه احتمال برای توکن بعدی می‌ده، با جواب درست
+          مقایسه‌ش می‌کنه (loss)، gradient جهت اصلاح وزن‌ها رو حساب می‌کنه و
+          learning rate اندازهٔ قدم رو تعیین می‌کنه؛ همین حلقه میلیاردها بار
+          تکرار می‌شه.
+        </Recap>
 
         {/* 12. Learns */}
         <SectionHeading id="learns">
@@ -726,12 +926,18 @@ export default function Home() {
           پیچیده‌تری رو تو پارامترهاشون رمزگذاری کنن.
         </Note>
 
+        <Recap>
+          مدل یه دیتابیس از حقایق نیست؛ دانش‌ش تو وزن‌های شبکه پخش شده و همین
+          باعث می‌شه گاهی جواب‌های به‌ظاهر منطقی ولی غلط بسازه (توهم‌زنی).
+        </Recap>
+
         {/* 13. Parameters */}
         <SectionHeading id="parameters">۱۳. Parameters چیه؟</SectionHeading>
         <Lead>
-          وقتی می‌گیم یه مدل X میلیارد parameter داره، یعنی شبکهٔ عصبی یه عالمه
-          weight و bias قابل یادگیری داره. هر لایه تقریباً یه تبدیل مثل این انجام
-          می‌ده:
+          وقتی می‌گیم یه مدل X میلیارد parameter داره، یعنی تو کل شبکه‌اش X
+          میلیارد عدد قابل یادگیری هست: وزن‌ها (W) و بایاس‌ها (b). این عددها
+          همون چیزهایی‌ان که تو training کم‌کم تنظیم می‌شن. هر لایه تقریباً یه
+          تبدیل مثل این انجام می‌ده:
         </Lead>
 
         <Card className="mt-5 text-center">
@@ -744,14 +950,54 @@ export default function Home() {
           <p className="mt-3 text-[0.82rem] leading-loose text-muted">
             x = ورودی، W = ماتریس weightهای یادگرفته شده، b = bias، y = خروجی
           </p>
+          <p className="mt-3 text-[0.88rem] leading-loose text-muted">
+            مثلاً اگه ورودی یه Vector با ۴۰۹۶ عدد باشه و W یه ماتریس
+            ۴۰۹۶×۴۰۹۶ باشه، همین یه ماتریس حدود ۱۶.۸ میلیون پارامتر داره. حالا
+            تصور کن ده‌ها لایه و ده‌ها ماتریس از این دست داریم.
+          </p>
         </Card>
 
+        <Card className="mt-4">
+          <p className="text-[0.9rem] font-semibold text-ink">
+            پارامتر، توکن و context رو قاطی نکن
+          </p>
+          <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
+            <div className="rounded-xl border border-border bg-surface-2 p-3 text-[0.84rem] leading-loose text-ink">
+              <strong className="font-bold">Parameters</strong>
+              <br />
+              وزن‌ها و بایاس‌های یادگرفته‌شده. بعد از training ثابت می‌مونن و
+              تعدادشون ظرفیت مدل رو نشون می‌ده.
+            </div>
+            <div className="rounded-xl border border-border bg-surface-2 p-3 text-[0.84rem] leading-loose text-ink">
+              <strong className="font-bold">Tokens</strong>
+              <br />
+              تیکه‌های متن که مدل می‌خونه یا می‌سازه. ربطی به تعداد پارامترها
+              ندارن.
+            </div>
+            <div className="rounded-xl border border-border bg-surface-2 p-3 text-[0.84rem] leading-loose text-ink">
+              <strong className="font-bold">Context Window</strong>
+              <br />
+              حداکثر توکن‌هایی که مدل تو یه لحظه می‌بینه. حافظهٔ دائمی نیست.
+            </div>
+          </div>
+        </Card>
+
+        <div className="mt-4">
+          <ParametersDemo />
+        </div>
+
         <Note className="mt-4">
-          همهٔ این Wها و bها تو training یاد گرفته می‌شن. یعنی یه مدل بزرگ، در
-          نهایت یه مجموعهٔ عظیم از همین اعداده — همون چیزی که تو بخش Transformer
-          دیدی: هر لایه خودش میلیون‌ها تا از همین پارامترها رو داره، و یه مدل
-          واقعی ده‌ها یا صدها لایه از این‌ها رو پشت سرهم داره.
+          همین حساب ساده دلیل اصلی اینه که چرا یه مدل ۷۰ میلیاردی با FP16
+          حدود ۱۴۰ گیگابایت فقط برای وزن‌ها جا می‌خواد. برای کم کردن حجم،
+          وزن‌ها رو با دقت کمتر ذخیره می‌کنن (quantization)؛ مثلاً INT8 یا
+          INT4. حجم کم می‌شه، ولی معمولاً یه کم از دقت مدل هم کم می‌شه.
         </Note>
+
+        <Recap>
+          پارامترها همون وزن‌ها و بایاس‌های یادگرفته‌شده‌ان؛ تعدادشون ظرفیت مدل
+          رو مشخص می‌کنه، نه تعداد حقایق یا کلمه‌ها. حجم حافظهٔ لازم برای
+          نگه‌داشتنشون هم تقریباً «تعداد پارامتر × بایت هر پارامتر»ه.
+        </Recap>
 
         <BridgeQuestion>
           خب، الان همهٔ تیکه‌ها رو داریم: tokenization، embedding، attention،
@@ -764,115 +1010,244 @@ export default function Home() {
           ۱۴. یه تصویر ذهنی خوب از کل ماجرا
         </SectionHeading>
         <Lead>
-          حالا که همهٔ تیکه‌ها رو دیدی، بیا یه بار کامل دنبالشون کنیم:
+          حالا که همهٔ تیکه‌ها رو دیدی، بیا کل مسیر رو از متن تا توکن بعدی با
+          یه مثال دنبال کنیم. هر مرحله رو با دکمهٔ «قدم بعدی» جلو ببر:
         </Lead>
 
         <Card className="mt-5">
-          <div className="flex flex-col items-center gap-1.5">
-            <FlowStep className="min-w-48">TEXT</FlowStep>
-            <FlowArrow />
-            <FlowStep className="min-w-48">TOKENIZER</FlowStep>
-            <FlowArrow />
-            <FlowStep className="min-w-56">
-              token IDs (آدرس ردیف‌ها تو جدول embedding)
-            </FlowStep>
-            <FlowArrow />
-            <FlowStep className="min-w-48">EMBEDDING</FlowStep>
-            <FlowArrow />
-            <FlowStep className="min-w-56">VECTORS + Positional Info</FlowStep>
-            <FlowArrow />
-            <FlowStep className="min-w-56 border-dashed">
-              Transformer (Attention + MLP) × چندین لایه
-            </FlowStep>
-            <FlowArrow />
-            <FlowStep className="min-w-48">final vector</FlowStep>
-            <FlowArrow />
-            <FlowStep className="min-w-48">logits → probabilities</FlowStep>
-            <FlowArrow />
-            <FlowStep accent className="min-w-48">
-              next token
-            </FlowStep>
-          </div>
           <PipelineTrace />
         </Card>
 
         <Note className="mt-4">
-          <strong className="font-bold text-ink">logits</strong> یعنی امتیازهای
-          خامِ مدل پیش از تبدیل‌شدن به احتمال؛ مدل بعد از این‌که به هر توکنِ
-          ممکن یه امتیاز داد، با softmax اون‌ها رو به درصدهایی تبدیل می‌کنه که
-          جمعشون ۱۰۰ می‌شه.
+          نکتهٔ مهم: مدل تو هر بار فقط یه توکن جدید می‌سازه. بعد اون توکن به
+          متن اضافه می‌شه و دفعهٔ بعد مدل کل متنِ تا اینجا رو (به عنوان context)
+          می‌بینه. به همین دلیل تولید متن یه حلقهٔ تکراریه، نه یه یه‌باره
+          جواب‌دادن.
         </Note>
+
+        <Recap>
+          برای ساختن هر توکن، کل متنِ تا اینجا توکنایز می‌شه، از embedding و
+          اطلاعات موقعیت رد می‌شه، از لایه‌های ترنسفورمر عبور می‌کنه، آخرین
+          بردار به امتیاز همهٔ توکن‌های واژگان تبدیل می‌شه (logits)، با softmax
+          به احتمال تبدیل می‌شه و یکی از اون‌ها انتخاب می‌شه؛ بعد همین حلقه
+          دوباره تکرار می‌شه.
+        </Recap>
 
         {/* 15. Knowledge */}
         <SectionHeading id="knowledge">
           ۱۵. «دانش» تو یه LLM کجاست؟
         </SectionHeading>
-        <Lead>این قسمت معمولاً سوءتفاهم ایجاد می‌کنه:</Lead>
+        <Lead>
+          وقتی مدل جواب می‌ده، اطلاعات رو از دو منبع کاملاً متفاوت می‌گیره. قاطی
+          کردن این دو تا باعث خیلی از سوءتفاهم‌ها دربارهٔ LLMها می‌شه:
+        </Lead>
 
-        <Card className="mt-5">
-          <div className="divide-y divide-dashed divide-border">
-            <div className="py-3 text-[0.92rem] leading-loose text-ink">
-              ❌ تصور غلط:{" "}
-              <InlineCode>Knowledge → Database → Answer</InlineCode>
-            </div>
-            <div className="py-3 text-[0.92rem] leading-loose text-ink">
-              ✅ واقعیت:{" "}
-              <InlineCode>
-                training data → optimization → billions of parameters → learned
-                representations → next-token probabilities
-              </InlineCode>
-            </div>
-          </div>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <Card>
+            <p className="text-[0.9rem] font-semibold text-ink">
+              🧠 دانش یادگرفته‌شده (تو پارامترها)
+            </p>
+            <ul className="mt-2 space-y-1.5 text-[0.88rem] leading-loose text-muted">
+              <li>• از training میاد و تو وزن‌های مدل پخش شده.</li>
+              <li>
+                • تو یه جدول یا دیتابیس نیست که بشه توش یه ردیف پیدا کرد.
+              </li>
+              <li>
+                • بعد از training ثابته؛ اطلاعات جدید بدون training یا context
+                واردش نمی‌شه.
+              </li>
+              <li>• می‌تونه ناقص، قدیمی یا اشتباه باشه.</li>
+            </ul>
+          </Card>
+          <Card>
+            <p className="text-[0.9rem] font-semibold text-ink">
+              📄 اطلاعات داخل context
+            </p>
+            <ul className="mt-2 space-y-1.5 text-[0.88rem] leading-loose text-muted">
+              <li>
+                • همون لحظه به مدل داده می‌شه: system prompt، سند، تاریخچه،
+                خروجی ابزار.
+              </li>
+              <li>• فقط تا وقتی داخل پنجرهٔ context باشه دیده می‌شه.</li>
+              <li>
+                • می‌تونه جدیدترین و دقیق‌ترین اطلاعات رو به مدل بده.
+              </li>
+              <li>• اگه از پنجره بیرون بره، مدل دیگه نمی‌بینش.</li>
+            </ul>
+          </Card>
+        </div>
+
+        <Card className="mt-4">
+          <p className="text-[0.9rem] font-semibold text-ink">
+            یه مثال: پاریس از کجا میاد؟
+          </p>
+          <p className="mt-2 text-[0.9rem] leading-loose text-muted">
+            وقتی می‌پرسی «پایتخت فرانسه کجاست؟»، مدل{" "}
+            <InlineCode>Paris</InlineCode> رو از یه جدول درنمی‌آره. وزن‌ها تو
+            training طوری تنظیم شدن که با دیدن این الگو، احتمال{" "}
+            <InlineCode>Paris</InlineCode> بالا بره. ولی اگه ازش قیمت دلار
+            امروز رو بپرسی، این اطلاعات تو وزن‌ها نیست (یا مال خیلی قبله)؛ مدل
+            باید یا بگه نمی‌دونه، یا اطلاعاتش از context یا ابزار بهش برسه.
+            وگرنه ممکنه یه جواب به‌ظاهر منطقی ولی غلط بسازه.
+          </p>
         </Card>
 
         <Note className="mt-4">
-          یعنی دانش، به شکلی توزیع شده تو پارامترهای مدل رمزگذاری شده. به همین
-          دلیله که نمی‌شه یه LLM رو مثل یه دیتابیس ساده پرس‌وجو کرد.
+          به همین دلیل مدل وقتی چیزی رو نمی‌دونه ولی باید جواب بده، ممکنه یه
+          جواب روان ولی غلط بسازه؛ به این می‌گن توهم‌زنی (hallucination). این
+          فقط برای اطلاعات جدید نیست؛ گاهی مدل الگوها رو اشتباه ترکیب می‌کنه یا
+          چیزی رو با اطمینان اشتباه می‌گه.
         </Note>
+
+        <Recap>
+          مدل دو منبع اطلاعات داره: دانش یادگرفته‌شده تو پارامترها (از training)
+          و اطلاعاتی که تو context بهش داده می‌شه. دانش پارامتری تو دیتابیس یا
+          جدول نیست؛ به همین دلیله که مدل می‌تونه روان و مطمئن جواب بده، حتی
+          وقتی جوابش غلطه.
+        </Recap>
 
         {/* 16. Context window */}
         <SectionHeading id="context-window">
           ۱۶. Context Window چیه؟
         </SectionHeading>
         <Lead>
-          مدل کل مکالمه رو یک جا تو ذهنش نگه نمی‌داره. فقط آخرین چند توکن رو
-          می‌بینه و بقیه برای مدل وجود ندارن. به این بازه می‌گن{" "}
+          مدل کل مکالمه رو تو یه حافظهٔ دائمی نگه نمی‌داره. هر بار فقط یه بازهٔ
+          محدود از توکن‌ها رو می‌بینه که بهش می‌گن{" "}
           <strong className="font-bold text-ink">پنجرهٔ context</strong> (Context
-          Window)، یعنی مقدار متنی که مدل تو هر لحظه می‌تونه بخونه. تو مثال زیر
-          هر کلمه رو یه توکن گرفتیم. اسلایدر رو جابه‌جا کن و ببین مدل کجا جواب
-          رو از دست می‌ده:
+          Window). این پنجره فقط متن کاربر نیست: system prompt، تاریخچهٔ مکالمه،
+          سندها و خروجی ابزارها هم همه با هم تو همین بودجه حساب می‌شن. تو مثال
+          زیر اسلایدر رو جابه‌جا کن و ببین کی اطلاعات از پنجره بیرون می‌افته:
         </Lead>
 
         <div className="mt-5">
           <ContextWindowDemo />
         </div>
 
+        <Card className="mt-4">
+          <p className="text-[0.9rem] font-semibold text-ink">
+            چیزهایی که با هم تو پنجره جا می‌شن
+          </p>
+          <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-xl border border-border bg-surface-2 p-3 text-[0.84rem] leading-loose text-ink">
+              <strong className="font-bold">System prompt</strong>
+              <br />
+              دستورهای اولیه، مثل «مفید و مختصر جواب بده».
+            </div>
+            <div className="rounded-xl border border-border bg-surface-2 p-3 text-[0.84rem] leading-loose text-ink">
+              <strong className="font-bold">تاریخچهٔ مکالمه</strong>
+              <br />
+              پیام‌های قبلی کاربر و مدل که برنامه دوباره می‌فرسته.
+            </div>
+            <div className="rounded-xl border border-border bg-surface-2 p-3 text-[0.84rem] leading-loose text-ink">
+              <strong className="font-bold">سندها و خروجی ابزارها</strong>
+              <br />
+              متن‌هایی که برنامه ضمیمه می‌کنه یا نتیجهٔ جستجو و ابزارها.
+            </div>
+            <div className="rounded-xl border border-border bg-surface-2 p-3 text-[0.84rem] leading-loose text-ink">
+              <strong className="font-bold">پیام فعلی</strong>
+              <br />
+              چیزی که همین الان از مدل پرسیده می‌شه.
+            </div>
+          </div>
+        </Card>
+
         <Aside>
-          تو مدل‌های واقعی پنجره خیلی بزرگ‌تره (از چند هزار تا صدها هزار توکن)،
-          ولی مفهوم همونه: هر چی بیرون پنجره بمونه، برای مدل وجود نداره. اندازهٔ
-          دقیقش به هر مدل بستگی داره.
+          تو مدل‌های واقعی پنجره خیلی بزرگ‌تره (از چند هزار تا صدها هزار توکن، و
+          تو بعضی مدل‌ها بیشتر)، ولی مفهوم همونه: هر چی بیرون پنجره بمونه، برای
+          مدل وجود نداره. اندازهٔ دقیقش به هر مدل بستگی داره.
         </Aside>
 
         <Note className="mt-4">
           یه نکتهٔ مهم: مدل خودش حافظه یا حالت پایدار نداره؛ در هر نوبت، برنامه
-          (یا API) کل مکالمهٔ داخل پنجره رو دوباره به مدل می‌فرسته. به همین دلیل
-          وقتی پنجره پر می‌شه، پیام‌های قدیمی‌تر از context حذف می‌شن.
+          (یا API) کل محتوای داخل پنجره رو دوباره به مدل می‌فرسته. وقتی پنجره پر
+          می‌شه، برنامه باید تصمیم بگیره چی رو نگه داره و چی رو حذف یا خلاصه
+          کنه. به همین دلیل خیلی از اپ‌ها تاریخچه رو خلاصه می‌کنن یا فقط
+          بخش‌های لازم رو می‌فرستن.
         </Note>
+
+        <Recap>
+          مدل حافظهٔ دائمی نداره؛ هر بار فقط توکن‌های داخل پنجرهٔ context رو
+          می‌بینه — شامل system prompt، تاریخچه، سندها و خروجی ابزارها — و
+          برنامه باید محتوای لازم رو دوباره براش بفرسته. هر چی از پنجره بیرون
+          بره، برای مدل دیگه وجود نداره.
+        </Recap>
 
         {/* 17. Meaning */}
         <SectionHeading id="understanding">
           ۱۷. مدل از کجا «معنی» رو می‌فهمه؟
         </SectionHeading>
         <Lead>
-          این سؤال عمیق‌تره. مدل به معنای انسانیِ «آگاهی» یا «درک کردن» نداره.
-          ولی تو فضای پُربُعدی خودش، بازنمایی‌هایی می‌سازه که روابط خیلی پیچیده‌ای
-          رو رمزگذاری می‌کنن. مثلاً بازنمایی‌های{" "}
-          <InlineCode>cat, dog, animal, pet, veterinarian, food</InlineCode> تو
-          فضای خاصی قرار می‌گیرن که روابط معنایی رو منعکس می‌کنه. و Attention
-          اجازه می‌ده این بازنمایی‌ها بسته به context با هم تعامل داشته باشن. از
-          ترکیب این دو، رفتاری پیچیده پدید میاد که از بیرون شبیه «فهمیدن» به نظر
-          می‌رسه.
+          «فهمیدن» یه کلمهٔ لغزنده‌ست. اگه منظورمون آگاهی یا تجربهٔ انسانی باشه،
+          مدل اون رو نداره. ولی اگه منظورمون این باشه که مدل روابط بین چیزها رو
+          بفهمه و بسته به موقعیت رفتار درست‌تری داشته باشه، این کار رو با چند
+          مکانیزم انجام می‌ده:
         </Lead>
+
+        <Card className="mt-5">
+          <div className="divide-y divide-dashed divide-border">
+            <div className="flex gap-3 py-3">
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[0.72rem] font-bold text-accent">
+                ۱
+              </span>
+              <p className="text-[0.88rem] leading-loose text-muted">
+                <strong className="font-bold text-ink">
+                  Embedding: معنی به شکل نزدیکی.
+                </strong>{" "}
+                کلمه‌هایی که تو متن‌های مشابه ظاهر می‌شن، معمولاً Vectorهای
+                نزدیک‌تری می‌گیرن. مثلاً{" "}
+                <InlineCode>cat</InlineCode> و <InlineCode>dog</InlineCode> به
+                هم نزدیک‌ترن تا <InlineCode>cat</InlineCode> و{" "}
+                <InlineCode>banana</InlineCode>.
+              </p>
+            </div>
+            <div className="flex gap-3 py-3">
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[0.72rem] font-bold text-accent">
+                ۲
+              </span>
+              <p className="text-[0.88rem] leading-loose text-muted">
+                <strong className="font-bold text-ink">
+                  Attention: معنی به context وابسته می‌شه.
+                </strong>{" "}
+                کلمهٔ <InlineCode>bank</InlineCode> تو «کنار رودخانه» و «حساب
+                بانکی» بازنمایی متفاوتی می‌گیره، چون Attention اطلاعات
+                کلمه‌های اطراف رو واردش می‌کنه.
+              </p>
+            </div>
+            <div className="flex gap-3 py-3">
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[0.72rem] font-bold text-accent">
+                ۳
+              </span>
+              <p className="text-[0.88rem] leading-loose text-muted">
+                <strong className="font-bold text-ink">
+                  لایه‌ها: ترکیب ویژگی‌ها.
+                </strong>{" "}
+                Attention و MLP لایه به لایه ویژگی‌های ساده‌تر رو ترکیب می‌کنن و
+                الگوهای انتزاعی‌تر می‌سازن؛ مثلاً رابطه‌ای مثل «پایتخت فرانسه»
+                رو به <InlineCode>Paris</InlineCode> وصل می‌کنن.
+              </p>
+            </div>
+          </div>
+        </Card>
+
+        <Note className="mt-4">
+          این که دقیقاً کدوم عدد یا کدوم نورون چه معنایی داره لزوماً مشخص نیست؛
+          بازنمایی‌ها توزیع‌شده‌ان و مدل خودش تو training یادشون گرفته. برای همین
+          جمله‌هایی مثل «مدل این کلمه رو تو این نورون ذخیره کرده» معمولاً
+          ساده‌سازی‌ان.
+        </Note>
+
+        <Aside>
+          پس «فهمیدن» مدل یعنی چی؟ مدل معنی رو تجربه نمی‌کنه؛ ولی روابط آماری و
+          معنایی رو تو بازنمایی‌ها و وزن‌هاش رمزگذاری می‌کنه و تو context ازشون
+          استفاده می‌کنه. از بیرون، همین رفتار می‌تونه شبیه فهمیدن به نظر برسه،
+          ولی با آگاهی انسانی یکی نیست.
+        </Aside>
+
+        <Recap>
+          معنی تو embeddingها، Attention و لایه‌های ترنسفورمر شکل می‌گیره؛ مدل
+          آگاهی انسانی نداره، ولی روابط معنایی رو طوری رمزگذاری می‌کنه که
+          رفتارش از بیرون شبیه فهمیدن به نظر برسه.
+        </Recap>
 
         {/* Summary */}
         <SectionHeading id="summary">
@@ -899,13 +1274,22 @@ export default function Home() {
           LLM تو ساده‌ترین تعریف، یه شبکهٔ عصبی Transformer بزرگه که با دیدن حجم
           عظیمی از متن، پارامترهاش رو طوری یاد می‌گیره که بتونه توکن بعدی رو
           پیش‌بینی کنه. Embeddingها متن رو به فضای عددی می‌برن، Attention روابط
-          context رو استخراج می‌کنه، و لایه‌های Transformer این بازنمایی‌ها رو
-          بارها به روز می‌کنن.
+          context رو استخراج می‌کنه، لایه‌های Transformer بازنمایی‌ها رو بارها
+          به‌روز می‌کنن و هنگام تولید، مدل فقط از پنجرهٔ محدود context استفاده
+          می‌کنه.
         </Note>
+
+        <Recap>
+          اگه بخوای یه جمله از همهٔ این راهنما یادت بمونه: LLM یه ماشین
+          پیش‌بینی توکن بعده که دانشش تو وزن‌های یادگرفته‌شده پخش شده، فقط
+          پنجرهٔ محدودی از context رو می‌بینه و توکن‌ها رو یکی‌یکی می‌سازه.
+        </Recap>
 
         <p className="mt-8 text-center text-base font-bold text-accent">
           🎉 همین جا کل اسکلت یه LLM رو، قدم به قدم و با دست خودت، ساختی.
         </p>
+
+        <Glossary />
 
         <footer className="mt-14 border-t border-border pt-6 text-center text-xs leading-loose text-muted">
           ساختهٔ{" "}
@@ -919,7 +1303,7 @@ export default function Home() {
           </a>{" "}
           · سورس‌کد روی{" "}
           <a
-            href="https://github.com/ehsanmmd"
+            href="https://github.com/ehsanmmd/llm-explainer"
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-ink transition-colors hover:text-accent"

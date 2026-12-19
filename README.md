@@ -1,21 +1,30 @@
 # توکن چیه؟ — LLM Explainer
 
-A Persian (RTL) interactive guide to how large language models work, from tokens and embeddings to attention, transformers, training, and context windows.
+A Persian (RTL) interactive guide to how large language models work — from tokens and embeddings to attention, transformers, training, parameters, and context windows.
 
-Built with Next.js (App Router), React, TypeScript, and Tailwind CSS. The Vazirmatn font is self-hosted, so the site works without external font requests.
+Built with Next.js (App Router), React, TypeScript, and Tailwind CSS. Vazirmatn is self-hosted, so the site makes no external font requests.
 
-## Features
+## What's inside
 
-- 17 progressive sections with bridging questions between concepts
-- Interactive demos: next-token prediction, approximate tokenizer, Persian/English token comparison, embedding distance, polysemy (`bank`), attention weights, QKV, positional information, training steps, and context window
-- Light and dark mode (system-aware, persisted)
-- Sticky section navigation on desktop, drawer navigation on mobile, reading progress bar
-- Accessible focus states, live regions, reduced-motion support
-- Self-hosted Vazirmatn variable font
+- 17 numbered sections plus an intro and a 6-concept summary, with bridging questions between concepts
+- A real tokenizer demo powered by `gpt-tokenizer` (`o200k_base`), lazy-loaded in the browser
+- Persian/English token comparison with real token counts
+- Interactive embedding explorer with clickable points, Euclidean distance, and per-word vector dimensions
+- Contextual embedding (`bank`) gauge that shifts as context words are toggled on and off
+- Attention explorer and a step-by-step Query/Key/Value demo
+- Positional information, feed-forward network, and transformer block demos
+- Training loop with loss, gradient, and learning-rate controls
+- Parameter memory calculator with model-size presets and precision choices
+- 9-step pipeline walkthrough from text to next-token probabilities
+- Context window demo and a collapsible 23-term glossary
+- Light/dark theme, sticky desktop TOC, mobile drawer navigation, and a reading progress bar
+- RTL layout, accessible controls and live regions, reduced-motion support
 
 ## Notes on accuracy
 
-The tokenizer and numerical demos are simplified teaching approximations, not the output of a production model. The UI labels them as such.
+- Token counts and token IDs come from the real `o200k_base` tokenizer (the GPT-4o/newer OpenAI-family encoding). Other models use different tokenizers, so results can differ.
+- Attention weights, embedding vectors, distances, losses, probabilities, parameter counts, and pipeline activations are simplified teaching examples unless labeled otherwise. The UI marks them as such.
+- The guide focuses on concepts, not on reproducing the exact behavior of a specific production model.
 
 ## Development
 
@@ -32,6 +41,10 @@ Open [http://localhost:3000](http://localhost:3000).
 pnpm build
 pnpm start
 ```
+
+## Deployment
+
+The project is a standard Next.js app and can be deployed to Vercel or any Node.js host. Import the repository and use the default build settings; no extra configuration is required.
 
 ## License
 

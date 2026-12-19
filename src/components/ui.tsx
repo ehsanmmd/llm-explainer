@@ -1,4 +1,67 @@
 import type { ReactNode } from "react";
+import type { Part } from "@/lib/content";
+
+export function PartDivider({ part }: { part: Part }) {
+  return (
+    <div
+      id={part.id}
+      className="mt-16 scroll-mt-24 rounded-2xl border border-accent/20 bg-accent-soft/50 px-5 py-5 sm:px-6 sm:py-6"
+    >
+      <div className="flex flex-wrap items-center gap-2.5">
+        <span className="rounded-full bg-accent px-3 py-1 text-[0.72rem] font-bold text-white">
+          بخش {part.number} از ۳
+        </span>
+        <span className="text-[0.74rem] font-medium text-muted">
+          {part.time}
+        </span>
+      </div>
+      <h2 className="mt-3 text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
+        {part.title}
+      </h2>
+      <p className="mt-2 text-[0.92rem] leading-loose text-muted">
+        {part.description}
+      </p>
+    </div>
+  );
+}
+
+export function Recap({ children }: { children: ReactNode }) {
+  return (
+    <div className="mt-5 flex items-start gap-3 rounded-xl border border-border bg-surface px-4 py-3">
+      <span
+        aria-hidden
+        className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-bold text-accent"
+      >
+        ✓
+      </span>
+      <div>
+        <p className="text-[0.72rem] font-bold text-accent">در یک جمله</p>
+        <p className="mt-0.5 text-[0.92rem] leading-loose text-ink">
+          {children}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export function SimulationNote({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <p
+      className={`rounded-lg bg-surface-2 px-3 py-2 text-[0.78rem] leading-loose text-muted ${className}`}
+    >
+      <span className="me-1.5 rounded-full bg-surface px-2 py-0.5 text-[0.68rem] font-bold text-muted">
+        نمونهٔ ساده‌شده
+      </span>
+      {children}
+    </p>
+  );
+}
 
 export function BarRow({
   label,

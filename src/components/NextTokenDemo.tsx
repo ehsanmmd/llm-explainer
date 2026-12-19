@@ -1,30 +1,57 @@
 "use client";
 
 import { useState } from "react";
-import { PREDICT_CHAINS } from "@/lib/content";
+import { PREDICT_CHAINS, type PredictOption } from "@/lib/content";
+import { toFa } from "@/lib/format";
+
+type HistoryItem = { text: string; pct: number; byModel: boolean };
+
+function topOption(options: readonly PredictOption[]) {
+  return options.reduce((best, option) =>
+    option.pct > best.pct ? option : best,
+  );
+}
 
 export function NextTokenDemo() {
   const [chainKey, setChainKey] = useState<"fa" | "en">("fa");
-  const [state, setState] = useState({
-    text: PREDICT_CHAINS.fa.start,
-    step: 0,
-  });
+  const [history, setHistory] = useState<HistoryItem[]>([]);
 
   const chain = PREDICT_CHAINS[chainKey];
-  const done = state.step >= chain.steps.length;
-  const options = done ? [] : chain.steps[state.step];
+  const totalSteps = chain.steps.length;
+  const step = history.length;
+  const done = step >= totalSteps;
+  const options = done ? [] : chain.steps[step];
+  const top = options.length > 0 ? topOption(options) : null;
+  const fullText = chain.start + history.map((item) => item.text).join("");
+
+  const last = history.length > 0 ? history[history.length - 1] : null;
+  const lastTop = last
+    ? topOption(chain.steps[history.length - 1])
+    : null;
+  const lastWasTop = last && lastTop ? last.text === lastTop.text : false;
 
   const startChain = (key: "fa" | "en") => {
     setChainKey(key);
-    setState({ text: PREDICT_CHAINS[key].start, step: 0 });
+    setHistory([]);
   };
 
-  const choose = (text: string, pct: number) => {
-    void pct;
-    setState((prev) => ({
-      text: prev.text + text,
-      step: prev.step + 1,
-    }));
+  const choose = (option: PredictOption) => {
+    if (done) return;
+    setHistory((prev) => [
+      ...prev,
+      { text: option.text, pct: option.pct, byModel: false },
+    ]);
+  };
+
+  const letModelFinish = () => {
+    setHistory((prev) => {
+      if (prev.length >= totalSteps) return prev;
+      const rest = chain.steps.slice(prev.length).map((stepOptions) => {
+        const best = topOption(stepOptions);
+        return { text: best.text, pct: best.pct, byModel: true };
+      });
+      return [...prev, ...rest];
+    });
   };
 
   return (
@@ -57,7 +84,33 @@ export function NextTokenDemo() {
         aria-live="polite"
         className="min-h-12 rounded-xl border border-border bg-surface-2 px-4 py-3 text-[1.08rem] leading-loose text-ink"
       >
-        {state.text}
+        <span>{chain.start}</span>
+        {history.map((item, index) => (
+          <span
+            key={`${item.text}-${index}`}
+            className="whitespace-pre-wrap rounded-md bg-tok1 px-0.5 font-semibold text-ink"
+          >
+            {item.text}
+          </span>
+        ))}
+      </div>
+
+      <div className="mt-3 flex items-center justify-between gap-2">
+        <span className="text-[0.78rem] font-semibold text-muted">
+          {done
+            ? "جمله کامل شد"
+            : `قدم ${toFa(step + 1)} از ${toFa(totalSteps)}`}
+        </span>
+        <div className="flex items-center gap-1.5" aria-hidden>
+          {chain.steps.map((_, index) => (
+            <span
+              key={index}
+              className={`size-2 rounded-full transition-colors ${
+                index < step ? "bg-accent" : "bg-border"
+              }`}
+            />
+          ))}
+        </div>
       </div>
 
       <div
@@ -65,44 +118,93 @@ export function NextTokenDemo() {
         role="group"
         aria-label="گزینه‌های توکن بعدی"
       >
-        {options.map((option) => (
-          <button
-            key={option.text}
-            type="button"
-            onClick={() => choose(option.text, option.pct)}
-            className="relative flex w-full cursor-pointer items-center justify-between gap-3 overflow-hidden rounded-xl border border-border bg-surface px-3.5 py-2.5 text-start text-[0.95rem] text-ink transition-colors hover:border-accent"
-          >
-            <span
-              aria-hidden
-              className="candidate-fill absolute inset-y-0 start-0 bg-tok3"
-              style={{ width: `${option.pct}%` }}
-            />
-            <span className="relative z-10 font-medium">
-              {option.text.trim()}
-            </span>
-            <span className="relative z-10 shrink-0 text-xs text-muted">
-              {option.pct}%
-            </span>
-          </button>
-        ))}
+        {options.map((option) => {
+          const isTop = top?.text === option.text;
+          return (
+            <button
+              key={option.text}
+              type="button"
+              onClick={() => choose(option)}
+              className="relative flex w-full cursor-pointer items-center justify-between gap-3 overflow-hidden rounded-xl border border-border bg-surface px-3.5 py-2.5 text-start text-[0.95rem] text-ink transition-colors hover:border-accent"
+            >
+              <span
+                aria-hidden
+                className="candidate-fill absolute inset-y-0 start-0 bg-tok3"
+                style={{ width: `${option.pct}%` }}
+              />
+              <span className="relative z-10 flex flex-wrap items-center gap-2 font-medium">
+                <span dir={chain.dir}>{option.text.trim()}</span>
+                {isTop && (
+                  <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[0.65rem] font-bold text-accent">
+                    محتمل‌ترین
+                  </span>
+                )}
+              </span>
+              <span className="relative z-10 shrink-0 text-xs text-muted">
+                {toFa(option.pct)}٪
+              </span>
+            </button>
+          );
+        })}
       </div>
 
-      <div
-        aria-live="polite"
-        className={`mt-3 text-sm font-semibold text-accent ${
-          done ? "block" : "hidden"
-        }`}
-      >
-        تموم شد — همین جوری، توکن به توکن، یه جملهٔ کامل ساخته شد!
-      </div>
+      {last && lastTop && (
+        <p
+          aria-live="polite"
+          className="mt-3 rounded-xl bg-surface-2 px-3.5 py-2.5 text-[0.84rem] leading-loose text-ink"
+        >
+          {last.byModel ? (
+            <>
+              مدل بقیهٔ جمله رو با محتمل‌ترین گزینه‌ها کامل کرد؛ یعنی هر بار
+              گزینه‌ای رو انتخاب کرد که بالاترین احتمال رو داشت.
+            </>
+          ) : lastWasTop ? (
+            <>
+              تو <b dir="auto">«{last.text.trim()}»</b> رو انتخاب کردی که
+              محتمل‌ترین گزینه بود ({toFa(last.pct)}٪). مدل واقعی هم معمولاً
+              همین گزینهٔ با بالاترین احتمال رو برمی‌داره.
+            </>
+          ) : (
+            <>
+              تو <b dir="auto">«{last.text.trim()}»</b> رو انتخاب کردی (
+              {toFa(last.pct)}٪)؛ ولی محتمل‌ترین گزینه{" "}
+              <b dir="auto">«{lastTop.text.trim()}»</b> بود (
+              {toFa(lastTop.pct)}٪). مدل واقعی معمولاً بالاترین احتمال رو
+              انتخاب می‌کنه، ولی گاهی از گزینه‌های دیگه هم نمونه می‌گیره.
+            </>
+          )}
+        </p>
+      )}
 
-      <button
-        type="button"
-        onClick={() => startChain(chainKey)}
-        className="mt-3 cursor-pointer rounded-full border border-border bg-surface-2 px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent"
-      >
-        شروع دوباره
-      </button>
+      {done && (
+        <p
+          aria-live="polite"
+          className="mt-3 rounded-xl bg-accent-soft px-3.5 py-2.5 text-[0.86rem] leading-loose font-semibold text-ink"
+        >
+          تموم شد — همین جوری، توکن به توکن، یه جملهٔ کامل ساخته شد! 🎉{" "}
+          <span dir={chain.dir} className="font-normal">
+            ({fullText.trim()})
+          </span>
+        </p>
+      )}
+
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={letModelFinish}
+          disabled={done}
+          className="cursor-pointer rounded-full border border-border bg-surface-2 px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-border"
+        >
+          بذار مدل بقیه رو کامل کنه
+        </button>
+        <button
+          type="button"
+          onClick={() => startChain(chainKey)}
+          className="cursor-pointer rounded-full border border-border bg-surface-2 px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent"
+        >
+          شروع دوباره
+        </button>
+      </div>
     </div>
   );
 }

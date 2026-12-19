@@ -2,7 +2,20 @@
 
 import { useMemo, useState } from "react";
 import { EMBED_WORDS } from "@/lib/content";
+import { toFa } from "@/lib/format";
 import { euclidean } from "@/lib/tokenizer";
+import { SimulationNote } from "./ui";
+
+const LABEL_POSITION: Record<string, string> = {
+  cat: "bottom-full left-1/2 mb-1 -translate-x-1/2",
+  dog: "top-full left-1/2 mt-1 -translate-x-1/2",
+  car: "left-full top-1/2 ml-1 -translate-y-1/2",
+  banana: "left-full top-1/2 ml-1 -translate-y-1/2",
+};
+
+function formatNumber(value: number) {
+  return toFa(value.toFixed(2)).replace(".", "٫");
+}
 
 export function EmbeddingScatter() {
   const [selected, setSelected] = useState<string[]>([]);
@@ -40,50 +53,100 @@ export function EmbeddingScatter() {
     });
   };
 
-  let result = "دو کلمه رو انتخاب کن تا فاصلهٔ اون‌ها تو فضای vector حساب بشه.";
+  let distance: number | null = null;
+  let verdict: string | null = null;
   if (selected.length === 2) {
     const [first, second] = selected;
-    const distance = euclidean(EMBED_WORDS[first], EMBED_WORDS[second]);
-    let verdict: string;
+    distance = euclidean(EMBED_WORDS[first], EMBED_WORDS[second]);
     if (distance < maxDistance * 0.35) verdict = "خیلی نزدیک";
     else if (distance < maxDistance * 0.7) verdict = "نسبتاً دور";
     else verdict = "خیلی دور";
+  }
 
-    result = `فاصلهٔ ${first} و ${second} = ${distance.toFixed(2)} — یعنی از نظر مدل ${verdict} هستن.`;
+  let result = "دو کلمه رو انتخاب کن تا فاصلهٔ اون‌ها تو فضای vector حساب بشه.";
+  if (selected.length === 2 && distance !== null) {
+    const [first, second] = selected;
+    result = `فاصلهٔ ${first} و ${second} = ${formatNumber(distance)} — یعنی از نظر مدل ${verdict} هستن.`;
+  } else if (selected.length === 1) {
+    result = `«${selected[0]}» انتخاب شد؛ یه کلمهٔ دیگه هم انتخاب کن تا فاصله‌شون حساب بشه.`;
   }
 
   return (
     <div className="card-shadow rounded-2xl border border-border bg-surface p-5 sm:p-6">
-      <p className="text-[0.9rem] font-semibold text-ink">
-        Vector (Embedding) — دو کلمه انتخاب کن تا فاصلهٔ واقعی رو ببینی
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-[0.9rem] font-semibold text-ink">
+          Vector (Embedding) — دو کلمه انتخاب کن تا فاصلهٔ واقعی رو ببینی
+        </p>
+        {selected.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setSelected([])}
+            className="cursor-pointer rounded-full border border-border bg-surface-2 px-3 py-1 text-[0.72rem] font-medium text-muted transition-colors hover:border-accent hover:text-ink"
+          >
+            پاک کردن انتخاب
+          </button>
+        )}
+      </div>
+
+      <p className="mt-1 text-[0.8rem] text-muted">
+        روی نقطه‌های نمودار یا دکمه‌های پایین کلیک کن.
       </p>
 
       <div
         dir="ltr"
         className="relative mx-auto mt-4 h-64 w-full max-w-[360px] rounded-xl border border-border bg-surface-2"
       >
+        {selected.length === 2 && (
+          <svg
+            aria-hidden
+            className="pointer-events-none absolute inset-0 z-0 h-full w-full"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+          >
+            <line
+              x1={positions[selected[0]].x}
+              y1={positions[selected[0]].y}
+              x2={positions[selected[1]].x}
+              y2={positions[selected[1]].y}
+              stroke="var(--accent)"
+              strokeWidth={2}
+              strokeDasharray="5 5"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+        )}
+
         {Object.entries(EMBED_WORDS).map(([name]) => {
           const position = positions[name];
           const isSelected = selected.includes(name);
           return (
-            <div key={name}>
+            <button
+              key={name}
+              type="button"
+              onClick={() => toggle(name)}
+              aria-pressed={isSelected}
+              aria-label={`انتخاب ${name}`}
+              style={{ left: `${position.x}%`, top: `${position.y}%` }}
+              className="group absolute z-10 flex size-8 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
               <span
                 aria-hidden
-                style={{ left: `${position.x}%`, top: `${position.y}%` }}
-                className={`absolute z-10 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-accent transition-colors ${
-                  isSelected ? "bg-accent" : "bg-tok3"
+                className={`block size-4 rounded-full border-2 border-accent transition-colors ${
+                  isSelected
+                    ? "bg-accent"
+                    : "bg-tok3 group-hover:bg-accent-soft"
                 }`}
               />
               <span
                 aria-hidden
-                style={{ left: `${position.x}%`, top: `${position.y}%` }}
-                className={`pointer-events-none absolute z-10 translate-x-2 -translate-y-2 text-xs font-semibold ${
-                  isSelected ? "text-accent" : "text-ink"
-                }`}
+                dir="ltr"
+                className={`absolute whitespace-nowrap text-xs font-semibold ${
+                  LABEL_POSITION[name] ?? "left-full ml-1"
+                } ${isSelected ? "text-accent" : "text-ink"}`}
               >
                 {name}
               </span>
-            </div>
+            </button>
           );
         })}
       </div>
@@ -120,11 +183,67 @@ export function EmbeddingScatter() {
       >
         {result}
       </p>
-      <p className="mt-2 text-[0.82rem] leading-loose text-muted">
-        این فقط یه برش دوبعدی از یه vector چندبعدیه؛ ولی همین هم نشون می‌ده که
-        cat و dog تو فضای vector به هم نزدیکن؛ این نزدیکی ربطی به شمارهٔ ID
-        شون نداره و از معنا میاد.
-      </p>
+
+      {distance !== null && (
+        <div className="mt-2 flex items-center gap-3">
+          <span className="shrink-0 text-[0.72rem] text-muted">نزدیک</span>
+          <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-2">
+            <div
+              className="h-full rounded-full bg-accent transition-all duration-300"
+              style={{ width: `${(distance / maxDistance) * 100}%` }}
+            />
+          </div>
+          <span className="shrink-0 text-[0.72rem] text-muted">دور</span>
+        </div>
+      )}
+
+      {selected.length > 0 && (
+        <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+          {selected.map((name) => (
+            <div
+              key={name}
+              className="rounded-xl border border-border bg-surface-2 p-3"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  dir="ltr"
+                  className="font-mono text-sm font-bold text-ink"
+                >
+                  {name}
+                </span>
+                <span className="text-[0.68rem] text-muted">
+                  vector نمونه (۵ بُعد)
+                </span>
+              </div>
+              <div dir="ltr" className="mt-2 grid grid-cols-5 gap-1.5">
+                {EMBED_WORDS[name].map((value, index) => (
+                  <div
+                    key={index}
+                    className="flex flex-col items-center gap-1"
+                  >
+                    <div className="flex h-10 w-full items-end rounded bg-surface p-0.5">
+                      <span
+                        className="w-full rounded-sm bg-accent/60"
+                        style={{ height: `${Math.max(value * 100, 4)}%` }}
+                      />
+                    </div>
+                    <span className="font-mono text-[0.64rem] text-muted">
+                      {value.toFixed(2)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <SimulationNote className="mt-3">
+        این vectorها نمونهٔ دستی‌ساخته‌ان و نمودار فقط دو بُعد اولشون رو نشون
+        می‌ده (محور افقی بُعد ۱ و محور عمودی بُعد ۲). تو یه LLM واقعی این تعداد
+        صدها یا هزاره؛ ولی همین برش دوبعدی هم نشون می‌ده cat و dog به هم
+        نزدیکن و این نزدیکی ربطی به شمارهٔ IDشون نداره و از معنا میاد.
+      </SimulationNote>
     </div>
   );
 }
