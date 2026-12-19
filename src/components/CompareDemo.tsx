@@ -25,12 +25,12 @@ export function CompareDemo({ lang }: { lang: Lang }) {
   let summary: string;
   if (isLoading) {
     summary = isFa
-      ? "توکنایزر واقعی داره آماده می‌شه…"
+      ? "توکنایزر واقعی داره آماده می شه…"
       : "Getting the real tokenizer ready…";
   } else if (faCount > enCount) {
     const ratio = formatDecimal(faCount / enCount, lang, 1);
     summary = isFa
-      ? `تو این مثال، نسخهٔ فارسی تقریباً ${ratio} برابر نسخهٔ انگلیسی توکن مصرف کرده — با این که همون معنا رو می‌رسونه.`
+      ? `تو این مثال، نسخهٔ فارسی تقریباً ${ratio} برابر نسخهٔ انگلیسی توکن مصرف کرده — با این که همون معنا رو می رسونه.`
       : `In this example, the Persian version uses roughly ${ratio}× as many tokens as the English one — even though it says the same thing.`;
   } else if (enCount > faCount) {
     const ratio = formatDecimal(enCount / faCount, lang, 1);
@@ -63,7 +63,7 @@ export function CompareDemo({ lang }: { lang: Lang }) {
       </div>
       <p className="mt-2 text-[0.88rem] leading-loose text-muted">
         {isFa
-          ? "همون جمله رو به دو زبون ببین — چون سهم فارسی تو دادهٔ آموزش توکنایزر کمتره، معمولاً به توکن‌های بیشتری تقسیم می‌شه."
+          ? "همون جمله رو به دو زبون ببین — چون سهم فارسی تو دادهٔ آموزش توکنایزر کمتره، معمولاً به توکن های بیشتری تقسیم می شه."
           : "See the same sentence in both languages — since Persian has a smaller share of the tokenizer’s training data, it usually gets split into more tokens."}
       </p>
 
@@ -90,7 +90,7 @@ export function CompareDemo({ lang }: { lang: Lang }) {
       {status === "fallback" && (
         <p className="mt-3 rounded-lg bg-accent-soft px-3 py-2 text-[0.78rem] leading-loose text-accent">
           {isFa
-            ? "توکنایزر واقعی لود نشد؛ برای همین فعلاً تقسیم‌بندی تقریبی رو می‌بینی."
+            ? "توکنایزر واقعی لود نشد؛ برای همین فعلاً تقسیم بندی تقریبی رو می بینی."
             : "The real tokenizer didn’t load, so you’re seeing an approximate split for now."}
         </p>
       )}
@@ -102,7 +102,7 @@ export function CompareDemo({ lang }: { lang: Lang }) {
         <div className="flex min-h-10 flex-wrap items-center gap-1.5">
           {isLoading ? (
             <span className="text-sm text-muted">
-              {isFa ? "در حال آماده‌سازی…" : "Getting ready…"}
+              {isFa ? "در حال آماده سازی…" : "Getting ready…"}
             </span>
           ) : (
             <TokenChips tokens={faTokens ?? []} showIds={false} lang={lang} />
@@ -136,7 +136,7 @@ export function CompareDemo({ lang }: { lang: Lang }) {
         >
           {isLoading ? (
             <span className="text-sm text-muted">
-              {isFa ? "در حال آماده‌سازی…" : "Getting ready…"}
+              {isFa ? "در حال آماده سازی…" : "Getting ready…"}
             </span>
           ) : (
             <TokenChips tokens={enTokens ?? []} showIds={false} lang={lang} />

@@ -21,7 +21,7 @@ export function AttentionDemo({ lang }: { lang: Lang }) {
     <div className="card-shadow rounded-2xl border border-border bg-surface p-5 sm:p-6">
       <p className="mb-2 text-[0.82rem] font-semibold text-muted">
         {isFa
-          ? "روی هر کلمه‌ای کلیک کن تا ببینی به کدوم کلمه‌ها توجه می‌کنه"
+          ? "روی هر کلمه ای کلیک کن تا ببینی به کدوم کلمه ها توجه می کنه"
           : "Click any word to see which words it pays attention to"}
       </p>
 
@@ -51,16 +51,16 @@ export function AttentionDemo({ lang }: { lang: Lang }) {
       <p className="mt-3 text-[0.88rem] leading-loose text-muted">
         {isFa ? (
           <>
-            کلمهٔ انتخاب‌شده (آبی) داره «سؤال» می‌پرسه و به کلمه‌هایی که
-            اطلاعات مرتبط دارن توجه می‌کنه. مثلاً وقتی روی{" "}
+            کلمهٔ انتخاب شده (آبی) داره «سؤال» می پرسه و به کلمه هایی که
+            اطلاعات مرتبط دارن توجه می کنه. مثلاً وقتی روی{" "}
             <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[0.85em]">
               it
             </code>{" "}
-            کلیک کنی، می‌بینی که بیشتر از همه به{" "}
+            کلیک کنی، می بینی که بیشتر از همه به{" "}
             <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[0.85em]">
               animal
             </code>{" "}
-            توجه می‌کنه.
+            توجه می کنه.
           </>
         ) : (
           <>
@@ -81,7 +81,7 @@ export function AttentionDemo({ lang }: { lang: Lang }) {
 
       <SimulationNote className="mt-3" lang={lang}>
         {isFa
-          ? "این درصدها نمونه‌ان، نه خروجی یه مدل واقعی؛ فقط می‌خوان نشون بدن هر کلمه بیشتر به کدوم کلمه‌ها توجه می‌کنه."
+          ? "این درصدها نمونه ان، نه خروجی یه مدل واقعی؛ فقط می خوان نشون بدن هر کلمه بیشتر به کدوم کلمه ها توجه می کنه."
           : "These percentages are samples, not the output of a real model; they’re just here to show which words each word pays more attention to."}
       </SimulationNote>
 

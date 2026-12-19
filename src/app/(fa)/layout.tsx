@@ -13,7 +13,7 @@ const vazirmatn = localFont({
 export const metadata: Metadata = {
   title: "توکن چیه؟ | راهنمای تعاملی LLM از توکن تا ترنسفورمر",
   description:
-    "یک راهنمای تعاملی و فارسی برای فهمیدن اینکه LLM چطور کار می‌کند: از توکن و embedding تا attention، ترنسفورمر، training و context window.",
+    "یک راهنمای تعاملی و فارسی برای فهمیدن اینکه LLM چطور کار می کند: از توکن و embedding تا attention، ترنسفورمر، training و context window.",
   applicationName: "توکن چیه؟",
   authors: [{ name: "Ehsan Mahmoudi" }],
   alternates: {

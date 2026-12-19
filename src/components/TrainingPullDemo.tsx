@@ -12,22 +12,22 @@ const TRAIN_STEPS: Record<
     {
       label: "قبل از آموزش",
       distance: 72,
-      note: "قبل از آموزش: cat و dog تو فضای vector از هم دورن؛ مدل هنوز نمی‌دونه جایگاهشون تو جمله‌ها شبیه همه.",
+      note: "قبل از آموزش: cat و dog تو فضای vector از هم دورن؛ مدل هنوز نمی دونه جایگاهشون تو جمله ها شبیه همه.",
     },
     {
       label: "دور ۱",
       distance: 56,
-      note: "دور ۱: مدل اولین بار دید cat و dog تو جمله‌های مشابه (کنار eats و sleeps) ظاهر می‌شن؛ ذره‌ای به هم نزدیک شدن.",
+      note: "دور ۱: مدل اولین بار دید cat و dog تو جمله های مشابه (کنار eats و sleeps) ظاهر می شن؛ ذره ای به هم نزدیک شدن.",
     },
     {
       label: "دور ۲",
       distance: 40,
-      note: "دور ۲: با دیدن جمله‌های بیشتر، جایگاه‌های مشترک پررنگ‌تر شد و فاصله‌شون بازم کمتر شد.",
+      note: "دور ۲: با دیدن جمله های بیشتر، جایگاه های مشترک پررنگ تر شد و فاصله شون بازم کمتر شد.",
     },
     {
       label: "دور ۳",
       distance: 26,
-      note: "دور ۳: حالا مدل کم‌کم «رفتار مشابه» رو گرفته؛ Vectorها دارن به هم نزدیک‌تر می‌شن.",
+      note: "دور ۳: حالا مدل کم کم «رفتار مشابه» رو گرفته؛ Vectorها دارن به هم نزدیک تر می شن.",
     },
     {
       label: "دور ۴",
@@ -90,7 +90,7 @@ export function TrainingPullDemo({ lang }: { lang: Lang }) {
     <div className="card-shadow rounded-2xl border border-border bg-surface p-5 sm:p-6">
       <p className="text-[0.9rem] font-semibold text-ink">
         {isFa
-          ? "جمله‌هایی که مدل تو داده می‌بینه"
+          ? "جمله هایی که مدل تو داده می بینه"
           : "Sentences the model sees in the data"}
       </p>
 
@@ -219,7 +219,7 @@ export function TrainingPullDemo({ lang }: { lang: Lang }) {
 
       <SimulationNote className="mt-3" lang={lang}>
         {isFa
-          ? "فاصله‌ها و حرکت نقطه‌ها نمونهٔ ساده‌شده‌ان؛ هدف فقط نشون دادن اینه که دیدن جمله‌های مشابه، Vectorها رو کم‌کم به هم نزدیک می‌کنه."
+          ? "فاصله ها و حرکت نقطه ها نمونهٔ ساده شده ان؛ هدف فقط نشون دادن اینه که دیدن جمله های مشابه، Vectorها رو کم کم به هم نزدیک می کنه."
           : "The distances and moving dots are simplified samples; the goal is just to show that seeing similar sentences slowly pulls the vectors closer together."}
       </SimulationNote>
     </div>

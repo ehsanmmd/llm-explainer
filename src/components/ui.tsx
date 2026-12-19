@@ -67,8 +67,8 @@ export function SimulationNote({
       className={`rounded-lg bg-surface-2 px-3 py-2 text-[0.78rem] leading-loose text-muted ${className}`}
     >
       <span className="me-1.5 rounded-full bg-surface px-2 py-0.5 text-[0.68rem] font-bold text-muted">
-        {lang === "fa" ? "نمونهٔ ساده‌شده" : "Simplified example"}
-      </span>
+        {lang === "fa" ? "نمونهٔ ساده شده" : "Simplified example"}
+      </span>{" "}
       {children}
     </p>
   );

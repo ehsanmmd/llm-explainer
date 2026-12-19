@@ -6,7 +6,7 @@ import { TocList } from "./TocList";
 
 export function SidebarToc({ lang }: { lang: Lang }) {
   const { active } = useReaderProgress();
-  const label = lang === "fa" ? "فهرست بخش‌ها" : "Contents";
+  const label = lang === "fa" ? "فهرست بخش ها" : "Contents";
 
   return (
     <aside className="sticky top-24 hidden max-h-[calc(100dvh-7rem)] overflow-y-auto pe-2 xl:block">

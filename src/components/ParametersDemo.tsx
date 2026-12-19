@@ -16,7 +16,7 @@ const PRECISIONS = [
     label: "FP32",
     bytes: 4,
     note: {
-      fa: "دقیق‌ترین، پرمصرف‌ترین",
+      fa: "دقیق ترین، پرمصرف ترین",
       en: "Most precise, most memory-hungry",
     },
   },
@@ -24,7 +24,7 @@ const PRECISIONS = [
     label: "FP16 / BF16",
     bytes: 2,
     note: {
-      fa: "رایج‌ترین برای اجرا",
+      fa: "رایج ترین برای اجرا",
       en: "Most common for inference",
     },
   },
@@ -32,7 +32,7 @@ const PRECISIONS = [
     label: "INT8",
     bytes: 1,
     note: {
-      fa: "فشرده‌تر، با کمی افت دقت",
+      fa: "فشرده تر، با کمی افت دقت",
       en: "More compact, with a small accuracy drop",
     },
   },
@@ -70,7 +70,7 @@ export function ParametersDemo({ lang }: { lang: Lang }) {
     <div className="card-shadow rounded-2xl border border-border bg-surface p-5 sm:p-6">
       <p className="text-[0.9rem] font-semibold text-ink">
         {isFa
-          ? "ماشین‌حساب حافظه: این مدل چقدر جا می‌گیره؟"
+          ? "ماشین حساب حافظه: این مدل چقدر جا می گیره؟"
           : "Memory calculator: how much room does this model take?"}
       </p>
 
@@ -106,13 +106,13 @@ export function ParametersDemo({ lang }: { lang: Lang }) {
 
       <div className="mt-4">
         <p className="mb-2 text-[0.78rem] font-semibold text-muted">
-          {isFa ? "دقت ذخیره‌سازی هر پارامتر" : "Precision per parameter"}
+          {isFa ? "دقت ذخیره سازی هر پارامتر" : "Precision per parameter"}
         </p>
         <div
           className="flex flex-wrap gap-2"
           role="group"
           aria-label={
-            isFa ? "انتخاب دقت ذخیره‌سازی" : "Pick storage precision"
+            isFa ? "انتخاب دقت ذخیره سازی" : "Pick storage precision"
           }
         >
           {PRECISIONS.map((item, index) => {
@@ -145,7 +145,7 @@ export function ParametersDemo({ lang }: { lang: Lang }) {
       >
         <p className="text-[0.78rem] font-semibold text-accent">
           {isFa
-            ? "حافظهٔ لازم برای وزن‌های مدل"
+            ? "حافظهٔ لازم برای وزن های مدل"
             : "Memory needed for the model’s weights"}
         </p>
         <p className="mt-1 text-3xl font-extrabold tracking-tight text-ink">
@@ -170,7 +170,7 @@ export function ParametersDemo({ lang }: { lang: Lang }) {
                   : `${formatNumber(gpus80, lang)} کارت`}{" "}
                 GPU ۸۰ گیگابایتی
               </strong>{" "}
-              — فقط برای نگه داشتن وزن‌ها.
+              — فقط برای نگه داشتن وزن ها.
             </>
           ) : (
             <>
@@ -203,10 +203,10 @@ export function ParametersDemo({ lang }: { lang: Lang }) {
               <p className={`mt-1 ${fits ? "text-accent" : "text-muted"}`}>
                 {fits
                   ? isFa
-                    ? "وزن‌ها جا می‌شن"
+                    ? "وزن ها جا می شن"
                     : "Weights fit"
                   : isFa
-                    ? "وزن‌ها جا نمی‌شن"
+                    ? "وزن ها جا نمی شن"
                     : "Weights don’t fit"}
               </p>
             </div>
@@ -219,7 +219,7 @@ export function ParametersDemo({ lang }: { lang: Lang }) {
           {isFa ? "محاسبهٔ تقریبی" : "Approximate calculation"}
         </span>
         {isFa
-          ? "فقط حجم خود وزن‌ها حساب شده. برای اجرای واقعی، حافظهٔ بیشتری هم برای KV cache، محاسبات میانی و خروجی لازمه. موقع training هم چون gradient و وضعیت optimizer هم نگه داشته می‌شن، حافظه چند برابر می‌شه."
+          ? "فقط حجم خود وزن ها حساب شده. برای اجرای واقعی، حافظهٔ بیشتری هم برای KV cache، محاسبات میانی و خروجی لازمه. موقع training هم چون gradient و وضعیت optimizer هم نگه داشته می شن، حافظه چند برابر می شه."
           : "Only the weights themselves are counted. To actually run the model you need more memory for the KV cache, intermediate computations, and outputs. During training, gradients and optimizer state are kept too, so memory multiplies."}
       </p>
     </div>

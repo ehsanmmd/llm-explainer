@@ -28,12 +28,12 @@ export function QkvDemo({ lang }: { lang: Lang }) {
           {isFa ? "ماشین QKV رو زنده ببین" : "Watch the QKV machine live"}
         </p>
         <span className="rounded-full bg-surface-2 px-2.5 py-1 text-[0.68rem] font-bold text-muted">
-          {isFa ? "نمونهٔ ساده‌شده" : "Simplified example"}
+          {isFa ? "نمونهٔ ساده شده" : "Simplified example"}
         </span>
       </div>
       <p className="mt-1 text-[0.86rem] leading-loose text-muted">
         {isFa
-          ? "یه توکن رو به‌عنوان Query انتخاب کن تا ببینی چطور با Keyها مقایسه می‌شه و Valueها با چه نسبتی قاطی می‌شن."
+          ? "یه توکن رو به عنوان Query انتخاب کن تا ببینی چطور با Keyها مقایسه می شه و Valueها با چه نسبتی قاطی می شن."
           : "Pick a token as the Query to see how it gets compared against the Keys and how the Values get mixed in."}
       </p>
 
@@ -80,7 +80,7 @@ export function QkvDemo({ lang }: { lang: Lang }) {
           </p>
           <p className="mt-2 rounded-lg bg-surface px-3 py-2 text-[0.78rem] leading-loose text-muted">
             {isFa
-              ? "این جمله‌ها رو ما آدم‌ها برای فهم راحت‌تر نوشتیم؛ مدل واقعاً برچسبی مثل «صفت» یا «ضمیر» نداره. Query و Key در واقع فقط بردارهای عددی‌اند و مدل در training یاد گرفته کدوم الگوها رو برجسته کنه — ما این رفتار رو به زبان آدمی این‌طور توصیف می‌کنیم."
+              ? "این جمله ها رو ما آدم ها برای فهم راحت تر نوشتیم؛ مدل واقعاً برچسبی مثل «صفت» یا «ضمیر» نداره. Query و Key در واقع فقط بردارهای عددی اند و مدل در training یاد گرفته کدوم الگوها رو برجسته کنه — ما این رفتار رو به زبان آدمی این طور توصیف می کنیم."
               : "These sentences are our human-friendly descriptions; the model doesn’t actually have labels like “adjective” or “pronoun.” Query and Key are really just numeric vectors, and the model learned during training which patterns to highlight — we’re just describing that behavior in plain English."}
           </p>
         </div>
@@ -93,7 +93,7 @@ export function QkvDemo({ lang }: { lang: Lang }) {
           </p>
           <p className="mt-1 text-[0.82rem] leading-loose text-muted">
             {isFa
-              ? "هر Key که بیشتر با Query هم‌جهت باشه امتیاز بالاتری می‌گیره؛ بعد softmax امتیازها رو به درصدهایی تبدیل می‌کنه که جمعشون ۱۰۰ بشه."
+              ? "هر Key که بیشتر با Query هم جهت باشه امتیاز بالاتری می گیره؛ بعد softmax امتیازها رو به درصدهایی تبدیل می کنه که جمعشون ۱۰۰ بشه."
               : "The more aligned a Key is with the Query, the higher its score; then softmax turns the scores into percentages that add up to 100."}
           </p>
           <div className="mt-3 flex flex-col gap-1.5">
@@ -130,9 +130,9 @@ export function QkvDemo({ lang }: { lang: Lang }) {
           <p className="mt-1 text-[0.82rem] leading-loose text-muted">
             {isFa ? (
               <>
-                بازنمایی جدید «<span dir="ltr">{queryToken.text}</span>» می‌شه
-                ترکیبی از Value همهٔ کلمه‌ها، به نسبت همون درصدها. بخش‌های
-                بزرگ‌تر یعنی اطلاعات بیشتری از اون کلمه گرفته می‌شه:
+                بازنمایی جدید «<span dir="ltr">{queryToken.text}</span>» می شه
+                ترکیبی از Value همهٔ کلمه ها، به نسبت همون درصدها. بخش های
+                بزرگ تر یعنی اطلاعات بیشتری از اون کلمه گرفته می شه:
               </>
             ) : (
               <>
@@ -223,7 +223,7 @@ export function QkvDemo({ lang }: { lang: Lang }) {
 
       <SimulationNote className="mt-4" lang={lang}>
         {isFa
-          ? "درصدها و برچسب‌های این دمو نمونه‌ان و از یه مدل واقعی نیومدن؛ فقط نقش Query، Key و Value رو ساده نشون می‌دن."
+          ? "درصدها و برچسب های این دمو نمونه ان و از یه مدل واقعی نیومدن؛ فقط نقش Query، Key و Value رو ساده نشون می دن."
           : "The percentages and labels in this demo are samples, not from a real model; they just show the roles of Query, Key, and Value in a simple way."}
       </SimulationNote>
     </div>

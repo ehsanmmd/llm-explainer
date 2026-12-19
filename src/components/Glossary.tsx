@@ -9,7 +9,7 @@ export function Glossary({ lang }: { lang: Lang }) {
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 sm:px-6 [&::-webkit-details-marker]:hidden">
         <span>
           <span className="block text-[0.72rem] font-bold text-accent">
-            {isFa ? "واژه‌نامه" : "Glossary"}
+            {isFa ? "واژه نامه" : "Glossary"}
           </span>
           <span className="mt-1 block text-lg font-extrabold text-ink">
             {isFa

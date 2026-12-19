@@ -121,7 +121,7 @@ export function NextTokenDemo({ lang }: { lang: Lang }) {
       <div
         className="mt-3 flex flex-col gap-2"
         role="group"
-        aria-label={isFa ? "گزینه‌های توکن بعدی" : "Next token options"}
+        aria-label={isFa ? "گزینه های توکن بعدی" : "Next token options"}
       >
         {options.map((option) => {
           const isTop = top?.text === option.text;
@@ -141,7 +141,7 @@ export function NextTokenDemo({ lang }: { lang: Lang }) {
                 <span dir={chain.dir}>{option.text.trim()}</span>
                 {isTop && (
                   <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[0.65rem] font-bold text-accent">
-                    {isFa ? "محتمل‌ترین" : "Most likely"}
+                    {isFa ? "محتمل ترین" : "Most likely"}
                   </span>
                 )}
               </span>
@@ -161,8 +161,8 @@ export function NextTokenDemo({ lang }: { lang: Lang }) {
           {last.byModel ? (
             isFa ? (
               <>
-                مدل بقیهٔ جمله رو با محتمل‌ترین گزینه‌ها کامل کرد؛ یعنی هر بار
-                گزینه‌ای رو انتخاب کرد که بالاترین احتمال رو داشت.
+                مدل بقیهٔ جمله رو با محتمل ترین گزینه ها کامل کرد؛ یعنی هر بار
+                گزینه ای رو انتخاب کرد که بالاترین احتمال رو داشت.
               </>
             ) : (
               <>
@@ -174,8 +174,8 @@ export function NextTokenDemo({ lang }: { lang: Lang }) {
             isFa ? (
               <>
                 تو <b dir="auto">«{last.text.trim()}»</b> رو انتخاب کردی که
-                محتمل‌ترین گزینه بود ({formatPct(last.pct, lang)}). مدل واقعی هم
-                معمولاً همین گزینهٔ با بالاترین احتمال رو برمی‌داره.
+                محتمل ترین گزینه بود ({formatPct(last.pct, lang)}). مدل واقعی هم
+                معمولاً همین گزینهٔ با بالاترین احتمال رو برمی داره.
               </>
             ) : (
               <>
@@ -187,10 +187,10 @@ export function NextTokenDemo({ lang }: { lang: Lang }) {
           ) : isFa ? (
             <>
               تو <b dir="auto">«{last.text.trim()}»</b> رو انتخاب کردی (
-              {formatPct(last.pct, lang)})؛ ولی محتمل‌ترین گزینه{" "}
+              {formatPct(last.pct, lang)})؛ ولی محتمل ترین گزینه{" "}
               <b dir="auto">«{lastTop.text.trim()}»</b> بود (
               {formatPct(lastTop.pct, lang)}). مدل واقعی معمولاً بالاترین احتمال
-              رو انتخاب می‌کنه، ولی گاهی از گزینه‌های دیگه هم نمونه می‌گیره.
+              رو انتخاب می کنه، ولی گاهی از گزینه های دیگه هم نمونه می گیره.
             </>
           ) : (
             <>

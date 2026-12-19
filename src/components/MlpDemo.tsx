@@ -18,23 +18,23 @@ const STAGES: Record<Lang, readonly Stage[]> = {
       label: "ورودی",
       title: "بازنمایی بعد از Attention",
       description:
-        "این همون Vector ایه که Attention برای هر توکن ساخته؛ یه لیست از عددها که توش اطلاعات کلمه‌های مرتبط جمع شده.",
+        "این همون Vector ایه که Attention برای هر توکن ساخته؛ یه لیست از عددها که توش اطلاعات کلمه های مرتبط جمع شده.",
       bars: [0.25, 0.75, 0.15, 0.55],
       active: [true, true, true, true],
     },
     {
-      label: "بزرگ‌تر",
-      title: "لایهٔ بزرگ‌تر (Expand)",
+      label: "گسترش",
+      title: "گسترش ابعاد (Expand)",
       description:
-        "MLP اول Vector رو می‌بره تو یه فضای بزرگ‌تر؛ مثلاً از ۴۰۹۶ عدد به ۱۶۳۸۴ عدد. اینجا مدل می‌تونه ترکیب‌های بیشتری از ویژگی‌ها رو بررسی کنه.",
+        "MLP اول ابعاد Vector رو بیشتر می کنه و می بره تو یه فضای بزرگ تر؛ مثلاً از ۴۰۹۶ عدد به ۱۶۳۸۴ عدد. اینجا مدل می تونه ترکیب های بیشتری از ویژگی ها رو بررسی کنه.",
       bars: [0.1, 0.7, 0.3, 0.9, 0.2, 0.5, 0.4, 0.8],
       active: [true, true, true, true, true, true, true, true],
     },
     {
-      label: "غیرخطی",
-      title: "غیرخطی‌سازی (Activation)",
+      label: "غیرخطی سازی",
+      title: "غیرخطی سازی (Activation)",
       description:
-        "یه تابع غیرخطی مثل ReLU یا GELU بعضی عددها رو صفر یا کوچیک می‌کنه و بعضی رو نگه می‌داره. بدون این مرحله، چند لایهٔ خطی در عمل می‌شدن یه لایهٔ ساده و مدل نمی‌تونست الگوهای پیچیده یاد بگیره.",
+        "خطی یعنی خروجی فقط یه جمع وزن دار از ورودیه (مثل y = Wx + b). غیرخطی سازی یعنی اضافه کردن یه قانون خمیده یا شرطی؛ مثلاً ReLU عددهای منفی رو صفر می کنه و مثبت ها رو رد می کنه — مثل یه کلید روشن/خاموش برای هر ویژگی. بدون این مرحله، چند لایهٔ خطی در عمل می شدن یه لایهٔ ساده و مدل نمی تونست الگوهای پیچیده یاد بگیره.",
       bars: [0, 0.7, 0, 0.9, 0, 0.5, 0.4, 0.8],
       active: [false, true, false, true, false, true, true, true],
     },
@@ -42,7 +42,7 @@ const STAGES: Record<Lang, readonly Stage[]> = {
       label: "خروجی",
       title: "برگشت به اندازهٔ اول (Compress)",
       description:
-        "حالا دوباره به اندازهٔ اول برمی‌گردیم، ولی این بار یه بازنمایی جدید داریم که ویژگی‌های مفیدتر توش پررنگ‌تر شده. این می‌ره به لایهٔ بعدی ترنسفورمر.",
+        "حالا دوباره به اندازهٔ اول برمی گردیم، ولی این بار یه بازنمایی جدید داریم که ویژگی های مفیدتر توش پررنگ تر شده. این می ره به لایهٔ بعدی ترنسفورمر.",
       bars: [0.35, 0.9, 0.2, 0.7],
       active: [true, true, true, true],
     },
@@ -65,10 +65,10 @@ const STAGES: Record<Lang, readonly Stage[]> = {
       active: [true, true, true, true, true, true, true, true],
     },
     {
-      label: "Nonlinear",
+      label: "Nonlinearity",
       title: "Nonlinearity (Activation)",
       description:
-        "A nonlinear function like ReLU or GELU zeroes out or shrinks some numbers and keeps others. Without this step, several linear layers would effectively collapse into one simple layer and the model couldn’t learn complex patterns.",
+        "Linear means the output is just a weighted sum of the input (like y = Wx + b). Nonlinear means adding a bend or a condition; for example, ReLU zeroes out negative numbers and passes positive ones — like an on/off switch for each feature. Without this step, several linear layers would effectively collapse into one simple layer and the model couldn’t learn complex patterns.",
       bars: [0, 0.7, 0, 0.9, 0, 0.5, 0.4, 0.8],
       active: [false, true, false, true, false, true, true, true],
     },
@@ -149,7 +149,7 @@ export function MlpDemo({ lang }: { lang: Lang }) {
 
       <SimulationNote className="mt-4" lang={lang}>
         {isFa
-          ? "این عددها و میله‌ها فقط برای دیدن شکل کارن؛ نه خروجی مدل واقعی."
+          ? "این عددها و میله ها فقط برای دیدن شکل کارن؛ نه خروجی مدل واقعی."
           : "These numbers and bars are just to show the shape of the process; they’re not the output of a real model."}
       </SimulationNote>
     </div>

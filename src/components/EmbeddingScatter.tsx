@@ -62,7 +62,7 @@ export function EmbeddingScatter({ lang }: { lang: Lang }) {
   }
 
   let result = isFa
-    ? "دو کلمه رو انتخاب کن تا فاصلهٔ اون‌ها تو فضای vector حساب بشه."
+    ? "دو کلمه رو انتخاب کن تا فاصلهٔ اون ها تو فضای vector حساب بشه."
     : "Pick two words and we’ll compute the distance between them in vector space.";
   if (selected.length === 2 && distance !== null) {
     const [first, second] = selected;
@@ -72,7 +72,7 @@ export function EmbeddingScatter({ lang }: { lang: Lang }) {
       : `Distance between ${first} and ${second} = ${formattedDistance} — which means, to the model, they’re ${verdict}.`;
   } else if (selected.length === 1) {
     result = isFa
-      ? `«${selected[0]}» انتخاب شد؛ یه کلمهٔ دیگه هم انتخاب کن تا فاصله‌شون حساب بشه.`
+      ? `«${selected[0]}» انتخاب شد؛ یه کلمهٔ دیگه هم انتخاب کن تا فاصله شون حساب بشه.`
       : `“${selected[0]}” selected; pick one more word and we’ll compute the distance.`;
   }
 
@@ -97,7 +97,7 @@ export function EmbeddingScatter({ lang }: { lang: Lang }) {
 
       <p className="mt-1 text-[0.8rem] text-muted">
         {isFa
-          ? "روی نقطه‌های نمودار یا دکمه‌های پایین کلیک کن."
+          ? "روی نقطه های نمودار یا دکمه های پایین کلیک کن."
           : "Click the dots on the chart or the buttons below."}
       </p>
 
@@ -163,7 +163,7 @@ export function EmbeddingScatter({ lang }: { lang: Lang }) {
       <div
         className="mt-4 flex flex-wrap justify-center gap-2"
         role="group"
-        aria-label={isFa ? "انتخاب کلمه‌ها" : "Pick words"}
+        aria-label={isFa ? "انتخاب کلمه ها" : "Pick words"}
       >
         {Object.keys(EMBED_WORDS).map((name) => {
           const isSelected = selected.includes(name);
@@ -253,7 +253,7 @@ export function EmbeddingScatter({ lang }: { lang: Lang }) {
 
       <SimulationNote className="mt-3" lang={lang}>
         {isFa
-          ? "این vectorها نمونهٔ دستی‌ساخته‌ان و نمودار فقط دو بُعد اولشون رو نشون می‌ده (محور افقی بُعد ۱ و محور عمودی بُعد ۲). تو یه LLM واقعی این تعداد صدها یا هزاره؛ ولی همین برش دوبعدی هم نشون می‌ده cat و dog به هم نزدیکن و این نزدیکی ربطی به شمارهٔ IDشون نداره و از معنا میاد."
+          ? "این vectorها نمونهٔ دستی ساخته ان و نمودار فقط دو بُعد اولشون رو نشون می ده (محور افقی بُعد ۱ و محور عمودی بُعد ۲). تو یه LLM واقعی این تعداد صدها یا هزاره؛ ولی همین برش دوبعدی هم نشون می ده cat و dog به هم نزدیکن و این نزدیکی ربطی به شمارهٔ IDشون نداره و از معنا میاد."
           : "These vectors are hand-made samples, and the chart only shows their first two dimensions (horizontal axis = dimension 1, vertical axis = dimension 2). In a real LLM there are hundreds or thousands; but even this 2D slice shows cat and dog are close together, and that closeness has nothing to do with their IDs — it comes from meaning."}
       </SimulationNote>
     </div>

@@ -57,13 +57,13 @@ export function ContextWindowDemo({ lang }: { lang: Lang }) {
       <p className="mt-1 text-[0.8rem] leading-relaxed text-muted">
         {isFa ? (
           <>
-            پنجره از آخرین توکن به عقب شمرده می‌شه؛ هر چی قدیمی‌تر باشه،
-            اول‌تر از پنجره بیرون می‌ره. کلمهٔ «سارا» با کادر آبی مشخص شده.
+            پنجره از آخرین توکن به عقب شمرده می شه؛ هر چی قدیمی تر باشه،
+            اول تر از پنجره بیرون می ره. کلمهٔ «{name}» با کادر آبی مشخص شده.
           </>
         ) : (
           <>
             The window counts backward from the latest token; the older
-            something is, the sooner it falls out. The name “Sara” is marked
+            something is, the sooner it falls out. The name “{name}” is marked
             with a blue outline.
           </>
         )}
@@ -154,8 +154,8 @@ export function ContextWindowDemo({ lang }: { lang: Lang }) {
         {nameVisible ? (
           isFa ? (
             <>
-              کلمهٔ «سارا» هنوز داخل پنجره‌ست. مدل می‌تونه به سؤال «اسم من چی
-              بود؟» جواب بده، چون اطلاعاتش رو تو همین context می‌بینه.
+              کلمهٔ «{name}» هنوز داخل پنجره ست. مدل می تونه به سؤال «اسم من چی
+              بود؟» جواب بده، چون اطلاعاتش رو تو همین context می بینه.
             </>
           ) : (
             <>
@@ -166,8 +166,8 @@ export function ContextWindowDemo({ lang }: { lang: Lang }) {
           )
         ) : isFa ? (
           <>
-            کلمهٔ «سارا» از پنجره بیرون افتاد. مدل هیچ راهی نداره ازش خبر
-            داشته باشه؛ فقط می‌تونه حدس بزنه یا بگه که نمی‌دونه. مگر این که
+            کلمهٔ «{name}» از پنجره بیرون افتاد. مدل هیچ راهی نداره ازش خبر
+            داشته باشه؛ فقط می تونه حدس بزنه یا بگه که نمی دونه. مگر این که
             برنامه دوباره یه جای دیگه (مثلاً تو system prompt یا یه خلاصه) بهش
             داده باشه.
           </>
@@ -182,7 +182,7 @@ export function ContextWindowDemo({ lang }: { lang: Lang }) {
 
       <SimulationNote className="mt-4" lang={lang}>
         {isFa
-          ? "برای ساده‌شدن، هر کلمه یا علامت نگارشی رو یه توکن حساب کردیم؛ تو واقعیت توکن‌ها می‌تونن ریزتر باشن و یه کلمهٔ بلند چند توکن بشه."
+          ? "برای ساده شدن، هر کلمه یا علامت نگارشی رو یه توکن حساب کردیم؛ تو واقعیت توکن ها می تونن ریزتر باشن و یه کلمهٔ بلند چند توکن بشه."
           : "To keep it simple, we counted every word or punctuation mark as one token; in reality tokens can be smaller, and a long word can become several tokens."}
       </SimulationNote>
     </div>

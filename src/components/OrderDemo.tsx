@@ -175,7 +175,7 @@ export function OrderDemo({ lang }: { lang: Lang }) {
       <div className="mt-4 rounded-xl border border-dashed border-border bg-surface p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-[0.86rem] font-semibold text-ink">
-            {isFa ? "مدل چی می‌بینه؟" : "What does the model see?"}
+            {isFa ? "مدل چی می بینه؟" : "What does the model see?"}
           </p>
           <span
             className={`rounded-full px-2.5 py-1 text-[0.68rem] font-bold ${
@@ -226,7 +226,7 @@ export function OrderDemo({ lang }: { lang: Lang }) {
             </p>
             <p className="mt-1.5 text-[0.8rem] leading-loose text-muted">
               {isFa
-                ? "هر دو جمله دقیقاً همین مجموعه‌ان؛ فقط ترتیبشون فرق داره که مدل بدون موقعیت نمی‌بینتش."
+                ? "هر دو جمله دقیقاً همین مجموعه ان؛ فقط ترتیبشون فرق داره که مدل بدون موقعیت نمی بینتش."
                 : "Both sentences are exactly this set; only the order differs, which the model can’t see without position."}
             </p>
           </div>
@@ -243,7 +243,7 @@ export function OrderDemo({ lang }: { lang: Lang }) {
                   کلمهٔ <b dir="ltr">{highlight}</b> تو جملهٔ A جایگاه{" "}
                   {formatNumber(posA, lang)} و تو جملهٔ B جایگاه{" "}
                   {formatNumber(posB, lang)} داره. برای همین ورودی مدل برای دو
-                  جمله فرق می‌کنه و می‌تونه فاعل و مفعول رو جدا کنه.
+                  جمله فرق می کنه و می تونه فاعل و مفعول رو جدا کنه.
                 </>
               ) : (
                 <>
@@ -257,7 +257,7 @@ export function OrderDemo({ lang }: { lang: Lang }) {
             ) : isFa ? (
               <>
                 حالا هر توکن علاوه بر معنی، یه نشونهٔ موقعیت هم داره. ورودی دو
-                جمله با هم فرق داره و مدل می‌تونه فاعل و مفعول رو جدا کنه.
+                جمله با هم فرق داره و مدل می تونه فاعل و مفعول رو جدا کنه.
               </>
             ) : (
               <>
@@ -270,7 +270,7 @@ export function OrderDemo({ lang }: { lang: Lang }) {
             isFa ? (
               <>
                 کلمهٔ <b dir="ltr">{highlight}</b> تو هر دو جمله هست، ولی بدون
-                موقعیت مدل نمی‌تونه بفهمه تو کدوم جمله اول اومده.
+                موقعیت مدل نمی تونه بفهمه تو کدوم جمله اول اومده.
               </>
             ) : (
               <>
@@ -281,7 +281,7 @@ export function OrderDemo({ lang }: { lang: Lang }) {
             )
           ) : isFa ? (
             <>
-              بدون موقعیت، مدل فقط می‌فهمه این سه کلمه تو جمله هستن؛ نمی‌فهمه
+              بدون موقعیت، مدل فقط می فهمه این سه کلمه تو جمله هستن؛ نمی فهمه
               کی فاعله و کی مفعول.
             </>
           ) : (

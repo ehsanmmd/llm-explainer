@@ -83,7 +83,7 @@ export function TokenizerDemo({ lang }: { lang: Lang }) {
           </button>
           <p className="text-[0.72rem] text-muted">
             {isFa
-              ? "همه‌چیز تو مرورگر خودت انجام می‌شه؛ متنت جایی فرستاده نمی‌شه."
+              ? "همه چیز تو مرورگر خودت انجام می شه؛ متنت جایی فرستاده نمی شه."
               : "Everything runs in your browser; your text isn’t sent anywhere."}
           </p>
         </div>
@@ -122,7 +122,7 @@ export function TokenizerDemo({ lang }: { lang: Lang }) {
       >
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <p className="text-[0.9rem] font-semibold text-ink">
-            {isFa ? "نمایش توکن‌ها" : "Token view"}
+            {isFa ? "نمایش توکن ها" : "Token view"}
           </p>
           {status === "ready" && (
             <span className="text-[0.7rem] text-muted">
@@ -147,13 +147,13 @@ export function TokenizerDemo({ lang }: { lang: Lang }) {
                 className="size-4 animate-spin rounded-full border-2 border-border border-t-accent"
               />
               {isFa
-                ? "توکنایزر واقعی داره آماده می‌شه…"
+                ? "توکنایزر واقعی داره آماده می شه…"
                 : "Getting the real tokenizer ready…"}
             </span>
           ) : tokenCount === 0 ? (
             <span className="text-sm text-muted">
               {isFa
-                ? "چیزی تایپ کن تا توکن‌ها اینجا نشون داده بشن…"
+                ? "چیزی تایپ کن تا توکن ها اینجا نشون داده بشن…"
                 : "Type something and the tokens will show up here…"}
             </span>
           ) : (
@@ -163,7 +163,7 @@ export function TokenizerDemo({ lang }: { lang: Lang }) {
         {status === "fallback" && (
           <p className="mt-3 rounded-lg bg-accent-soft px-3 py-2 text-[0.78rem] leading-loose text-accent">
             {isFa
-              ? "توکنایزر واقعی لود نشد؛ برای همین فعلاً تقسیم‌بندی تقریبی رو می‌بینی."
+              ? "توکنایزر واقعی لود نشد؛ برای همین فعلاً تقسیم بندی تقریبی رو می بینی."
               : "The real tokenizer didn’t load, so you’re seeing an approximate split for now."}
           </p>
         )}
@@ -171,13 +171,13 @@ export function TokenizerDemo({ lang }: { lang: Lang }) {
           {isFa ? (
             <>
               فاصله با <span className="font-bold text-ink">·</span> نشون داده
-              شده. هر رنگ فقط برای اینه که توکن‌های پشت سر هم از هم جدا دیده
+              شده. هر رنگ فقط برای اینه که توکن های پشت سر هم از هم جدا دیده
               بشن، معنای خاصی نداره.
               {showIds && status === "ready" && (
                 <>
                   {" "}
                   عدد کوچیک زیر هر توکن، ID اون توکنه — همون آدرسی که مدل برای
-                  پیدا کردن embedding استفاده می‌کنه.
+                  پیدا کردن embedding استفاده می کنه.
                 </>
               )}
               {hasPartial && (
@@ -185,7 +185,7 @@ export function TokenizerDemo({ lang }: { lang: Lang }) {
                   {" "}
                   اگه زیر یه توکن{" "}
                   <span className="font-bold text-ink">…</span> دیدی، یعنی اون
-                  توکن فقط بخشی از بایت‌های یه کاراکتر چندبایتیه (مثل ایموجی).
+                  توکن فقط بخشی از بایت های یه کاراکتر چندبایتیه (مثل ایموجی).
                 </>
               )}
             </>

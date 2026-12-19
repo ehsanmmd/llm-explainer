@@ -35,7 +35,7 @@ export function TrainingStepDemo({ lang }: { lang: Lang }) {
     targetPct >= otherPct
       ? TARGET
       : isFa
-        ? "یکی از گزینه‌های دیگه"
+        ? "یکی از گزینه های دیگه"
         : "one of the other options";
 
   const rows = CANDIDATES.map((word) => ({
@@ -81,7 +81,7 @@ export function TrainingStepDemo({ lang }: { lang: Lang }) {
     }
   } else {
     status = isFa
-      ? "یه قدم آموزش بزن تا ببینی loss چطور کم می‌شه."
+      ? "یه قدم آموزش بزن تا ببینی loss چطور کم می شه."
       : "Run a training step to see how the loss goes down.";
   }
 
@@ -96,7 +96,7 @@ export function TrainingStepDemo({ lang }: { lang: Lang }) {
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-xl border border-border bg-surface-2 px-4 py-3">
           <p className="text-[0.72rem] font-bold text-muted">
-            {isFa ? "پیش‌بینی مدل" : "Model prediction"}
+            {isFa ? "پیش بینی مدل" : "Model prediction"}
           </p>
           <p className="mt-1 text-[0.95rem] font-semibold text-ink">
             {steps === 0
@@ -120,7 +120,7 @@ export function TrainingStepDemo({ lang }: { lang: Lang }) {
 
       <p className="mt-5 mb-3 text-[0.9rem] font-semibold text-ink">
         {isFa
-          ? "مدل برای توکن بعدی چه احتمالی می‌ده؟"
+          ? "مدل برای توکن بعدی چه احتمالی می ده؟"
           : "What probability does the model give the next token?"}
       </p>
 
@@ -159,7 +159,7 @@ export function TrainingStepDemo({ lang }: { lang: Lang }) {
           </p>
           <p className="mt-1 text-[0.78rem] leading-relaxed text-muted">
             {isFa
-              ? "فاصلهٔ پیش‌بینی از جواب درست؛ هرچی کمتر، بهتر."
+              ? "فاصلهٔ پیش بینی از جواب درست؛ هرچی کمتر، بهتر."
               : "How far the prediction is from the correct answer; the lower, the better."}
           </p>
         </div>
@@ -168,7 +168,7 @@ export function TrainingStepDemo({ lang }: { lang: Lang }) {
           <p className="mt-1 text-[0.88rem] leading-relaxed text-ink">
             {isFa ? (
               <>
-                جهت اصلاح وزن‌ها: احتمال <b dir="ltr">mat</b> بره بالا، بقیه
+                جهت اصلاح وزن ها: احتمال <b dir="ltr">mat</b> بره بالا، بقیه
                 بیان پایین.
               </>
             ) : (
@@ -208,9 +208,9 @@ export function TrainingStepDemo({ lang }: { lang: Lang }) {
         />
         <div className="mt-1 flex justify-between text-[0.72rem] text-muted">
           <span>
-            {isFa ? "قدم‌های کوچیک و محافظه‌کار" : "Small, cautious steps"}
+            {isFa ? "قدم های کوچیک و محافظه کار" : "Small, cautious steps"}
           </span>
-          <span>{isFa ? "قدم‌های بزرگ و پرشتاب" : "Big, fast steps"}</span>
+          <span>{isFa ? "قدم های بزرگ و پرشتاب" : "Big, fast steps"}</span>
         </div>
         <p className="mt-2 text-[0.78rem] leading-relaxed text-muted">
           {isFa
@@ -259,7 +259,7 @@ export function TrainingStepDemo({ lang }: { lang: Lang }) {
 
       <SimulationNote className="mt-4" lang={lang}>
         {isFa
-          ? "این شبیه‌سازی خیلی ساده‌ست. تو واقعیت gradient از مشتق loss نسبت به میلیاردها وزن حساب می‌شه و هر قدم، همهٔ پارامترها یه کم تغییر می‌کنن."
+          ? "این شبیه سازی خیلی ساده ست. تو واقعیت gradient از مشتق loss نسبت به میلیاردها وزن حساب می شه و هر قدم، همهٔ پارامترها یه کم تغییر می کنن."
           : "This simulation is super simplified. In reality the gradient is computed from the derivative of the loss with respect to billions of weights, and every step changes all the parameters a little bit."}
       </SimulationNote>
     </div>

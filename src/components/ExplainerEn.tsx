@@ -668,6 +668,21 @@ export function ExplainerEn() {
         <MlpDemo lang="en" />
       </div>
 
+      <Card className="mt-4">
+        <p className="text-[0.9rem] font-semibold text-ink">
+          What does “nonlinear” even mean?
+        </p>
+        <p className="mt-2 text-[0.9rem] leading-loose text-muted">
+          If we only had weighted sums and multiplications (linear stuff), then
+          no matter how many layers we stacked, it would still be equivalent to
+          one simple layer; the model couldn’t learn conditional or curved
+          relationships. A nonlinear function like ReLU adds a “switch”: it
+          zeroes out negative numbers and lets positive ones through. Those
+          simple switches are what let the model learn complex patterns like
+          “if these two features are both present, turn that one on.”
+        </p>
+      </Card>
+
       <Aside>
         Attention connects tokens to each other (moving info between words),
         while the MLP applies a nonlinear transformation to each token’s
@@ -1331,11 +1346,6 @@ export function ExplainerEn() {
         weights, it only sees a limited context window, and it builds tokens one
         at a time.
       </Recap>
-
-      <p className="mt-8 text-center text-base font-bold text-accent">
-        🎉 You just built the whole skeleton of an LLM, step by step, with your
-        own hands.
-      </p>
 
       <Glossary lang="en" />
 

@@ -22,10 +22,10 @@ export function SiteHeader({ lang }: { lang: Lang }) {
       ? "توکن چیه؟ — بازگشت به ابتدا"
       : "What’s a Token? — back to top",
     toc: isFa ? "فهرست" : "Contents",
-    openToc: isFa ? "باز کردن فهرست بخش‌ها" : "Open section list",
+    openToc: isFa ? "باز کردن فهرست بخش ها" : "Open section list",
     closeToc: isFa ? "بستن فهرست" : "Close section list",
-    tocTitle: isFa ? "فهرست بخش‌ها" : "Contents",
-    sectionsAria: isFa ? "بخش‌ها" : "Sections",
+    tocTitle: isFa ? "فهرست بخش ها" : "Contents",
+    sectionsAria: isFa ? "بخش ها" : "Sections",
     switchLabel: isFa ? "EN" : "فا",
     switchLang: isFa ? "en" : "fa",
     switchAria: isFa ? "تغییر زبان به انگلیسی" : "Switch language to Persian",

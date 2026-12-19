@@ -57,21 +57,21 @@ export function ContextDemo({ lang }: { lang: Lang }) {
         : "🤷 Not clear yet"
       : activePull < 50
         ? isFa
-          ? `کم‌کم به سمت ${sentence.emoji} ${sentence.meaning}`
+          ? `کم کم به سمت ${sentence.emoji} ${sentence.meaning}`
           : `Slowly drifting toward ${sentence.emoji} ${sentence.meaning}`
         : `${sentence.emoji} ${sentence.meaning}`;
 
   const summary =
     activePull === 0
       ? isFa
-        ? "هیچ‌کدوم از کلمه‌های اطراف روشن نیست؛ mouse بدون context وسط مونده و معنی‌ش هنوز مشخص نیست."
+        ? "هیچ کدوم از کلمه های اطراف روشن نیست؛ mouse بدون context وسط مونده و معنی ش هنوز مشخص نیست."
         : "None of the surrounding words are on; without context, mouse sits in the middle and its meaning isn’t clear yet."
       : activePull < 100
         ? isFa
-          ? `فقط ${formatPct(activePull, lang)} از کلمه‌های اطراف روشنن؛ mouse داره به سمت ${sentence.emoji} ${sentence.meaning} می‌ره، ولی هنوز کاملاً مطمئن نیست.`
+          ? `فقط ${formatPct(activePull, lang)} از کلمه های اطراف روشنن؛ mouse داره به سمت ${sentence.emoji} ${sentence.meaning} می ره، ولی هنوز کاملاً مطمئن نیست.`
           : `Only ${formatPct(activePull, lang)} of the surrounding words are on; mouse is drifting toward ${sentence.emoji} ${sentence.meaning}, but it isn’t fully sure yet.`
         : isFa
-          ? `همهٔ کلمه‌های اطراف روشنن؛ context کامل، معنی mouse رو به ${sentence.emoji} ${sentence.meaning} می‌کشه.`
+          ? `همهٔ کلمه های اطراف روشنن؛ context کامل، معنی mouse رو به ${sentence.emoji} ${sentence.meaning} می کشه.`
           : `All the surrounding words are on; the full context pulls mouse’s meaning toward ${sentence.emoji} ${sentence.meaning}.`;
 
   const chunks = sentence.text.split(/(\s+)/);
@@ -85,7 +85,7 @@ export function ContextDemo({ lang }: { lang: Lang }) {
       </p>
       <p className="mt-1 text-[0.8rem] leading-loose text-muted">
         {isFa
-          ? "یه جمله رو انتخاب کن و کلمه‌های اطراف رو روشن یا خاموش کن تا ببینی چطور معنی mouse رو به این طرف یا اون طرف می‌کشن."
+          ? "یه جمله رو انتخاب کن و کلمه های اطراف رو روشن یا خاموش کن تا ببینی چطور معنی mouse رو به این طرف یا اون طرف می کشن."
           : "Pick a sentence, then toggle the surrounding words to see how they pull mouse’s meaning one way or the other."}
       </p>
 
@@ -178,7 +178,7 @@ export function ContextDemo({ lang }: { lang: Lang }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-[0.82rem] font-semibold text-ink">
             {isFa
-              ? "کلمه‌های اطراف (روی هرکدوم بزن تا خاموش/روشن بشه)"
+              ? "کلمه های اطراف (روی هرکدوم بزن تا خاموش/روشن بشه)"
               : "Surrounding words (click any to turn it off/on)"}
           </p>
           {hasDisabled && (
@@ -194,7 +194,7 @@ export function ContextDemo({ lang }: { lang: Lang }) {
         <div
           className="mt-2.5 grid gap-2 sm:grid-cols-3"
           role="group"
-          aria-label={isFa ? "کلمه‌های اطراف" : "Surrounding words"}
+          aria-label={isFa ? "کلمه های اطراف" : "Surrounding words"}
         >
           {sentence.context.map((item) => {
             const active = isActive(item.word);
@@ -240,7 +240,7 @@ export function ContextDemo({ lang }: { lang: Lang }) {
         </div>
         <p className="mt-2 text-[0.76rem] leading-loose text-muted">
           {isFa
-            ? "می‌تونی روی کلمه‌ها تو خود جمله هم کلیک کنی."
+            ? "می تونی روی کلمه ها تو خود جمله هم کلیک کنی."
             : "You can also click the words right inside the sentence."}
         </p>
       </div>
@@ -302,7 +302,7 @@ export function ContextDemo({ lang }: { lang: Lang }) {
 
       <SimulationNote className="mt-3" lang={lang}>
         {isFa
-          ? "درصدهای توجه و جایگاه mouse نمونهٔ ساده‌شده‌ان؛ تو مدل واقعی این کشش تو چندین لایه و بین ده‌ها بُعد اتفاق می‌افته. نکتهٔ اصلی اینه: embedding اولیهٔ mouse تو هر دو جمله یکیه، ولی context هر جمله بازنمایی متفاوتی می‌سازه."
+          ? "درصدهای توجه و جایگاه mouse نمونهٔ ساده شده ان؛ تو مدل واقعی این کشش تو چندین لایه و بین ده ها بُعد اتفاق می افته. نکتهٔ اصلی اینه: embedding اولیهٔ mouse تو هر دو جمله یکیه، ولی context هر جمله بازنمایی متفاوتی می سازه."
           : "The attention percentages and mouse’s position here are simplified samples; in a real model this pull happens across many layers and dozens of dimensions. The main point: mouse’s initial embedding is the same in both sentences, but each sentence’s context builds a different representation."}
       </SimulationNote>
     </div>
