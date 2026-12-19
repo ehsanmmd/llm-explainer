@@ -439,6 +439,14 @@ export function ExplainerEn() {
         <AttentionDemo lang="en" />
       </div>
 
+      <Note className="mt-4">
+        If your brain just got stuck on “where did those percentages come from,
+        and how did the model know what to pay attention to?” — totally normal!
+        Don’t worry: in the next section (section 7) we’ll walk through exactly
+        how those percentages are calculated from Query, Key, and Value. For
+        now, we just want to get a feel for what Attention does.
+      </Note>
+
       <PartDivider part={PARTS.en[1]} lang="en" />
 
       {/* 7. QKV */}

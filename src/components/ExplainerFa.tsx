@@ -428,6 +428,13 @@ export function ExplainerFa() {
           <AttentionDemo lang="fa" />
         </div>
 
+        <Note className="mt-4">
+          اگه الان ذهنت گیر کرده که «این درصدها از کجا اومدن و مدل از کجا
+          فهمید به چی توجه کنه؟» — کاملاً طبیعیه! نگران نباش؛ تو بخش بعدی
+          (بخش ۷) قدم‌به‌قدم می‌بینیم این درصدها چطور از Query، Key و Value حساب
+          می‌شن. اینجا فعلاً فقط می‌خوایم حسش کنیم که Attention چطوریه.
+        </Note>
+
         <PartDivider part={PARTS.fa[1]} lang="fa" />
 
         {/* 7. QKV */}
