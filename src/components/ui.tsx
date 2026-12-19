@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import type { Part } from "@/lib/content";
+import { formatPct, type Lang } from "@/lib/format";
 
-export function PartDivider({ part }: { part: Part }) {
+export function PartDivider({ part, lang }: { part: Part; lang: Lang }) {
   return (
     <div
       id={part.id}
@@ -9,7 +10,7 @@ export function PartDivider({ part }: { part: Part }) {
     >
       <div className="flex flex-wrap items-center gap-2.5">
         <span className="rounded-full bg-accent px-3 py-1 text-[0.72rem] font-bold text-white">
-          بخش {part.number} از ۳
+          {lang === "fa" ? `بخش ${part.number} از ۳` : `Part ${part.number} of 3`}
         </span>
         <span className="text-[0.74rem] font-medium text-muted">
           {part.time}
@@ -25,7 +26,13 @@ export function PartDivider({ part }: { part: Part }) {
   );
 }
 
-export function Recap({ children }: { children: ReactNode }) {
+export function Recap({
+  children,
+  lang,
+}: {
+  children: ReactNode;
+  lang: Lang;
+}) {
   return (
     <div className="mt-5 flex items-start gap-3 rounded-xl border border-border bg-surface px-4 py-3">
       <span
@@ -35,7 +42,9 @@ export function Recap({ children }: { children: ReactNode }) {
         ✓
       </span>
       <div>
-        <p className="text-[0.72rem] font-bold text-accent">در یک جمله</p>
+        <p className="text-[0.72rem] font-bold text-accent">
+          {lang === "fa" ? "در یک جمله" : "In one sentence"}
+        </p>
         <p className="mt-0.5 text-[0.92rem] leading-loose text-ink">
           {children}
         </p>
@@ -47,16 +56,18 @@ export function Recap({ children }: { children: ReactNode }) {
 export function SimulationNote({
   children,
   className = "",
+  lang,
 }: {
   children: ReactNode;
   className?: string;
+  lang: Lang;
 }) {
   return (
     <p
       className={`rounded-lg bg-surface-2 px-3 py-2 text-[0.78rem] leading-loose text-muted ${className}`}
     >
       <span className="me-1.5 rounded-full bg-surface px-2 py-0.5 text-[0.68rem] font-bold text-muted">
-        نمونهٔ ساده‌شده
+        {lang === "fa" ? "نمونهٔ ساده‌شده" : "Simplified example"}
       </span>
       {children}
     </p>
@@ -67,10 +78,12 @@ export function BarRow({
   label,
   pct,
   className = "",
+  lang,
 }: {
   label: ReactNode;
   pct: number;
   className?: string;
+  lang: Lang;
 }) {
   return (
     <div
@@ -84,7 +97,9 @@ export function BarRow({
       <span className="relative z-10 flex flex-wrap items-center gap-2 text-ink">
         {label}
       </span>
-      <span className="relative z-10 shrink-0 text-xs text-muted">{pct}%</span>
+      <span className="relative z-10 shrink-0 text-xs text-muted">
+        {formatPct(pct, lang)}
+      </span>
     </div>
   );
 }
@@ -221,15 +236,17 @@ export function FlowArrow({
   direction = "down",
   className = "",
 }: {
-  direction?: "down" | "left";
+  direction?: "down" | "left" | "right";
   className?: string;
 }) {
+  const glyph =
+    direction === "down" ? "↓" : direction === "left" ? "←" : "→";
   return (
     <span
       aria-hidden
       className={`text-lg leading-none text-muted ${className}`}
     >
-      {direction === "down" ? "↓" : "←"}
+      {glyph}
     </span>
   );
 }

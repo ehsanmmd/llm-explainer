@@ -149,6 +149,14 @@ body {
   line-height: 2;
 }
 
+html[lang="en"] .leading-loose {
+  line-height: 1.8;
+}
+
+html[lang="en"] .token-chip {
+  line-height: 1.65;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

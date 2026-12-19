@@ -10,7 +10,6 @@ import { OrderDemo } from "@/components/OrderDemo";
 import { ParametersDemo } from "@/components/ParametersDemo";
 import { PipelineTrace } from "@/components/PipelineTrace";
 import { QkvDemo } from "@/components/QkvDemo";
-import { SidebarToc } from "@/components/SidebarToc";
 import { TokenizerDemo } from "@/components/TokenizerDemo";
 import { TrainingPullDemo } from "@/components/TrainingPullDemo";
 import { TrainingStepDemo } from "@/components/TrainingStepDemo";
@@ -58,10 +57,9 @@ const SUMMARY_ITEMS = [
   ],
 ];
 
-export default function Home() {
+export function ExplainerFa() {
   return (
-    <div className="mx-auto grid w-full max-w-[1240px] grid-cols-1 gap-10 px-4 pb-24 sm:px-6 lg:px-8 xl:grid-cols-[minmax(0,1fr)_250px]">
-      <main className="mx-auto w-full min-w-0 max-w-[780px]">
+    <>
         {/* Intro */}
         <section id="intro" className="scroll-mt-24 pt-10 sm:pt-14">
           <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent-soft/60 px-3 py-1 text-xs font-bold text-accent">
@@ -100,7 +98,7 @@ export default function Home() {
         </section>
 
         <div className="mt-8">
-          <NextTokenDemo />
+          <NextTokenDemo lang="fa" />
         </div>
 
         <Note className="mt-4">
@@ -111,7 +109,7 @@ export default function Home() {
           ساده شدهٔ همین احتماله.
         </Note>
 
-        <PartDivider part={PARTS[0]} />
+        <PartDivider part={PARTS.fa[0]} lang="fa" />
 
         <BridgeQuestion>
           خب، فهمیدیم مدل همیشه داره «توکن بعدی» رو حدس می‌زنه. ولی این توکن
@@ -131,7 +129,7 @@ export default function Home() {
         </Lead>
 
         <div className="mt-5">
-          <TokenizerDemo />
+          <TokenizerDemo lang="fa" />
         </div>
 
         <Aside>
@@ -144,7 +142,7 @@ export default function Home() {
         </Aside>
 
         <div className="mt-5">
-          <CompareDemo />
+          <CompareDemo lang="fa" />
         </div>
 
         <Note className="mt-4">
@@ -338,7 +336,7 @@ export default function Home() {
         </Lead>
 
         <div className="mt-5">
-          <EmbeddingScatter />
+          <EmbeddingScatter lang="fa" />
         </div>
 
         <Note className="mt-4">
@@ -374,7 +372,7 @@ export default function Home() {
         </Lead>
 
         <div className="mt-5">
-          <TrainingPullDemo />
+          <TrainingPullDemo lang="fa" />
         </div>
 
         <Aside>
@@ -397,7 +395,7 @@ export default function Home() {
         </Lead>
 
         <div className="mt-5">
-          <BankDemo />
+          <BankDemo lang="fa" />
         </div>
 
         <Note className="mt-4">
@@ -426,10 +424,10 @@ export default function Home() {
         <SectionHeading id="attention">۶. Attention چیه؟</SectionHeading>
         <Lead>این جمله رو در نظر بگیر:</Lead>
         <div className="mt-5">
-          <AttentionDemo />
+          <AttentionDemo lang="fa" />
         </div>
 
-        <PartDivider part={PARTS[1]} />
+        <PartDivider part={PARTS.fa[1]} lang="fa" />
 
         {/* 7. QKV */}
         <SectionHeading id="qkv">
@@ -484,7 +482,7 @@ export default function Home() {
         </p>
 
         <div className="mt-4">
-          <QkvDemo />
+          <QkvDemo lang="fa" />
         </div>
 
         <Aside>
@@ -495,7 +493,7 @@ export default function Home() {
           وزن‌هایی تبدیل می‌کنه که جمعشون ۱ (یا همون ۱۰۰٪) ه.
         </Aside>
 
-        <Recap>
+        <Recap lang="fa">
           Query می‌پرسه «چه چیزی لازم دارم؟»، Key می‌گه «چه چیزی دارم؟» و Value
           محتواییه که تحویل داده می‌شه؛ امتیاز هر کلمه هم از مقایسهٔ Query با
           Key اون کلمه درمی‌آد و با softmax به درصد تبدیل می‌شه.
@@ -520,7 +518,7 @@ export default function Home() {
         </Lead>
 
         <div className="mt-5">
-          <OrderDemo />
+          <OrderDemo lang="fa" />
         </div>
 
         <Card className="mt-4">
@@ -573,7 +571,7 @@ export default function Home() {
           </p>
         </details>
 
-        <Recap>
+        <Recap lang="fa">
           Attention ترتیب رو به‌خودی‌خود نمی‌فهمه؛ برای همین قبل از ورود به
           Attention، به هر توکن یه نشونهٔ موقعیت می‌دیم. حالا «سگ مرد رو گاز
           گرفت» با «مرد سگ رو گاز گرفت» فرق می‌کنه.
@@ -638,7 +636,7 @@ export default function Home() {
         </Card>
 
         <div className="mt-4">
-          <MlpDemo />
+          <MlpDemo lang="fa" />
         </div>
 
         <Aside>
@@ -648,7 +646,7 @@ export default function Home() {
           از دانش مدل هم تو همین لایه‌های MLP ذخیره می‌شه.
         </Aside>
 
-        <Recap>
+        <Recap lang="fa">
           Attention اطلاعات کلمه‌های مختلف رو کنار هم جمع می‌کنه، ولی MLP روی
           بازنمایی هر توکن، جداگانه، یه تبدیل غیرخطی انجام می‌ده: اول پهن‌ترش
           می‌کنه، بعد ویژگی‌های مهم رو فعال می‌کنه و آخرش دوباره جمع‌وجورش
@@ -707,7 +705,7 @@ export default function Home() {
         </Card>
 
         <div className="mt-4">
-          <TransformerBlockDemo />
+          <TransformerBlockDemo lang="fa" />
         </div>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -778,13 +776,13 @@ export default function Home() {
           هم بیشتر می‌شه.
         </Aside>
 
-        <Recap>
+        <Recap lang="fa">
           ترنسفورمر یه بلوک تکرارشونده‌ست: نرمال‌سازی → Attention → جمع با
           ورودی → نرمال‌سازی → MLP → جمع با ورودی. همین بلوک ده‌ها بار تکرار
           می‌شه و آخرش از بازنمایی نهایی، احتمال توکن بعدی ساخته می‌شه.
         </Recap>
 
-        <PartDivider part={PARTS[2]} />
+        <PartDivider part={PARTS.fa[2]} lang="fa" />
 
         <BridgeQuestion>
           خب، حالا یه معماری کامل داریم که می‌تونه متن رو پردازش کنه. ولی خود این
@@ -806,7 +804,7 @@ export default function Home() {
         </Lead>
 
         <div className="mt-5">
-          <TrainingStepDemo />
+          <TrainingStepDemo lang="fa" />
         </div>
 
         <Card className="mt-4">
@@ -870,7 +868,7 @@ export default function Home() {
           داده، تکرار می‌شه.
         </Note>
 
-        <Recap>
+        <Recap lang="fa">
           برای هر جای متن، مدل یه احتمال برای توکن بعدی می‌ده، با جواب درست
           مقایسه‌ش می‌کنه (loss)، gradient جهت اصلاح وزن‌ها رو حساب می‌کنه و
           learning rate اندازهٔ قدم رو تعیین می‌کنه؛ همین حلقه میلیاردها بار
@@ -926,7 +924,7 @@ export default function Home() {
           پیچیده‌تری رو تو پارامترهاشون رمزگذاری کنن.
         </Note>
 
-        <Recap>
+        <Recap lang="fa">
           مدل یه دیتابیس از حقایق نیست؛ دانش‌ش تو وزن‌های شبکه پخش شده و همین
           باعث می‌شه گاهی جواب‌های به‌ظاهر منطقی ولی غلط بسازه (توهم‌زنی).
         </Recap>
@@ -983,7 +981,7 @@ export default function Home() {
         </Card>
 
         <div className="mt-4">
-          <ParametersDemo />
+          <ParametersDemo lang="fa" />
         </div>
 
         <Note className="mt-4">
@@ -993,7 +991,7 @@ export default function Home() {
           INT4. حجم کم می‌شه، ولی معمولاً یه کم از دقت مدل هم کم می‌شه.
         </Note>
 
-        <Recap>
+        <Recap lang="fa">
           پارامترها همون وزن‌ها و بایاس‌های یادگرفته‌شده‌ان؛ تعدادشون ظرفیت مدل
           رو مشخص می‌کنه، نه تعداد حقایق یا کلمه‌ها. حجم حافظهٔ لازم برای
           نگه‌داشتنشون هم تقریباً «تعداد پارامتر × بایت هر پارامتر»ه.
@@ -1015,7 +1013,7 @@ export default function Home() {
         </Lead>
 
         <Card className="mt-5">
-          <PipelineTrace />
+          <PipelineTrace lang="fa" />
         </Card>
 
         <Note className="mt-4">
@@ -1025,7 +1023,7 @@ export default function Home() {
           جواب‌دادن.
         </Note>
 
-        <Recap>
+        <Recap lang="fa">
           برای ساختن هر توکن، کل متنِ تا اینجا توکنایز می‌شه، از embedding و
           اطلاعات موقعیت رد می‌شه، از لایه‌های ترنسفورمر عبور می‌کنه، آخرین
           بردار به امتیاز همهٔ توکن‌های واژگان تبدیل می‌شه (logits)، با softmax
@@ -1099,7 +1097,7 @@ export default function Home() {
           چیزی رو با اطمینان اشتباه می‌گه.
         </Note>
 
-        <Recap>
+        <Recap lang="fa">
           مدل دو منبع اطلاعات داره: دانش یادگرفته‌شده تو پارامترها (از training)
           و اطلاعاتی که تو context بهش داده می‌شه. دانش پارامتری تو دیتابیس یا
           جدول نیست؛ به همین دلیله که مدل می‌تونه روان و مطمئن جواب بده، حتی
@@ -1120,7 +1118,7 @@ export default function Home() {
         </Lead>
 
         <div className="mt-5">
-          <ContextWindowDemo />
+          <ContextWindowDemo lang="fa" />
         </div>
 
         <Card className="mt-4">
@@ -1165,7 +1163,7 @@ export default function Home() {
           بخش‌های لازم رو می‌فرستن.
         </Note>
 
-        <Recap>
+        <Recap lang="fa">
           مدل حافظهٔ دائمی نداره؛ هر بار فقط توکن‌های داخل پنجرهٔ context رو
           می‌بینه — شامل system prompt، تاریخچه، سندها و خروجی ابزارها — و
           برنامه باید محتوای لازم رو دوباره براش بفرسته. هر چی از پنجره بیرون
@@ -1243,7 +1241,7 @@ export default function Home() {
           ولی با آگاهی انسانی یکی نیست.
         </Aside>
 
-        <Recap>
+        <Recap lang="fa">
           معنی تو embeddingها، Attention و لایه‌های ترنسفورمر شکل می‌گیره؛ مدل
           آگاهی انسانی نداره، ولی روابط معنایی رو طوری رمزگذاری می‌کنه که
           رفتارش از بیرون شبیه فهمیدن به نظر برسه.
@@ -1279,7 +1277,7 @@ export default function Home() {
           می‌کنه.
         </Note>
 
-        <Recap>
+        <Recap lang="fa">
           اگه بخوای یه جمله از همهٔ این راهنما یادت بمونه: LLM یه ماشین
           پیش‌بینی توکن بعده که دانشش تو وزن‌های یادگرفته‌شده پخش شده، فقط
           پنجرهٔ محدودی از context رو می‌بینه و توکن‌ها رو یکی‌یکی می‌سازه.
@@ -1289,7 +1287,7 @@ export default function Home() {
           🎉 همین جا کل اسکلت یه LLM رو، قدم به قدم و با دست خودت، ساختی.
         </p>
 
-        <Glossary />
+        <Glossary lang="fa" />
 
         <footer className="mt-14 border-t border-border pt-6 text-center text-xs leading-loose text-muted">
           ساختهٔ{" "}
@@ -1311,9 +1309,6 @@ export default function Home() {
             گیت‌هاب
           </a>
         </footer>
-      </main>
-
-      <SidebarToc />
-    </div>
+    </>
   );
 }

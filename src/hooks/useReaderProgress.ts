@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { SECTIONS, type SectionId } from "@/lib/content";
+import { SECTION_IDS, type SectionId } from "@/lib/content";
 
 export function useReaderProgress() {
   const [active, setActive] = useState<SectionId>("intro");
@@ -17,11 +17,11 @@ export function useReaderProgress() {
       setProgress(max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0);
 
       const marker = window.scrollY + 150;
-      let current: SectionId = SECTIONS[0].id;
-      for (const section of SECTIONS) {
-        const el = document.getElementById(section.id);
+      let current: SectionId = SECTION_IDS[0];
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top + window.scrollY <= marker) {
-          current = section.id;
+          current = id;
         }
       }
       setActive(current);

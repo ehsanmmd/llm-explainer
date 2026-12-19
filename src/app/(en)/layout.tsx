@@ -1,45 +1,53 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import "./globals.css";
+import "../globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 
 const vazirmatn = localFont({
-  src: "./fonts/Vazirmatn[wght].woff2",
+  src: "../fonts/Vazirmatn[wght].woff2",
   weight: "100 900",
   display: "swap",
   variable: "--font-vazirmatn",
 });
 
 export const metadata: Metadata = {
-  title: "توکن چیه؟ | راهنمای تعاملی LLM از توکن تا ترنسفورمر",
+  title: "What’s a Token? | An interactive guide to how LLMs work",
   description:
-    "یک راهنمای تعاملی و فارسی برای فهمیدن اینکه LLM چطور کار می‌کند: از توکن و embedding تا attention، ترنسفورمر، training و context window.",
-  applicationName: "توکن چیه؟",
+    "A friendly, interactive guide to how LLMs actually work: from tokens and embeddings to attention, Transformers, training, and context windows.",
+  applicationName: "What’s a Token?",
   authors: [{ name: "Ehsan Mahmoudi" }],
+  alternates: {
+    canonical: "/en",
+    languages: {
+      fa: "/",
+      en: "/en",
+      "x-default": "/",
+    },
+  },
   keywords: [
     "LLM",
-    "توکن",
-    "توکنایزر",
+    "token",
+    "tokenizer",
     "Embedding",
     "Attention",
     "Transformer",
-    "هوش مصنوعی",
-    "یادگیری ماشین",
-    "آموزش LLM",
+    "artificial intelligence",
+    "machine learning",
+    "how LLMs work",
   ],
   openGraph: {
     type: "website",
-    locale: "fa_IR",
-    siteName: "توکن چیه؟",
-    title: "توکن چیه؟ | راهنمای تعاملی LLM",
+    locale: "en_US",
+    siteName: "What’s a Token?",
+    title: "What’s a Token? | An interactive guide to how LLMs work",
     description:
-      "از توکن و embedding تا attention، ترنسفورمر و context window — قدم به قدم و تعاملی.",
+      "From tokens and embeddings to attention, Transformers, and context windows — step by step and interactive.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "توکن چیه؟ | راهنمای تعاملی LLM",
+    title: "What’s a Token? | An interactive guide to how LLMs work",
     description:
-      "از توکن و embedding تا attention، ترنسفورمر و context window — قدم به قدم و تعاملی.",
+      "From tokens and embeddings to attention, Transformers, and context windows — step by step and interactive.",
   },
   robots: {
     index: true,
@@ -58,17 +66,17 @@ export const viewport: Viewport = {
 
 const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}})();`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function EnRootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
-      lang="fa"
-      dir="rtl"
+      lang="en"
+      dir="ltr"
       className={vazirmatn.variable}
       suppressHydrationWarning
     >
       <body className="min-h-dvh bg-bg text-ink">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <SiteHeader />
+        <SiteHeader lang="en" />
         {children}
       </body>
     </html>

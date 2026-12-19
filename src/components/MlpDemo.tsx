@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { formatNumber, type Lang } from "@/lib/format";
 import { SimulationNote } from "./ui";
 
 type Stage = {
@@ -11,53 +12,91 @@ type Stage = {
   active: boolean[];
 };
 
-const STAGES: Stage[] = [
-  {
-    label: "ورودی",
-    title: "بازنمایی بعد از Attention",
-    description:
-      "این همون Vector ایه که Attention برای هر توکن ساخته؛ یه لیست از عددها که توش اطلاعات کلمه‌های مرتبط جمع شده.",
-    bars: [0.25, 0.75, 0.15, 0.55],
-    active: [true, true, true, true],
-  },
-  {
-    label: "بزرگ‌تر",
-    title: "لایهٔ بزرگ‌تر (Expand)",
-    description:
-      "MLP اول Vector رو می‌بره تو یه فضای بزرگ‌تر؛ مثلاً از ۴۰۹۶ عدد به ۱۶۳۸۴ عدد. اینجا مدل می‌تونه ترکیب‌های بیشتری از ویژگی‌ها رو بررسی کنه.",
-    bars: [0.1, 0.7, 0.3, 0.9, 0.2, 0.5, 0.4, 0.8],
-    active: [true, true, true, true, true, true, true, true],
-  },
-  {
-    label: "غیرخطی",
-    title: "غیرخطی‌سازی (Activation)",
-    description:
-      "یه تابع غیرخطی مثل ReLU یا GELU بعضی عددها رو صفر یا کوچیک می‌کنه و بعضی رو نگه می‌داره. بدون این مرحله، چند لایهٔ خطی در عمل می‌شدن یه لایهٔ ساده و مدل نمی‌تونست الگوهای پیچیده یاد بگیره.",
-    bars: [0, 0.7, 0, 0.9, 0, 0.5, 0.4, 0.8],
-    active: [false, true, false, true, false, true, true, true],
-  },
-  {
-    label: "خروجی",
-    title: "برگشت به اندازهٔ اول (Compress)",
-    description:
-      "حالا دوباره به اندازهٔ اول برمی‌گردیم، ولی این بار یه بازنمایی جدید داریم که ویژگی‌های مفیدتر توش پررنگ‌تر شده. این می‌ره به لایهٔ بعدی ترنسفورمر.",
-    bars: [0.35, 0.9, 0.2, 0.7],
-    active: [true, true, true, true],
-  },
-];
+const STAGES: Record<Lang, readonly Stage[]> = {
+  fa: [
+    {
+      label: "ورودی",
+      title: "بازنمایی بعد از Attention",
+      description:
+        "این همون Vector ایه که Attention برای هر توکن ساخته؛ یه لیست از عددها که توش اطلاعات کلمه‌های مرتبط جمع شده.",
+      bars: [0.25, 0.75, 0.15, 0.55],
+      active: [true, true, true, true],
+    },
+    {
+      label: "بزرگ‌تر",
+      title: "لایهٔ بزرگ‌تر (Expand)",
+      description:
+        "MLP اول Vector رو می‌بره تو یه فضای بزرگ‌تر؛ مثلاً از ۴۰۹۶ عدد به ۱۶۳۸۴ عدد. اینجا مدل می‌تونه ترکیب‌های بیشتری از ویژگی‌ها رو بررسی کنه.",
+      bars: [0.1, 0.7, 0.3, 0.9, 0.2, 0.5, 0.4, 0.8],
+      active: [true, true, true, true, true, true, true, true],
+    },
+    {
+      label: "غیرخطی",
+      title: "غیرخطی‌سازی (Activation)",
+      description:
+        "یه تابع غیرخطی مثل ReLU یا GELU بعضی عددها رو صفر یا کوچیک می‌کنه و بعضی رو نگه می‌داره. بدون این مرحله، چند لایهٔ خطی در عمل می‌شدن یه لایهٔ ساده و مدل نمی‌تونست الگوهای پیچیده یاد بگیره.",
+      bars: [0, 0.7, 0, 0.9, 0, 0.5, 0.4, 0.8],
+      active: [false, true, false, true, false, true, true, true],
+    },
+    {
+      label: "خروجی",
+      title: "برگشت به اندازهٔ اول (Compress)",
+      description:
+        "حالا دوباره به اندازهٔ اول برمی‌گردیم، ولی این بار یه بازنمایی جدید داریم که ویژگی‌های مفیدتر توش پررنگ‌تر شده. این می‌ره به لایهٔ بعدی ترنسفورمر.",
+      bars: [0.35, 0.9, 0.2, 0.7],
+      active: [true, true, true, true],
+    },
+  ],
+  en: [
+    {
+      label: "Input",
+      title: "Representation after Attention",
+      description:
+        "This is the vector Attention built for each token; a list of numbers that has gathered info from related words.",
+      bars: [0.25, 0.75, 0.15, 0.55],
+      active: [true, true, true, true],
+    },
+    {
+      label: "Expand",
+      title: "The bigger layer (Expand)",
+      description:
+        "First the MLP takes the vector into a bigger space; for example, from 4096 numbers to 16384 numbers. Here the model can consider more combinations of features.",
+      bars: [0.1, 0.7, 0.3, 0.9, 0.2, 0.5, 0.4, 0.8],
+      active: [true, true, true, true, true, true, true, true],
+    },
+    {
+      label: "Nonlinear",
+      title: "Nonlinearity (Activation)",
+      description:
+        "A nonlinear function like ReLU or GELU zeroes out or shrinks some numbers and keeps others. Without this step, several linear layers would effectively collapse into one simple layer and the model couldn’t learn complex patterns.",
+      bars: [0, 0.7, 0, 0.9, 0, 0.5, 0.4, 0.8],
+      active: [false, true, false, true, false, true, true, true],
+    },
+    {
+      label: "Output",
+      title: "Back to the original size (Compress)",
+      description:
+        "Now we go back to the original size, but this time we have a new representation with more useful features amplified. This goes to the next Transformer layer.",
+      bars: [0.35, 0.9, 0.2, 0.7],
+      active: [true, true, true, true],
+    },
+  ],
+};
 
-export function MlpDemo() {
+export function MlpDemo({ lang }: { lang: Lang }) {
+  const isFa = lang === "fa";
+  const stages = STAGES[lang];
   const [stageIndex, setStageIndex] = useState(0);
-  const stage = STAGES[stageIndex];
+  const stage = stages[stageIndex];
 
   return (
     <div className="card-shadow rounded-2xl border border-border bg-surface p-5 sm:p-6">
       <div
         className="flex flex-wrap gap-2"
         role="group"
-        aria-label="مراحل MLP"
+        aria-label={isFa ? "مراحل MLP" : "MLP stages"}
       >
-        {STAGES.map((item, index) => {
+        {stages.map((item, index) => {
           const isActive = index === stageIndex;
           return (
             <button
@@ -71,7 +110,7 @@ export function MlpDemo() {
                   : "border-border bg-surface-2 text-ink hover:border-accent"
               }`}
             >
-              {index + 1}. {item.label}
+              {formatNumber(index + 1, lang)}. {item.label}
             </button>
           );
         })}
@@ -108,8 +147,10 @@ export function MlpDemo() {
         ))}
       </div>
 
-      <SimulationNote className="mt-4">
-        این عددها و میله‌ها فقط برای دیدن شکل کارن؛ نه خروجی مدل واقعی.
+      <SimulationNote className="mt-4" lang={lang}>
+        {isFa
+          ? "این عددها و میله‌ها فقط برای دیدن شکل کارن؛ نه خروجی مدل واقعی."
+          : "These numbers and bars are just to show the shape of the process; they’re not the output of a real model."}
       </SimulationNote>
     </div>
   );

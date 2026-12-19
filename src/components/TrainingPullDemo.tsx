@@ -1,36 +1,68 @@
 "use client";
 
 import { useState } from "react";
-import { toFa } from "@/lib/format";
+import { formatNumber, type Lang } from "@/lib/format";
 import { SimulationNote } from "./ui";
 
-const TRAIN_STEPS = [
-  {
-    label: "قبل از آموزش",
-    distance: 72,
-    note: "قبل از آموزش: cat و dog تو فضای vector از هم دورن؛ مدل هنوز نمی‌دونه جایگاهشون تو جمله‌ها شبیه همه.",
-  },
-  {
-    label: "دور ۱",
-    distance: 56,
-    note: "دور ۱: مدل اولین بار دید cat و dog تو جمله‌های مشابه (کنار eats و sleeps) ظاهر می‌شن؛ ذره‌ای به هم نزدیک شدن.",
-  },
-  {
-    label: "دور ۲",
-    distance: 40,
-    note: "دور ۲: با دیدن جمله‌های بیشتر، جایگاه‌های مشترک پررنگ‌تر شد و فاصله‌شون بازم کمتر شد.",
-  },
-  {
-    label: "دور ۳",
-    distance: 26,
-    note: "دور ۳: حالا مدل کم‌کم «رفتار مشابه» رو گرفته؛ Vectorها دارن به هم نزدیک‌تر می‌شن.",
-  },
-  {
-    label: "دور ۴",
-    distance: 13,
-    note: "دور ۴: بعد از کلی جمله، چون cat و dog همیشه کنار کلمات مشابه اومدن، Vectorشون به هم نزدیک شده — بدون این که کسی به مدل گفته باشه هر دو حیوونن.",
-  },
-] as const;
+const TRAIN_STEPS: Record<
+  Lang,
+  readonly { label: string; distance: number; note: string }[]
+> = {
+  fa: [
+    {
+      label: "قبل از آموزش",
+      distance: 72,
+      note: "قبل از آموزش: cat و dog تو فضای vector از هم دورن؛ مدل هنوز نمی‌دونه جایگاهشون تو جمله‌ها شبیه همه.",
+    },
+    {
+      label: "دور ۱",
+      distance: 56,
+      note: "دور ۱: مدل اولین بار دید cat و dog تو جمله‌های مشابه (کنار eats و sleeps) ظاهر می‌شن؛ ذره‌ای به هم نزدیک شدن.",
+    },
+    {
+      label: "دور ۲",
+      distance: 40,
+      note: "دور ۲: با دیدن جمله‌های بیشتر، جایگاه‌های مشترک پررنگ‌تر شد و فاصله‌شون بازم کمتر شد.",
+    },
+    {
+      label: "دور ۳",
+      distance: 26,
+      note: "دور ۳: حالا مدل کم‌کم «رفتار مشابه» رو گرفته؛ Vectorها دارن به هم نزدیک‌تر می‌شن.",
+    },
+    {
+      label: "دور ۴",
+      distance: 13,
+      note: "دور ۴: بعد از کلی جمله، چون cat و dog همیشه کنار کلمات مشابه اومدن، Vectorشون به هم نزدیک شده — بدون این که کسی به مدل گفته باشه هر دو حیوونن.",
+    },
+  ],
+  en: [
+    {
+      label: "Before training",
+      distance: 72,
+      note: "Before training: cat and dog are far apart in vector space; the model doesn’t know yet that they show up in similar slots in sentences.",
+    },
+    {
+      label: "Epoch 1",
+      distance: 56,
+      note: "Epoch 1: the model sees cat and dog for the first time in similar sentences (next to eats and sleeps); they move a tiny bit closer.",
+    },
+    {
+      label: "Epoch 2",
+      distance: 40,
+      note: "Epoch 2: after seeing more sentences, the shared slots stand out more and the gap shrinks again.",
+    },
+    {
+      label: "Epoch 3",
+      distance: 26,
+      note: "Epoch 3: now the model is starting to pick up their similar behavior; the vectors are moving closer.",
+    },
+    {
+      label: "Epoch 4",
+      distance: 13,
+      note: "Epoch 4: after lots of sentences, because cat and dog always showed up next to similar words, their vectors ended up close — without anyone telling the model they’re both animals.",
+    },
+  ],
+};
 
 const SENTENCES = [
   ["The ", "cat", "eats", " fish."],
@@ -39,13 +71,15 @@ const SENTENCES = [
   ["The ", "dog", "sleeps", " on the floor."],
 ] as const;
 
-const MAX_STEP = TRAIN_STEPS.length - 1;
-const START_DISTANCE = TRAIN_STEPS[0].distance;
-const END_DISTANCE = TRAIN_STEPS[MAX_STEP].distance;
+const MAX_STEP = TRAIN_STEPS.fa.length - 1;
+const START_DISTANCE = TRAIN_STEPS.fa[0].distance;
+const END_DISTANCE = TRAIN_STEPS.fa[MAX_STEP].distance;
 
-export function TrainingPullDemo() {
+export function TrainingPullDemo({ lang }: { lang: Lang }) {
+  const isFa = lang === "fa";
+  const steps = TRAIN_STEPS[lang];
   const [step, setStep] = useState(0);
-  const current = TRAIN_STEPS[step];
+  const current = steps[step];
 
   const progress =
     (START_DISTANCE - current.distance) / (START_DISTANCE - END_DISTANCE);
@@ -55,7 +89,9 @@ export function TrainingPullDemo() {
   return (
     <div className="card-shadow rounded-2xl border border-border bg-surface p-5 sm:p-6">
       <p className="text-[0.9rem] font-semibold text-ink">
-        جمله‌هایی که مدل تو داده می‌بینه
+        {isFa
+          ? "جمله‌هایی که مدل تو داده می‌بینه"
+          : "Sentences the model sees in the data"}
       </p>
 
       <div className="mt-3 divide-y divide-dashed divide-border">
@@ -76,7 +112,9 @@ export function TrainingPullDemo() {
       <div
         dir="ltr"
         className="relative mt-5 h-24"
-        aria-label="نمودار فاصلهٔ cat و dog"
+        aria-label={
+          isFa ? "نمودار فاصلهٔ cat و dog" : "Distance chart for cat and dog"
+        }
       >
         <div className="absolute inset-x-0 top-8 h-0.5 bg-border" />
         <div
@@ -107,7 +145,7 @@ export function TrainingPullDemo() {
 
       <div className="mt-2 flex items-center gap-3">
         <span className="shrink-0 text-[0.78rem] font-semibold text-muted">
-          فاصلهٔ cat و dog
+          {isFa ? "فاصلهٔ cat و dog" : "Distance between cat and dog"}
         </span>
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-2">
           <div
@@ -116,7 +154,7 @@ export function TrainingPullDemo() {
           />
         </div>
         <span className="w-8 shrink-0 text-end text-sm font-bold text-ink">
-          {toFa(current.distance)}
+          {formatNumber(current.distance, lang)}
         </span>
       </div>
 
@@ -126,10 +164,13 @@ export function TrainingPullDemo() {
             htmlFor="training-pull-epoch"
             className="text-[0.84rem] font-semibold text-ink"
           >
-            دور آموزش: {current.label}
+            {isFa ? "دور آموزش: " : "Training epoch: "}
+            {current.label}
           </label>
           <span className="text-[0.72rem] text-muted">
-            {toFa(step)} از {toFa(MAX_STEP)}
+            {isFa
+              ? `${formatNumber(step, lang)} از ${formatNumber(MAX_STEP, lang)}`
+              : `${formatNumber(step, lang)} of ${formatNumber(MAX_STEP, lang)}`}
           </span>
         </div>
         <input
@@ -145,8 +186,8 @@ export function TrainingPullDemo() {
           style={{ accentColor: "var(--accent)" }}
         />
         <div className="mt-1 flex justify-between text-[0.68rem] text-muted">
-          <span>قبل از آموزش</span>
-          <span>بعد از چند دور</span>
+          <span>{isFa ? "قبل از آموزش" : "Before training"}</span>
+          <span>{isFa ? "بعد از چند دور" : "After a few epochs"}</span>
         </div>
 
         <div className="mt-3 flex flex-wrap gap-2">
@@ -156,7 +197,7 @@ export function TrainingPullDemo() {
             disabled={step === MAX_STEP}
             className="min-h-9 cursor-pointer rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-border"
           >
-            یه دور آموزش بده
+            {isFa ? "یه دور آموزش بده" : "Run one training epoch"}
           </button>
           <button
             type="button"
@@ -164,7 +205,7 @@ export function TrainingPullDemo() {
             disabled={step === 0}
             className="min-h-9 cursor-pointer rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-border"
           >
-            شروع از اول
+            {isFa ? "شروع از اول" : "Start over"}
           </button>
         </div>
       </div>
@@ -176,9 +217,10 @@ export function TrainingPullDemo() {
         {current.note}
       </p>
 
-      <SimulationNote className="mt-3">
-        فاصله‌ها و حرکت نقطه‌ها نمونهٔ ساده‌شده‌ان؛ هدف فقط نشون دادن اینه که
-        دیدن جمله‌های مشابه، Vectorها رو کم‌کم به هم نزدیک می‌کنه.
+      <SimulationNote className="mt-3" lang={lang}>
+        {isFa
+          ? "فاصله‌ها و حرکت نقطه‌ها نمونهٔ ساده‌شده‌ان؛ هدف فقط نشون دادن اینه که دیدن جمله‌های مشابه، Vectorها رو کم‌کم به هم نزدیک می‌کنه."
+          : "The distances and moving dots are simplified samples; the goal is just to show that seeing similar sentences slowly pulls the vectors closer together."}
       </SimulationNote>
     </div>
   );

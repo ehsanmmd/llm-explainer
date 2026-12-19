@@ -7,10 +7,11 @@ import {
   QKV_QUERY_IDS,
   type AttnTokenId,
 } from "@/lib/content";
-import { toFa } from "@/lib/format";
+import { formatPct, type Lang } from "@/lib/format";
 import { SimulationNote } from "./ui";
 
-export function QkvDemo() {
+export function QkvDemo({ lang }: { lang: Lang }) {
+  const isFa = lang === "fa";
   const [queryId, setQueryId] = useState<AttnTokenId>("it");
   const queryToken =
     ATTN_TOKENS.find((token) => token.id === queryId) ?? ATTN_TOKENS[7];
@@ -24,21 +25,22 @@ export function QkvDemo() {
     <div className="card-shadow rounded-2xl border border-border bg-surface p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-[0.9rem] font-semibold text-ink">
-          ماشین QKV رو زنده ببین
+          {isFa ? "ماشین QKV رو زنده ببین" : "Watch the QKV machine live"}
         </p>
         <span className="rounded-full bg-surface-2 px-2.5 py-1 text-[0.68rem] font-bold text-muted">
-          نمونهٔ ساده‌شده
+          {isFa ? "نمونهٔ ساده‌شده" : "Simplified example"}
         </span>
       </div>
       <p className="mt-1 text-[0.86rem] leading-loose text-muted">
-        یه توکن رو به‌عنوان Query انتخاب کن تا ببینی چطور با Keyها مقایسه
-        می‌شه و Valueها با چه نسبتی قاطی می‌شن.
+        {isFa
+          ? "یه توکن رو به‌عنوان Query انتخاب کن تا ببینی چطور با Keyها مقایسه می‌شه و Valueها با چه نسبتی قاطی می‌شن."
+          : "Pick a token as the Query to see how it gets compared against the Keys and how the Values get mixed in."}
       </p>
 
       <div
         className="mt-3 flex flex-wrap gap-2"
         role="group"
-        aria-label="انتخاب Query"
+        aria-label={isFa ? "انتخاب Query" : "Pick a Query"}
       >
         {QKV_QUERY_IDS.map((id) => {
           const token = ATTN_TOKENS.find((item) => item.id === id);
@@ -65,20 +67,25 @@ export function QkvDemo() {
       <div aria-live="polite" className="mt-4 flex flex-col gap-3">
         <div className="rounded-xl border border-border bg-surface-2 p-3.5">
           <p className="text-[0.76rem] font-bold text-accent">
-            ۱. Query — «<span dir="ltr">{queryToken.text}</span>» چی لازم داره؟
+            {isFa ? "۱. Query — «" : "1. Query — what does “"}
+            <span dir="ltr">{queryToken.text}</span>
+            {isFa ? "» چی لازم داره؟" : "” need?"}
           </p>
           <p className="mt-1.5 text-[0.88rem] leading-loose text-ink">
-            {queryToken.query}
+            {queryToken.query[lang]}
           </p>
         </div>
 
         <div className="rounded-xl border border-border bg-surface-2 p-3.5">
           <p className="text-[0.76rem] font-bold text-accent">
-            ۲. مقایسهٔ Query با Keyها
+            {isFa
+              ? "۲. مقایسهٔ Query با Keyها"
+              : "2. Comparing the Query with the Keys"}
           </p>
           <p className="mt-1 text-[0.82rem] leading-loose text-muted">
-            هر Key که بیشتر با Query هم‌جهت باشه امتیاز بالاتری می‌گیره؛ بعد
-            softmax امتیازها رو به درصدهایی تبدیل می‌کنه که جمعشون ۱۰۰ بشه.
+            {isFa
+              ? "هر Key که بیشتر با Query هم‌جهت باشه امتیاز بالاتری می‌گیره؛ بعد softmax امتیازها رو به درصدهایی تبدیل می‌کنه که جمعشون ۱۰۰ بشه."
+              : "The more aligned a Key is with the Query, the higher its score; then softmax turns the scores into percentages that add up to 100."}
           </p>
           <div className="mt-3 flex flex-col gap-1.5">
             {rows.map(({ token, pct }, index) => (
@@ -96,11 +103,11 @@ export function QkvDemo() {
                 <span className="relative z-10 flex flex-wrap items-center gap-1.5 text-ink">
                   <b dir="ltr">{token.label}</b>
                   <span className="text-[0.74rem] text-muted">
-                    — {token.key}
+                    — {token.key[lang]}
                   </span>
                 </span>
                 <span className="relative z-10 shrink-0 text-xs text-muted">
-                  {toFa(pct)}٪
+                  {formatPct(pct, lang)}
                 </span>
               </div>
             ))}
@@ -109,23 +116,38 @@ export function QkvDemo() {
 
         <div className="rounded-xl border border-border bg-surface-2 p-3.5">
           <p className="text-[0.76rem] font-bold text-accent">
-            ۳. قاطی کردن Valueها
+            {isFa ? "۳. قاطی کردن Valueها" : "3. Mixing the Values"}
           </p>
           <p className="mt-1 text-[0.82rem] leading-loose text-muted">
-            بازنمایی جدید «<span dir="ltr">{queryToken.text}</span>» می‌شه
-            ترکیبی از Value همهٔ کلمه‌ها، به نسبت همون درصدها. بخش‌های بزرگ‌تر
-            یعنی اطلاعات بیشتری از اون کلمه گرفته می‌شه:
+            {isFa ? (
+              <>
+                بازنمایی جدید «<span dir="ltr">{queryToken.text}</span>» می‌شه
+                ترکیبی از Value همهٔ کلمه‌ها، به نسبت همون درصدها. بخش‌های
+                بزرگ‌تر یعنی اطلاعات بیشتری از اون کلمه گرفته می‌شه:
+              </>
+            ) : (
+              <>
+                The new representation of “
+                <span dir="ltr">{queryToken.text}</span>” becomes a mix of all
+                the words’ Values, in proportion to those percentages. Bigger
+                chunks mean more information gets pulled from that word:
+              </>
+            )}
           </p>
           <div
             dir="ltr"
             role="img"
-            aria-label={`ترکیب Valueها برای ${queryToken.text}`}
+            aria-label={
+              isFa
+                ? `ترکیب Valueها برای ${queryToken.text}`
+                : `Value mix for ${queryToken.text}`
+            }
             className="mt-3 flex h-5 w-full overflow-hidden rounded-full border border-border bg-surface"
           >
             {topRows.map(({ token, pct }, index) => (
               <span
                 key={token.id}
-                title={`${token.label}: ${pct}%`}
+                title={`${token.label}: ${formatPct(pct, lang)}`}
                 style={{
                   width: `${pct}%`,
                   background: `var(--tok${(index % 6) + 1})`,
@@ -134,7 +156,11 @@ export function QkvDemo() {
             ))}
             {rest > 0 && (
               <span
-                title={`بقیه: ${rest}%`}
+                title={
+                  isFa
+                    ? `بقیه: ${formatPct(rest, lang)}`
+                    : `Rest: ${formatPct(rest, lang)}`
+                }
                 style={{ width: `${rest}%` }}
                 className="bg-border"
               />
@@ -152,30 +178,44 @@ export function QkvDemo() {
                   style={{ background: `var(--tok${(index % 6) + 1})` }}
                 />
                 <span dir="ltr">{token.label}</span>
-                <span className="text-muted">{toFa(pct)}٪</span>
+                <span className="text-muted">{formatPct(pct, lang)}</span>
               </span>
             ))}
             {rest > 0 && (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-[0.76rem] text-muted">
                 <span aria-hidden className="size-2.5 rounded-full bg-border" />
-                بقیه {toFa(rest)}٪
+                {isFa ? "بقیه" : "Rest"} {formatPct(rest, lang)}
               </span>
             )}
           </div>
           {top && (
             <p className="mt-3 rounded-lg bg-surface px-3 py-2 text-[0.84rem] leading-loose text-ink">
-              یعنی بازنمایی جدید «<span dir="ltr">{queryToken.text}</span>» حالا
-              بیشترین اطلاعات رو از{" "}
-              <b dir="ltr">{top.token.label}</b> ({toFa(top.pct)}٪) داره — بدون
-              این که کسی صریحاً گفته باشه کدوم کلمه مهمه.
+              {isFa ? (
+                <>
+                  یعنی بازنمایی جدید «
+                  <span dir="ltr">{queryToken.text}</span>» حالا بیشترین
+                  اطلاعات رو از <b dir="ltr">{top.token.label}</b> (
+                  {formatPct(top.pct, lang)}) داره — بدون این که کسی صریحاً گفته
+                  باشه کدوم کلمه مهمه.
+                </>
+              ) : (
+                <>
+                  So the new representation of “
+                  <span dir="ltr">{queryToken.text}</span>” now has the most
+                  info from <b dir="ltr">{top.token.label}</b> (
+                  {formatPct(top.pct, lang)}) — without anyone explicitly saying
+                  which word matters.
+                </>
+              )}
             </p>
           )}
         </div>
       </div>
 
-      <SimulationNote className="mt-4">
-        درصدها و برچسب‌های این دمو نمونه‌ان و از یه مدل واقعی نیومدن؛ فقط نقش
-        Query، Key و Value رو ساده نشون می‌دن.
+      <SimulationNote className="mt-4" lang={lang}>
+        {isFa
+          ? "درصدها و برچسب‌های این دمو نمونه‌ان و از یه مدل واقعی نیومدن؛ فقط نقش Query، Key و Value رو ساده نشون می‌دن."
+          : "The percentages and labels in this demo are samples, not from a real model; they just show the roles of Query, Key, and Value in a simple way."}
       </SimulationNote>
     </div>
   );

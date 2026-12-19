@@ -1,52 +1,77 @@
 "use client";
 
 import { useState } from "react";
-import { CTX_MESSAGES, CTX_NAME_TOKEN } from "@/lib/content";
+import {
+  CTX_MESSAGES,
+  CTX_NAME_TOKEN,
+  type CtxMessage,
+} from "@/lib/content";
+import { formatNumber, type Lang } from "@/lib/format";
 import { SimulationNote } from "./ui";
 
-const CTX_TOTAL = CTX_MESSAGES.reduce(
-  (sum, message) => sum + message.tokens.length,
-  0,
-);
+type CtxData = {
+  messages: readonly CtxMessage[];
+  total: number;
+  offsets: number[];
+  nameIndex: number;
+};
 
-const CTX_OFFSETS = CTX_MESSAGES.map((_, index) =>
-  CTX_MESSAGES.slice(0, index).reduce(
+function buildCtxData(lang: Lang): CtxData {
+  const messages = CTX_MESSAGES[lang];
+  const total = messages.reduce(
     (sum, message) => sum + message.tokens.length,
     0,
-  ),
-);
-
-const CTX_FLAT_TOKENS = CTX_MESSAGES.flatMap((message) => [...message.tokens]);
-const CTX_NAME_INDEX = CTX_FLAT_TOKENS.indexOf(CTX_NAME_TOKEN);
-
-const PERSIAN_DIGITS = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"] as const;
-
-function toFa(value: number) {
-  return String(value).replace(
-    /\d/g,
-    (digit) => PERSIAN_DIGITS[Number(digit)] ?? digit,
   );
+  const offsets = messages.map((_, index) =>
+    messages
+      .slice(0, index)
+      .reduce((sum, message) => sum + message.tokens.length, 0),
+  );
+  const flatTokens = messages.flatMap((message) => [...message.tokens]);
+  const nameIndex = flatTokens.indexOf(CTX_NAME_TOKEN[lang]);
+  return { messages, total, offsets, nameIndex };
 }
 
-export function ContextWindowDemo() {
-  const [size, setSize] = useState(Math.max(8, CTX_TOTAL - 8));
-  const firstVisible = CTX_TOTAL - size;
+const CTX_DATA: Record<Lang, CtxData> = {
+  fa: buildCtxData("fa"),
+  en: buildCtxData("en"),
+};
+
+export function ContextWindowDemo({ lang }: { lang: Lang }) {
+  const isFa = lang === "fa";
+  const data = CTX_DATA[lang];
+  const [rawSize, setSize] = useState(Math.max(8, data.total - 8));
+  const size = Math.min(rawSize, data.total);
+  const firstVisible = data.total - size;
   const nameVisible =
-    CTX_NAME_INDEX !== -1 && CTX_NAME_INDEX >= firstVisible;
+    data.nameIndex !== -1 && data.nameIndex >= firstVisible;
+  const name = CTX_NAME_TOKEN[lang];
 
   return (
     <div className="card-shadow rounded-2xl border border-border bg-surface p-5 sm:p-6">
       <p className="text-[0.9rem] font-semibold text-ink">
-        چی داخل پنجرهٔ context هست؟
+        {isFa
+          ? "چی داخل پنجرهٔ context هست؟"
+          : "What’s inside the context window?"}
       </p>
       <p className="mt-1 text-[0.8rem] leading-relaxed text-muted">
-        پنجره از آخرین توکن به عقب شمرده می‌شه؛ هر چی قدیمی‌تر باشه، اول‌تر از
-        پنجره بیرون می‌ره. کلمهٔ «سارا» با کادر نارنجی مشخص شده.
+        {isFa ? (
+          <>
+            پنجره از آخرین توکن به عقب شمرده می‌شه؛ هر چی قدیمی‌تر باشه،
+            اول‌تر از پنجره بیرون می‌ره. کلمهٔ «سارا» با کادر نارنجی مشخص شده.
+          </>
+        ) : (
+          <>
+            The window counts backward from the latest token; the older
+            something is, the sooner it falls out. The name “Sara” is marked
+            with an orange outline.
+          </>
+        )}
       </p>
 
       <div className="mt-4 flex flex-col gap-2.5">
-        {CTX_MESSAGES.map((message, messageIndex) => {
-          const offset = CTX_OFFSETS[messageIndex] ?? 0;
+        {data.messages.map((message, messageIndex) => {
+          const offset = data.offsets[messageIndex] ?? 0;
           const isSystem = message.role === "system";
           const isMessageVisible = message.tokens.some(
             (_, tokenIndex) => offset + tokenIndex >= firstVisible,
@@ -64,7 +89,9 @@ export function ContextWindowDemo() {
                 </p>
                 {!isMessageVisible && (
                   <span className="text-[0.66rem] text-muted">
-                    کاملاً بیرون پنجره
+                    {isFa
+                      ? "کاملاً بیرون پنجره"
+                      : "Completely outside the window"}
                   </span>
                 )}
               </div>
@@ -72,7 +99,7 @@ export function ContextWindowDemo() {
                 {message.tokens.map((token, tokenIndex) => {
                   const globalIndex = offset + tokenIndex;
                   const isVisible = globalIndex >= firstVisible;
-                  const isName = globalIndex === CTX_NAME_INDEX;
+                  const isName = globalIndex === data.nameIndex;
                   return (
                     <span
                       key={`${message.label}-${tokenIndex}`}
@@ -99,18 +126,21 @@ export function ContextWindowDemo() {
           htmlFor="ctxSlider"
           className="text-[0.88rem] font-semibold text-ink"
         >
-          اندازهٔ پنجره:{" "}
-          <span className="text-accent">{toFa(size)}</span> توکن
+          {isFa ? "اندازهٔ پنجره: " : "Window size: "}
+          <span className="text-accent">{formatNumber(size, lang)}</span>{" "}
+          {isFa ? "توکن" : "tokens"}
         </label>
         <span className="text-[0.75rem] text-muted">
-          {toFa(size)} داخل پنجره · {toFa(CTX_TOTAL - size)} بیرون
+          {isFa
+            ? `${formatNumber(size, lang)} داخل پنجره · ${formatNumber(data.total - size, lang)} بیرون`
+            : `${formatNumber(size, lang)} inside · ${formatNumber(data.total - size, lang)} outside`}
         </span>
       </div>
       <input
         id="ctxSlider"
         type="range"
         min={8}
-        max={CTX_TOTAL}
+        max={data.total}
         value={size}
         onChange={(event) => setSize(Number(event.target.value))}
         className="mt-2 w-full cursor-pointer"
@@ -122,23 +152,38 @@ export function ContextWindowDemo() {
         className="mt-3 rounded-xl bg-surface-2 px-3 py-2.5 text-center text-[0.9rem] leading-loose text-ink"
       >
         {nameVisible ? (
-          <>
-            کلمهٔ «سارا» هنوز داخل پنجره‌ست. مدل می‌تونه به سؤال «اسم من چی
-            بود؟» جواب بده، چون اطلاعاتش رو تو همین context می‌بینه.
-          </>
-        ) : (
+          isFa ? (
+            <>
+              کلمهٔ «سارا» هنوز داخل پنجره‌ست. مدل می‌تونه به سؤال «اسم من چی
+              بود؟» جواب بده، چون اطلاعاتش رو تو همین context می‌بینه.
+            </>
+          ) : (
+            <>
+              The name “{name}” is still inside the window. The model can answer
+              “What was my name?” because it sees that info right in the
+              context.
+            </>
+          )
+        ) : isFa ? (
           <>
             کلمهٔ «سارا» از پنجره بیرون افتاد. مدل هیچ راهی نداره ازش خبر
             داشته باشه؛ فقط می‌تونه حدس بزنه یا بگه که نمی‌دونه. مگر این که
             برنامه دوباره یه جای دیگه (مثلاً تو system prompt یا یه خلاصه) بهش
             داده باشه.
           </>
+        ) : (
+          <>
+            The name “{name}” fell out of the window. The model has no way to
+            know it; it can only guess or say it doesn’t know — unless the app
+            put it somewhere else (like in the system prompt or a summary).
+          </>
         )}
       </p>
 
-      <SimulationNote className="mt-4">
-        برای ساده‌شدن، هر کلمه یا علامت نگارشی رو یه توکن حساب کردیم؛ تو
-        واقعیت توکن‌ها می‌تونن ریزتر باشن و یه کلمهٔ بلند چند توکن بشه.
+      <SimulationNote className="mt-4" lang={lang}>
+        {isFa
+          ? "برای ساده‌شدن، هر کلمه یا علامت نگارشی رو یه توکن حساب کردیم؛ تو واقعیت توکن‌ها می‌تونن ریزتر باشن و یه کلمهٔ بلند چند توکن بشه."
+          : "To keep it simple, we counted every word or punctuation mark as one token; in reality tokens can be smaller, and a long word can become several tokens."}
       </SimulationNote>
     </div>
   );

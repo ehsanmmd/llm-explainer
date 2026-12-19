@@ -1,14 +1,38 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useReaderProgress } from "@/hooks/useReaderProgress";
+import type { Lang } from "@/lib/format";
 import { ThemeToggle } from "./ThemeToggle";
 import { TocList } from "./TocList";
 
-export function SiteHeader() {
+export function SiteHeader({ lang }: { lang: Lang }) {
+  const router = useRouter();
   const { active, progress } = useReaderProgress();
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const isFa = lang === "fa";
+
+  const copy = {
+    brand: isFa ? "توکن چیه؟" : "What’s a Token?",
+    brandSub: isFa ? "راهنمای تعاملی LLM" : "Interactive LLM guide",
+    brandMark: isFa ? "ت" : "T",
+    brandAria: isFa
+      ? "توکن چیه؟ — بازگشت به ابتدا"
+      : "What’s a Token? — back to top",
+    toc: isFa ? "فهرست" : "Contents",
+    openToc: isFa ? "باز کردن فهرست بخش‌ها" : "Open section list",
+    closeToc: isFa ? "بستن فهرست" : "Close section list",
+    tocTitle: isFa ? "فهرست بخش‌ها" : "Contents",
+    sectionsAria: isFa ? "بخش‌ها" : "Sections",
+    switchLabel: isFa ? "EN" : "فا",
+    switchLang: isFa ? "en" : "fa",
+    switchAria: isFa ? "تغییر زبان به انگلیسی" : "Switch language to Persian",
+    switchTitle: isFa ? "Switch to English" : "نمایش نسخهٔ فارسی",
+  };
+
+  const switchHref = isFa ? "/en" : "/";
 
   useEffect(() => {
     if (!open) return;
@@ -34,20 +58,20 @@ export function SiteHeader() {
         <a
           href="#intro"
           className="group flex items-center gap-2.5"
-          aria-label="توکن چیه؟ — بازگشت به ابتدا"
+          aria-label={copy.brandAria}
         >
           <span
             aria-hidden
             className="flex size-7 items-center justify-center rounded-lg bg-accent text-sm font-extrabold text-white shadow-sm transition-transform group-hover:-rotate-6"
           >
-            ت
+            {copy.brandMark}
           </span>
           <span className="flex flex-col leading-none">
             <span className="text-[0.95rem] font-extrabold tracking-tight text-ink">
-              توکن چیه؟
+              {copy.brand}
             </span>
             <span className="mt-1 hidden text-[0.68rem] font-medium text-muted sm:block">
-              راهنمای تعاملی LLM
+              {copy.brandSub}
             </span>
           </span>
         </a>
@@ -56,7 +80,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            aria-label="باز کردن فهرست بخش‌ها"
+            aria-label={copy.openToc}
             aria-expanded={open}
             aria-controls="mobile-toc"
             className="flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-surface px-3 text-xs font-semibold text-ink transition-colors hover:border-accent hover:text-accent xl:hidden"
@@ -71,9 +95,34 @@ export function SiteHeader() {
             >
               <path d="M4 6h16M4 12h16M4 18h16" />
             </svg>
-            فهرست
+            {copy.toc}
           </button>
-          <ThemeToggle />
+          <a
+            href={switchHref}
+            hrefLang={copy.switchLang}
+            lang={copy.switchLang}
+            aria-label={copy.switchAria}
+            title={copy.switchTitle}
+            onClick={(event) => {
+              if (
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey ||
+                event.button !== 0
+              ) {
+                return;
+              }
+              if (window.location.hash) {
+                event.preventDefault();
+                router.push(`${switchHref}${window.location.hash}`);
+              }
+            }}
+            className="flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-full border border-border bg-surface px-2.5 text-xs font-bold text-ink transition-colors hover:border-accent hover:text-accent"
+          >
+            {copy.switchLabel}
+          </a>
+          <ThemeToggle lang={lang} />
         </div>
 
         <div
@@ -91,25 +140,25 @@ export function SiteHeader() {
         <div className="fixed inset-0 z-50 xl:hidden" id="mobile-toc">
           <button
             type="button"
-            aria-label="بستن فهرست"
+            aria-label={copy.closeToc}
             onClick={() => setOpen(false)}
             className="absolute inset-0 bg-black/40 backdrop-blur-sm"
           />
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="فهرست بخش‌ها"
+            aria-label={copy.tocTitle}
             className="absolute inset-y-0 end-0 flex w-80 max-w-[86vw] flex-col border-s border-border bg-surface shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-border px-5 py-4">
               <span className="text-sm font-extrabold text-ink">
-                فهرست بخش‌ها
+                {copy.tocTitle}
               </span>
               <button
                 ref={closeRef}
                 type="button"
                 onClick={() => setOpen(false)}
-                aria-label="بستن فهرست"
+                aria-label={copy.closeToc}
                 className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-accent hover:text-accent"
               >
                 <svg
@@ -124,10 +173,11 @@ export function SiteHeader() {
                 </svg>
               </button>
             </div>
-            <nav className="flex-1 overflow-y-auto p-3" aria-label="بخش‌ها">
+            <nav className="flex-1 overflow-y-auto p-3" aria-label={copy.sectionsAria}>
               <TocList
                 active={active}
                 variant="drawer"
+                lang={lang}
                 onNavigate={() => setOpen(false)}
               />
             </nav>

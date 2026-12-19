@@ -1,19 +1,29 @@
 "use client";
 
-import { PARTS, SECTION_LABELS, SECTIONS, type SectionId } from "@/lib/content";
+import {
+  PARTS,
+  SECTION_LABELS,
+  SECTIONS,
+  type Lang,
+  type SectionId,
+} from "@/lib/content";
 
 export function TocList({
   active,
   variant,
   onNavigate,
+  lang,
 }: {
   active: SectionId;
   variant: "sidebar" | "drawer";
   onNavigate?: () => void;
+  lang: Lang;
 }) {
   const isSidebar = variant === "sidebar";
-  const intro = SECTIONS[0];
-  const summary = SECTIONS[SECTIONS.length - 1];
+  const sections = SECTIONS[lang];
+  const labels = SECTION_LABELS[lang];
+  const intro = sections[0];
+  const summary = sections[sections.length - 1];
 
   const linkClass = (isActive: boolean) =>
     isSidebar
@@ -37,19 +47,17 @@ export function TocList({
         aria-current={isActive ? "location" : undefined}
         className={linkClass(isActive)}
       >
-        {SECTION_LABELS[id]}
+        {labels[id]}
       </a>
     );
   };
 
-  const item = (id: SectionId) => (
-    <li key={id}>{renderLink(id)}</li>
-  );
+  const item = (id: SectionId) => <li key={id}>{renderLink(id)}</li>;
 
   return (
     <ul className="flex flex-col gap-0.5">
       {item(intro.id)}
-      {PARTS.map((part) => (
+      {PARTS[lang].map((part) => (
         <li key={part.id} className="mt-3">
           <p
             className={`px-3 pb-1 font-bold text-muted ${

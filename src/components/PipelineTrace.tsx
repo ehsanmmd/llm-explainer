@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { formatNumber, type Lang } from "@/lib/format";
 import { BarRow, SimulationNote } from "./ui";
 
 const TOKENS = [
@@ -9,14 +10,6 @@ const TOKENS = [
   { raw: " programming", display: "·programming", id: 23238 },
 ] as const;
 
-const PERSIAN_DIGITS = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"] as const;
-
-function toFa(value: number) {
-  return String(value).replace(
-    /\d/g,
-    (digit) => PERSIAN_DIGITS[Number(digit)] ?? digit,
-  );
-}
 const VECTORS = [
   "[0.12, −0.04, …]",
   "[−0.31, 0.08, …]",
@@ -35,69 +28,142 @@ const PROBABILITIES = [
   { token: "to", pct: 11, ltr: true },
   { token: "in", pct: 8, ltr: true },
   { token: "it", pct: 5, ltr: true },
-  { token: "بقیهٔ واژگان", pct: 4, ltr: false },
+  { token: "", pct: 4, ltr: false },
 ] as const;
 
-const STEPS = [
-  {
-    id: "text",
-    title: "متن ورودی",
-    description:
-      "همه‌چیز از یه متن شروع می‌شه: چیزی که کاربر نوشته یا بخشی از مکالمه که تا الان داریم.",
-  },
-  {
-    id: "tokens",
-    title: "توکنایزر: متن به تکه‌ها",
-    description:
-      "توکنایزر متن رو به تکه‌های کوچیک‌تر می‌شکنه. متن I love programming تو توکنایزر واقعی o200k_base می‌شه سه توکن: I، « love» و « programming». دقت کن فاصلهٔ قبل از کلمه هم جزو همون توکنه (اینجا با · نشونش دادیم).",
-  },
-  {
-    id: "ids",
-    title: "ID هر توکن",
-    description:
-      "به هر توکن یه عدد (ID) داده می‌شه. این عدد آدرس یه ردیف تو جدول بزرگ embedding ه؛ خودش معنی نداره.",
-  },
-  {
-    id: "embedding",
-    title: "Embedding: ID به Vector",
-    description:
-      "مدل ID هر توکن رو به یه Vector از عددها تبدیل می‌کنه. این Vector همون بازنمایی اولیهٔ توکنه که معنی و ویژگی‌هاش رو تو فضای عددی نشون می‌ده. ابعاد واقعی معمولاً چند هزاره؛ اینجا فقط چند عدد نمونه دیدی.",
-  },
-  {
-    id: "transformer",
-    title: "موقعیت + لایه‌های ترنسفورمر",
-    description:
-      "به هر Vector اطلاعات موقعیت اضافه می‌شه تا ترتیب کلمه‌ها معلوم باشه. بعد همه از چندین لایهٔ Attention و MLP رد می‌شن؛ هر توکن اطلاعات کلمه‌های مرتبط رو جمع می‌کنه و بازنماییش غنی‌تر می‌شه.",
-  },
-  {
-    id: "logits",
-    title: "Logits: امتیاز خام توکن بعدی",
-    description:
-      "حالا از بازنمایی آخرین توکن، مدل برای همهٔ توکن‌های ممکن واژگان یه امتیاز خام می‌سازه به اسم logits. این امتیازها هنوز احتمال نیستن و لازم نیست جمع‌شون ۱۰۰ بشه.",
-  },
-  {
-    id: "softmax",
-    title: "Softmax: امتیاز به احتمال",
-    description:
-      "softmax این امتیازهای خام رو به احتمال تبدیل می‌کنه: همه بین ۰ و ۱ می‌شن و جمع‌شون دقیقاً ۱ (یا ۱۰۰٪) می‌شه. حالا مدل می‌تونه بگه هر توکن چقدر شانس داره توکن بعدی باشه.",
-  },
-  {
-    id: "next",
-    title: "انتخاب توکن بعدی",
-    description:
-      "مدل از روی این توزیع احتمال یه توکن انتخاب می‌کنه؛ معمولاً با نمونه‌گیری، پس همیشه لزوماً بالاترین احتمال انتخاب نمی‌شه. اینجا فرض می‌کنیم because انتخاب می‌شه و به متن اضافه می‌شه.",
-  },
-  {
-    id: "loop",
-    title: "همین حلقه دوباره تکرار می‌شه",
-    description:
-      "حالا کل متن جدید دوباره از مرحلهٔ ۱ می‌ره: توکنایز، embedding، ترنسفورمر، logits، softmax و انتخاب توکن بعدی. این کار تا وقتی مدل یه توکن پایان (یا محدودیت طول) بزنه ادامه پیدا می‌کنه.",
-  },
-] as const;
+type Step = {
+  id:
+    | "text"
+    | "tokens"
+    | "ids"
+    | "embedding"
+    | "transformer"
+    | "logits"
+    | "softmax"
+    | "next"
+    | "loop";
+  title: string;
+  description: string;
+};
 
-type StepId = (typeof STEPS)[number]["id"];
+const STEPS: Record<Lang, readonly Step[]> = {
+  fa: [
+    {
+      id: "text",
+      title: "متن ورودی",
+      description:
+        "همه‌چیز از یه متن شروع می‌شه: چیزی که کاربر نوشته یا بخشی از مکالمه که تا الان داریم.",
+    },
+    {
+      id: "tokens",
+      title: "توکنایزر: متن به تکه‌ها",
+      description:
+        "توکنایزر متن رو به تکه‌های کوچیک‌تر می‌شکنه. متن I love programming تو توکنایزر واقعی o200k_base می‌شه سه توکن: I، « love» و « programming». دقت کن فاصلهٔ قبل از کلمه هم جزو همون توکنه (اینجا با · نشونش دادیم).",
+    },
+    {
+      id: "ids",
+      title: "ID هر توکن",
+      description:
+        "به هر توکن یه عدد (ID) داده می‌شه. این عدد آدرس یه ردیف تو جدول بزرگ embedding ه؛ خودش معنی نداره.",
+    },
+    {
+      id: "embedding",
+      title: "Embedding: ID به Vector",
+      description:
+        "مدل ID هر توکن رو به یه Vector از عددها تبدیل می‌کنه. این Vector همون بازنمایی اولیهٔ توکنه که معنی و ویژگی‌هاش رو تو فضای عددی نشون می‌ده. ابعاد واقعی معمولاً چند هزاره؛ اینجا فقط چند عدد نمونه دیدی.",
+    },
+    {
+      id: "transformer",
+      title: "موقعیت + لایه‌های ترنسفورمر",
+      description:
+        "به هر Vector اطلاعات موقعیت اضافه می‌شه تا ترتیب کلمه‌ها معلوم باشه. بعد همه از چندین لایهٔ Attention و MLP رد می‌شن؛ هر توکن اطلاعات کلمه‌های مرتبط رو جمع می‌کنه و بازنماییش غنی‌تر می‌شه.",
+    },
+    {
+      id: "logits",
+      title: "Logits: امتیاز خام توکن بعدی",
+      description:
+        "حالا از بازنمایی آخرین توکن، مدل برای همهٔ توکن‌های ممکن واژگان یه امتیاز خام می‌سازه به اسم logits. این امتیازها هنوز احتمال نیستن و لازم نیست جمع‌شون ۱۰۰ بشه.",
+    },
+    {
+      id: "softmax",
+      title: "Softmax: امتیاز به احتمال",
+      description:
+        "softmax این امتیازهای خام رو به احتمال تبدیل می‌کنه: همه بین ۰ و ۱ می‌شن و جمع‌شون دقیقاً ۱ (یا ۱۰۰٪) می‌شه. حالا مدل می‌تونه بگه هر توکن چقدر شانس داره توکن بعدی باشه.",
+    },
+    {
+      id: "next",
+      title: "انتخاب توکن بعدی",
+      description:
+        "مدل از روی این توزیع احتمال یه توکن انتخاب می‌کنه؛ معمولاً با نمونه‌گیری، پس همیشه لزوماً بالاترین احتمال انتخاب نمی‌شه. اینجا فرض می‌کنیم because انتخاب می‌شه و به متن اضافه می‌شه.",
+    },
+    {
+      id: "loop",
+      title: "همین حلقه دوباره تکرار می‌شه",
+      description:
+        "حالا کل متن جدید دوباره از مرحلهٔ ۱ می‌ره: توکنایز، embedding، ترنسفورمر، logits، softmax و انتخاب توکن بعدی. این کار تا وقتی مدل یه توکن پایان (یا محدودیت طول) بزنه ادامه پیدا می‌کنه.",
+    },
+  ],
+  en: [
+    {
+      id: "text",
+      title: "Input text",
+      description:
+        "Everything starts with a text: what the user typed or the part of the conversation we have so far.",
+    },
+    {
+      id: "tokens",
+      title: "Tokenizer: text to pieces",
+      description:
+        "The tokenizer breaks the text into smaller chunks. In the real o200k_base tokenizer, “I love programming” becomes three tokens: I, “ love”, and “ programming”. Notice the space before the word is part of the token too (shown here as ·).",
+    },
+    {
+      id: "ids",
+      title: "Each token’s ID",
+      description:
+        "Every token gets a number (ID). That number is the address of a row in the big embedding table; it has no meaning by itself.",
+    },
+    {
+      id: "embedding",
+      title: "Embedding: ID to vector",
+      description:
+        "The model turns each token’s ID into a vector of numbers. That vector is the token’s initial representation, showing its meaning and properties in number space. Real dimensions are usually a few thousand; here you’re seeing just a few sample numbers.",
+    },
+    {
+      id: "transformer",
+      title: "Position + Transformer layers",
+      description:
+        "Each vector gets position info added so word order is known. Then they all pass through several Attention and MLP layers; each token gathers info from related words and its representation gets richer.",
+    },
+    {
+      id: "logits",
+      title: "Logits: raw scores for the next token",
+      description:
+        "Now, from the last token’s representation, the model builds a raw score for every possible token in the vocabulary, called logits. These scores aren’t probabilities yet and don’t have to add up to 100.",
+    },
+    {
+      id: "softmax",
+      title: "Softmax: score to probability",
+      description:
+        "Softmax turns those raw scores into probabilities: they’re all between 0 and 1 and add up to exactly 1 (or 100%). Now the model can say how likely each token is to be the next one.",
+    },
+    {
+      id: "next",
+      title: "Pick the next token",
+      description:
+        "The model picks a token from this probability distribution; usually by sampling, so it doesn’t always pick the highest probability. Here we’re assuming because gets picked and added to the text.",
+    },
+    {
+      id: "loop",
+      title: "The same loop runs again",
+      description:
+        "Now the whole new text goes back to step 1: tokenize, embedding, Transformer, logits, softmax, and pick the next token. This continues until the model outputs an end token (or hits a length limit).",
+    },
+  ],
+};
 
-function StepVisual({ id }: { id: StepId }) {
+function StepVisual({ id, lang }: { id: Step["id"]; lang: Lang }) {
+  const isFa = lang === "fa";
+
   if (id === "text") {
     return (
       <div
@@ -125,7 +191,9 @@ function StepVisual({ id }: { id: StepId }) {
           ))}
         </div>
         <p className="mt-2 text-center text-[0.78rem] leading-relaxed text-muted">
-          فاصلهٔ قبل از کلمه جزو همون توکنه؛ با · نشونش دادیم.
+          {isFa
+            ? "فاصلهٔ قبل از کلمه جزو همون توکنه؛ با · نشونش دادیم."
+            : "The space before the word is part of the token; shown here as ·."}
         </p>
       </div>
     );
@@ -195,14 +263,15 @@ function StepVisual({ id }: { id: StepId }) {
             >
               {token.display}
               <span className="rounded-full bg-accent px-2 py-0.5 text-[0.65rem] font-bold text-white">
-                {index + 1}
+                {formatNumber(index + 1, lang)}
               </span>
             </span>
           ))}
         </div>
         <p className="mt-3 text-center text-[0.78rem] leading-relaxed text-muted">
-          + اطلاعات موقعیت ← چندین لایه Attention و MLP ← بازنمایی نهایی هر
-          توکن
+          {isFa
+            ? "+ اطلاعات موقعیت ← چندین لایه Attention و MLP ← بازنمایی نهایی هر توکن"
+            : "+ position info → several Attention and MLP layers → final representation for each token"}
         </p>
       </div>
     );
@@ -245,15 +314,18 @@ function StepVisual({ id }: { id: StepId }) {
       <div className="flex flex-col gap-2">
         {PROBABILITIES.map((item) => (
           <BarRow
-            key={item.token}
+            key={item.ltr ? item.token : "rest"}
             pct={item.pct}
+            lang={lang}
             label={
               item.ltr ? (
                 <span dir="ltr" className="font-medium">
                   {item.token}
                 </span>
               ) : (
-                <span className="text-muted">{item.token}</span>
+                <span className="text-muted">
+                  {isFa ? "بقیهٔ واژگان" : "rest of the vocabulary"}
+                </span>
               )
             }
           />
@@ -288,29 +360,35 @@ function StepVisual({ id }: { id: StepId }) {
         ↻
       </span>
       <p className="text-center text-[0.78rem] text-muted">
-        همین متن جدید دوباره از مرحلهٔ ۱ می‌ره
+        {isFa
+          ? "همین متن جدید دوباره از مرحلهٔ ۱ می‌ره"
+          : "This new text goes through step 1 again"}
       </p>
     </div>
   );
 }
 
-export function PipelineTrace() {
+export function PipelineTrace({ lang }: { lang: Lang }) {
+  const isFa = lang === "fa";
+  const steps = STEPS[lang];
   const [stepIndex, setStepIndex] = useState(0);
-  const step = STEPS[stepIndex];
-  const isLast = stepIndex === STEPS.length - 1;
+  const step = steps[stepIndex];
+  const isLast = stepIndex === steps.length - 1;
 
   return (
     <div>
       <p className="text-[0.82rem] font-semibold text-muted">
-        یه مثال رو مرحله به مرحله دنبال کن
+        {isFa
+          ? "یه مثال رو مرحله به مرحله دنبال کن"
+          : "Follow one example step by step"}
       </p>
 
       <div
         className="mt-3 flex flex-wrap gap-2"
         role="group"
-        aria-label="مراحل پردازش متن"
+        aria-label={isFa ? "مراحل پردازش متن" : "Text processing stages"}
       >
-        {STEPS.map((item, index) => {
+        {steps.map((item, index) => {
           const isActive = index === stepIndex;
           const isDone = index < stepIndex;
           return (
@@ -319,7 +397,11 @@ export function PipelineTrace() {
               type="button"
               onClick={() => setStepIndex(index)}
               aria-current={isActive ? "step" : undefined}
-              aria-label={`مرحله ${toFa(index + 1)}: ${item.title}`}
+              aria-label={
+                isFa
+                  ? `مرحله ${formatNumber(index + 1, lang)}: ${item.title}`
+                  : `Step ${formatNumber(index + 1, lang)}: ${item.title}`
+              }
               className={`flex size-11 cursor-pointer items-center justify-center rounded-full border text-xs font-bold transition-colors ${
                 isActive
                   ? "border-accent bg-accent text-white"
@@ -328,7 +410,7 @@ export function PipelineTrace() {
                     : "border-border bg-surface-2 text-muted hover:border-accent"
               }`}
             >
-              {toFa(index + 1)}
+              {formatNumber(index + 1, lang)}
             </button>
           );
         })}
@@ -339,14 +421,16 @@ export function PipelineTrace() {
         className="mt-4 rounded-xl border border-border bg-surface-2 px-4 py-4"
       >
         <p className="text-[0.72rem] font-bold text-accent">
-          مرحله {toFa(stepIndex + 1)} از {toFa(STEPS.length)}
+          {isFa
+            ? `مرحله ${formatNumber(stepIndex + 1, lang)} از ${formatNumber(steps.length, lang)}`
+            : `Step ${formatNumber(stepIndex + 1, lang)} of ${formatNumber(steps.length, lang)}`}
         </p>
         <p className="mt-1 text-[0.98rem] font-extrabold text-ink">
           {step.title}
         </p>
 
         <div className="mt-3">
-          <StepVisual id={step.id} />
+          <StepVisual id={step.id} lang={lang} />
         </div>
 
         <p className="mt-3 text-[0.88rem] leading-loose text-muted">
@@ -359,19 +443,25 @@ export function PipelineTrace() {
           type="button"
           onClick={() =>
             setStepIndex((prev) =>
-              prev === STEPS.length - 1 ? 0 : prev + 1,
+              prev === steps.length - 1 ? 0 : prev + 1,
             )
           }
           className="min-h-11 cursor-pointer rounded-full border border-accent bg-accent px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
         >
-          {isLast ? "از اول شروع کن" : "قدم بعدی"}
+          {isLast
+            ? isFa
+              ? "از اول شروع کن"
+              : "Start over"
+            : isFa
+              ? "قدم بعدی"
+              : "Next step"}
         </button>
       </div>
 
-      <SimulationNote className="mt-4">
-        متن و IDهای این مسیر از توکنایزر واقعی o200k_base هستن؛ ولی بردارهای
-        embedding، عددهای logits و احتمال‌ها نمونه‌ان و از یه مدل واقعی نیومدن؛
-        فقط می‌خوان نشون بدن هر مرحله چه کاری انجام می‌ده.
+      <SimulationNote className="mt-4" lang={lang}>
+        {isFa
+          ? "متن و IDهای این مسیر از توکنایزر واقعی o200k_base هستن؛ ولی بردارهای embedding، عددهای logits و احتمال‌ها نمونه‌ان و از یه مدل واقعی نیومدن؛ فقط می‌خوان نشون بدن هر مرحله چه کاری انجام می‌ده."
+          : "The text and IDs in this path come from the real o200k_base tokenizer; but the embedding vectors, logit numbers, and probabilities are samples and don’t come from a real model — they’re just here to show what each stage does."}
       </SimulationNote>
     </div>
   );

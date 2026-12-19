@@ -1,74 +1,132 @@
 "use client";
 
 import { useState } from "react";
+import type { Lang } from "@/lib/format";
 import { SimulationNote } from "./ui";
 
-const BLOCK_PARTS = [
-  {
-    id: "norm1",
-    label: "Normalization",
-    title: "۱. نرمال‌سازی ورودی",
-    description:
-      "قبل از Attention، عددهای ورودی متعادل می‌شن تا خیلی بزرگ یا خیلی کوچیک نباشن. این کار باعث می‌شه training پایدارتر باشه و شبکه‌های خیلی عمیق راحت‌تر یاد بگیرن. نرمال‌سازی معنی رو عوض نمی‌کنه؛ فقط مقیاس عددها رو تنظیم می‌کنه.",
-  },
-  {
-    id: "attention",
-    label: "Multi-Head Attention",
-    title: "۲. توجه چندسره",
-    description:
-      "اینجا چند Attention به‌طور موازی کار می‌کنن. هر head می‌تونه یه نوع رابطهٔ متفاوت رو بگیره: یکی به فاعل و مفعول نگاه می‌کنه، یکی به کلمه‌های هم‌معنی، یکی به فاصلهٔ کلمه‌ها. آخرش نتیجهٔ همهٔ headها با هم ترکیب می‌شه.",
-  },
-  {
-    id: "res1",
-    label: "+ Residual",
-    title: "۳. جمع کردن با ورودی",
-    description:
-      "خروجی Attention با ورودی همون لایه جمع می‌شه. به این مسیر می‌گن Residual Connection یا میان‌بر. فایده‌ش اینه که اطلاعات قبلی گم نشن و gradient راحت‌تر به لایه‌های پایین برگرده؛ بدون این میان‌بر، train کردن شبکه‌های خیلی عمیق سخت می‌شه.",
-  },
-  {
-    id: "norm2",
-    label: "Normalization",
-    title: "۴. نرمال‌سازی دوباره",
-    description:
-      "بعد از Attention و جمع شدن با ورودی، دوباره عددها متعادل می‌شن. این چرخهٔ «نرمال‌سازی → محاسبه → جمع با ورودی» تو هر نیمهٔ بلوک تکرار می‌شه.",
-  },
-  {
-    id: "mlp",
-    label: "MLP",
-    title: "۵. پردازش هر توکن",
-    description:
-      "MLP روی بازنمایی هر توکن جداگانه کار می‌کنه: اول ابعاد رو بزرگ‌تر می‌کنه، بعد با یه تابع غیرخطی ویژگی‌های مهم رو فعال می‌کنه و آخرش دوباره جمع‌وجورش می‌کنه. اینجاست که خیلی از الگوها و دانش مدل شکل می‌گیره.",
-  },
-  {
-    id: "res2",
-    label: "+ Residual",
-    title: "۶. جمع کردن با ورودی دوباره",
-    description:
-      "خروجی MLP هم با ورودی خودش جمع می‌شه. نتیجه می‌ره به بلوک بعدی. همین بلوک، ده‌ها بار پشت سر هم تکرار می‌شه و هر بار بازنمایی‌ها یه کم دقیق‌تر می‌شن.",
-  },
-] as const;
+const BLOCK_PARTS: Record<
+  Lang,
+  readonly {
+    id: string;
+    label: string;
+    title: string;
+    description: string;
+  }[]
+> = {
+  fa: [
+    {
+      id: "norm1",
+      label: "Normalization",
+      title: "۱. نرمال‌سازی ورودی",
+      description:
+        "قبل از Attention، عددهای ورودی متعادل می‌شن تا خیلی بزرگ یا خیلی کوچیک نباشن. این کار باعث می‌شه training پایدارتر باشه و شبکه‌های خیلی عمیق راحت‌تر یاد بگیرن. نرمال‌سازی معنی رو عوض نمی‌کنه؛ فقط مقیاس عددها رو تنظیم می‌کنه.",
+    },
+    {
+      id: "attention",
+      label: "Multi-Head Attention",
+      title: "۲. توجه چندسره",
+      description:
+        "اینجا چند Attention به‌طور موازی کار می‌کنن. هر head می‌تونه یه نوع رابطهٔ متفاوت رو بگیره: یکی به فاعل و مفعول نگاه می‌کنه، یکی به کلمه‌های هم‌معنی، یکی به فاصلهٔ کلمه‌ها. آخرش نتیجهٔ همهٔ headها با هم ترکیب می‌شه.",
+    },
+    {
+      id: "res1",
+      label: "+ Residual",
+      title: "۳. جمع کردن با ورودی",
+      description:
+        "خروجی Attention با ورودی همون لایه جمع می‌شه. به این مسیر می‌گن Residual Connection یا میان‌بر. فایده‌ش اینه که اطلاعات قبلی گم نشن و gradient راحت‌تر به لایه‌های پایین برگرده؛ بدون این میان‌بر، train کردن شبکه‌های خیلی عمیق سخت می‌شه.",
+    },
+    {
+      id: "norm2",
+      label: "Normalization",
+      title: "۴. نرمال‌سازی دوباره",
+      description:
+        "بعد از Attention و جمع شدن با ورودی، دوباره عددها متعادل می‌شن. این چرخهٔ «نرمال‌سازی → محاسبه → جمع با ورودی» تو هر نیمهٔ بلوک تکرار می‌شه.",
+    },
+    {
+      id: "mlp",
+      label: "MLP",
+      title: "۵. پردازش هر توکن",
+      description:
+        "MLP روی بازنمایی هر توکن جداگانه کار می‌کنه: اول ابعاد رو بزرگ‌تر می‌کنه، بعد با یه تابع غیرخطی ویژگی‌های مهم رو فعال می‌کنه و آخرش دوباره جمع‌وجورش می‌کنه. اینجاست که خیلی از الگوها و دانش مدل شکل می‌گیره.",
+    },
+    {
+      id: "res2",
+      label: "+ Residual",
+      title: "۶. جمع کردن با ورودی دوباره",
+      description:
+        "خروجی MLP هم با ورودی خودش جمع می‌شه. نتیجه می‌ره به بلوک بعدی. همین بلوک، ده‌ها بار پشت سر هم تکرار می‌شه و هر بار بازنمایی‌ها یه کم دقیق‌تر می‌شن.",
+    },
+  ],
+  en: [
+    {
+      id: "norm1",
+      label: "Normalization",
+      title: "1. Normalize the input",
+      description:
+        "Before Attention, the input numbers get balanced so they’re not too huge or too tiny. This makes training more stable and helps very deep networks learn more easily. Normalization doesn’t change the meaning; it just adjusts the scale of the numbers.",
+    },
+    {
+      id: "attention",
+      label: "Multi-Head Attention",
+      title: "2. Multi-head attention",
+      description:
+        "Here several Attentions run in parallel. Each head can pick up a different kind of relationship: one looks at subject and object, one at similar-meaning words, one at distances between words. At the end, all the heads’ results get combined.",
+    },
+    {
+      id: "res1",
+      label: "+ Residual",
+      title: "3. Add it back to the input",
+      description:
+        "The Attention output gets added to the input of that same layer. This path is called a Residual Connection or shortcut. The benefit is that previous information doesn’t get lost and gradients can flow back to lower layers more easily; without this shortcut, training very deep networks is hard.",
+    },
+    {
+      id: "norm2",
+      label: "Normalization",
+      title: "4. Normalize again",
+      description:
+        "After Attention and adding it back to the input, the numbers get balanced again. This cycle of “normalize → compute → add to input” repeats in each half of the block.",
+    },
+    {
+      id: "mlp",
+      label: "MLP",
+      title: "5. Process each token",
+      description:
+        "The MLP works on each token’s representation separately: first it expands the dimensions, then uses a nonlinear function to activate important features, and finally squashes it back down. This is where a lot of the model’s patterns and knowledge take shape.",
+    },
+    {
+      id: "res2",
+      label: "+ Residual",
+      title: "6. Add it back to the input again",
+      description:
+        "The MLP output also gets added to its own input. The result goes to the next block. This same block repeats dozens of times, and each time the representations get a little sharper.",
+    },
+  ],
+};
 
-export function TransformerBlockDemo() {
+export function TransformerBlockDemo({ lang }: { lang: Lang }) {
+  const isFa = lang === "fa";
+  const parts = BLOCK_PARTS[lang];
   const [activeId, setActiveId] = useState<string>("attention");
-  const active =
-    BLOCK_PARTS.find((part) => part.id === activeId) ?? BLOCK_PARTS[0];
+  const active = parts.find((part) => part.id === activeId) ?? parts[0];
 
   return (
     <div className="card-shadow rounded-2xl border border-border bg-surface p-5 sm:p-6">
       <p className="text-[0.82rem] font-semibold text-muted">
-        روی هر تیکه کلیک کن تا نقشش رو ببینی
+        {isFa
+          ? "روی هر تیکه کلیک کن تا نقشش رو ببینی"
+          : "Click any piece to see what it does"}
       </p>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] sm:items-start">
         <div dir="ltr" className="flex flex-col items-stretch gap-1.5">
           <div className="rounded-lg border border-dashed border-border bg-surface-2 px-3 py-2 text-center text-[0.8rem] text-muted">
-            ورودی از بلوک قبلی
+            {isFa ? "ورودی از بلوک قبلی" : "Input from the previous block"}
           </div>
           <span aria-hidden className="text-center text-sm text-muted">
             ↓
           </span>
 
-          {BLOCK_PARTS.map((part, index) => {
+          {parts.map((part, index) => {
             const isActive = part.id === activeId;
             return (
               <div key={`${part.id}-${index}`} className="flex flex-col gap-1.5">
@@ -84,7 +142,7 @@ export function TransformerBlockDemo() {
                 >
                   {part.label}
                 </button>
-                {index < BLOCK_PARTS.length - 1 && (
+                {index < parts.length - 1 && (
                   <span aria-hidden className="text-center text-sm text-muted">
                     ↓
                   </span>
@@ -97,7 +155,7 @@ export function TransformerBlockDemo() {
             ↓
           </span>
           <div className="rounded-lg border border-dashed border-border bg-surface-2 px-3 py-2 text-center text-[0.8rem] text-muted">
-            خروجی به بلوک بعدی
+            {isFa ? "خروجی به بلوک بعدی" : "Output to the next block"}
           </div>
         </div>
 
@@ -112,9 +170,10 @@ export function TransformerBlockDemo() {
         </div>
       </div>
 
-      <SimulationNote className="mt-4">
-        این دیاگرام یه بلوک ساده‌شده‌ست. بعضی مدل‌ها ترتیب نرمال‌سازی رو فرق
-        می‌ذارن یا از روش‌های جدیدتر مثل RMSNorm استفاده می‌کنن.
+      <SimulationNote className="mt-4" lang={lang}>
+        {isFa
+          ? "این دیاگرام یه بلوک ساده‌شده‌ست. بعضی مدل‌ها ترتیب نرمال‌سازی رو فرق می‌ذارن یا از روش‌های جدیدتر مثل RMSNorm استفاده می‌کنن."
+          : "This diagram is a simplified block. Some models put normalization in a different order or use newer methods like RMSNorm."}
       </SimulationNote>
     </div>
   );

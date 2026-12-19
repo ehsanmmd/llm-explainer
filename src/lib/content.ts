@@ -1,30 +1,91 @@
-export const SECTIONS = [
-  { id: "intro", label: "مقدمه: LLM چیست؟" },
-  { id: "tokens", label: "۱. توکن چیست؟" },
-  { id: "ids", label: "۲. چرا ID کافی نیست؟" },
-  { id: "embedding", label: "۳. Embedding و Vector" },
-  { id: "distributional", label: "۴. معنا از کجا می‌آید؟" },
-  { id: "contextual", label: "۵. Embedding وابسته به Context" },
-  { id: "attention", label: "۶. Attention چیست؟" },
-  { id: "qkv", label: "۷. Query، Key و Value" },
-  { id: "position", label: "۸. اطلاعات موقعیت" },
-  { id: "mlp", label: "۹. Feed-Forward Network" },
-  { id: "transformer", label: "۱۰. معماری Transformer" },
-  { id: "training", label: "۱۱. Training" },
-  { id: "learns", label: "۱۲. مدل چه چیزی یاد می‌گیرد؟" },
-  { id: "parameters", label: "۱۳. Parameters" },
-  { id: "pipeline", label: "۱۴. تصویر کامل" },
-  { id: "knowledge", label: "۱۵. دانش کجاست؟" },
-  { id: "context-window", label: "۱۶. Context Window" },
-  { id: "understanding", label: "۱۷. مدل معنی را می‌فهمد؟" },
-  { id: "summary", label: "خلاصه در ۶ مفهوم" },
+import type { Lang } from "./format";
+
+export type { Lang };
+
+export const SECTION_IDS = [
+  "intro",
+  "tokens",
+  "ids",
+  "embedding",
+  "distributional",
+  "contextual",
+  "attention",
+  "qkv",
+  "position",
+  "mlp",
+  "transformer",
+  "training",
+  "learns",
+  "parameters",
+  "pipeline",
+  "knowledge",
+  "context-window",
+  "understanding",
+  "summary",
 ] as const;
 
-export type SectionId = (typeof SECTIONS)[number]["id"];
+export type SectionId = (typeof SECTION_IDS)[number];
 
-export const SECTION_LABELS = Object.fromEntries(
-  SECTIONS.map((section) => [section.id, section.label]),
-) as Record<SectionId, string>;
+export type Section = {
+  id: SectionId;
+  label: string;
+};
+
+export const SECTIONS: Record<Lang, readonly Section[]> = {
+  fa: [
+    { id: "intro", label: "مقدمه: LLM چیست؟" },
+    { id: "tokens", label: "۱. توکن چیست؟" },
+    { id: "ids", label: "۲. چرا ID کافی نیست؟" },
+    { id: "embedding", label: "۳. Embedding و Vector" },
+    { id: "distributional", label: "۴. معنا از کجا می‌آید؟" },
+    { id: "contextual", label: "۵. Embedding وابسته به Context" },
+    { id: "attention", label: "۶. Attention چیست؟" },
+    { id: "qkv", label: "۷. Query، Key و Value" },
+    { id: "position", label: "۸. اطلاعات موقعیت" },
+    { id: "mlp", label: "۹. Feed-Forward Network" },
+    { id: "transformer", label: "۱۰. معماری Transformer" },
+    { id: "training", label: "۱۱. Training" },
+    { id: "learns", label: "۱۲. مدل چه چیزی یاد می‌گیرد؟" },
+    { id: "parameters", label: "۱۳. Parameters" },
+    { id: "pipeline", label: "۱۴. تصویر کامل" },
+    { id: "knowledge", label: "۱۵. دانش کجاست؟" },
+    { id: "context-window", label: "۱۶. Context Window" },
+    { id: "understanding", label: "۱۷. مدل معنی را می‌فهمد؟" },
+    { id: "summary", label: "خلاصه در ۶ مفهوم" },
+  ],
+  en: [
+    { id: "intro", label: "Intro: what is an LLM?" },
+    { id: "tokens", label: "1. What’s a token?" },
+    { id: "ids", label: "2. Why an ID isn’t enough" },
+    { id: "embedding", label: "3. Embeddings and vectors" },
+    { id: "distributional", label: "4. Where does meaning come from?" },
+    { id: "contextual", label: "5. Context-dependent embeddings" },
+    { id: "attention", label: "6. What’s Attention?" },
+    { id: "qkv", label: "7. Query, Key, and Value" },
+    { id: "position", label: "8. Positional information" },
+    { id: "mlp", label: "9. Feed-Forward Network" },
+    { id: "transformer", label: "10. Transformer architecture" },
+    { id: "training", label: "11. Training" },
+    { id: "learns", label: "12. What does the model learn?" },
+    { id: "parameters", label: "13. Parameters" },
+    { id: "pipeline", label: "14. The full picture" },
+    { id: "knowledge", label: "15. Where does knowledge live?" },
+    { id: "context-window", label: "16. Context Window" },
+    { id: "understanding", label: "17. Does the model understand meaning?" },
+    { id: "summary", label: "Summary in 6 concepts" },
+  ],
+};
+
+function buildSectionLabels(lang: Lang) {
+  return Object.fromEntries(
+    SECTIONS[lang].map((section) => [section.id, section.label]),
+  ) as Record<SectionId, string>;
+}
+
+export const SECTION_LABELS: Record<Lang, Record<SectionId, string>> = {
+  fa: buildSectionLabels("fa"),
+  en: buildSectionLabels("en"),
+};
 
 export type Part = {
   id: string;
@@ -36,178 +97,363 @@ export type Part = {
   sectionIds: readonly SectionId[];
 };
 
-export const PARTS: readonly Part[] = [
-  {
-    id: "part-1",
-    number: "۱",
-    title: "از توکن تا توجه",
-    shortTitle: "بخش ۱: از توکن تا توجه",
-    description:
-      "اول می‌بینیم متن چطور تکه‌تکه می‌شه، بعد چطور معنی‌ش تو فضای عددی پیدا می‌شه و آخرش می‌رسیم به Attention.",
-    time: "حدود ۸ تا ۱۰ دقیقه",
-    sectionIds: [
-      "tokens",
-      "ids",
-      "embedding",
-      "distributional",
-      "contextual",
-      "attention",
-    ],
-  },
-  {
-    id: "part-2",
-    number: "۲",
-    title: "بریم داخل ترنسفورمر",
-    shortTitle: "بخش ۲: داخل ترنسفورمر",
-    description:
-      "اینجا سنگین‌ترین بخش ماجراست؛ ولی قدم‌به‌قدم می‌بینیم Attention از کجا وزن‌هاش رو می‌آره، ترتیب کلمه‌ها چطور حفظ می‌شه و MLP چیکار می‌کنه.",
-    time: "حدود ۸ تا ۱۰ دقیقه",
-    sectionIds: ["qkv", "position", "mlp", "transformer"],
-  },
-  {
-    id: "part-3",
-    number: "۳",
-    title: "آموزش، پارامترها و استفاده",
-    shortTitle: "بخش ۳: آموزش و استفاده",
-    description:
-      "حالا می‌بینیم مدل چطور یاد می‌گیره، دانش‌ش کجا ذخیره می‌شه، چرا حافظه نداره و چطور یه توکن رو یکی‌یکی می‌سازه.",
-    time: "حدود ۶ تا ۸ دقیقه",
-    sectionIds: [
-      "training",
-      "learns",
-      "parameters",
-      "pipeline",
-      "knowledge",
-      "context-window",
-      "understanding",
-    ],
-  },
-];
+export const PARTS: Record<Lang, readonly Part[]> = {
+  fa: [
+    {
+      id: "part-1",
+      number: "۱",
+      title: "از توکن تا توجه",
+      shortTitle: "بخش ۱: از توکن تا توجه",
+      description:
+        "اول می‌بینیم متن چطور تکه‌تکه می‌شه، بعد چطور معنی‌ش تو فضای عددی پیدا می‌شه و آخرش می‌رسیم به Attention.",
+      time: "حدود ۸ تا ۱۰ دقیقه",
+      sectionIds: [
+        "tokens",
+        "ids",
+        "embedding",
+        "distributional",
+        "contextual",
+        "attention",
+      ],
+    },
+    {
+      id: "part-2",
+      number: "۲",
+      title: "بریم داخل ترنسفورمر",
+      shortTitle: "بخش ۲: داخل ترنسفورمر",
+      description:
+        "اینجا سنگین‌ترین بخش ماجراست؛ ولی قدم‌به‌قدم می‌بینیم Attention از کجا وزن‌هاش رو می‌آره، ترتیب کلمه‌ها چطور حفظ می‌شه و MLP چیکار می‌کنه.",
+      time: "حدود ۸ تا ۱۰ دقیقه",
+      sectionIds: ["qkv", "position", "mlp", "transformer"],
+    },
+    {
+      id: "part-3",
+      number: "۳",
+      title: "آموزش، پارامترها و استفاده",
+      shortTitle: "بخش ۳: آموزش و استفاده",
+      description:
+        "حالا می‌بینیم مدل چطور یاد می‌گیره، دانش‌ش کجا ذخیره می‌شه، چرا حافظه نداره و چطور یه توکن رو یکی‌یکی می‌سازه.",
+      time: "حدود ۶ تا ۸ دقیقه",
+      sectionIds: [
+        "training",
+        "learns",
+        "parameters",
+        "pipeline",
+        "knowledge",
+        "context-window",
+        "understanding",
+      ],
+    },
+  ],
+  en: [
+    {
+      id: "part-1",
+      number: "1",
+      title: "From tokens to attention",
+      shortTitle: "Part 1: From tokens to attention",
+      description:
+        "First we’ll see how text gets chopped into pieces, then how its meaning shows up in number space, and finally we’ll get to Attention.",
+      time: "About 8–10 minutes",
+      sectionIds: [
+        "tokens",
+        "ids",
+        "embedding",
+        "distributional",
+        "contextual",
+        "attention",
+      ],
+    },
+    {
+      id: "part-2",
+      number: "2",
+      title: "Let’s go inside the Transformer",
+      shortTitle: "Part 2: Inside the Transformer",
+      description:
+        "This is the heaviest part of the story, but step by step we’ll see where Attention gets its weights, how word order is preserved, and what the MLP does.",
+      time: "About 8–10 minutes",
+      sectionIds: ["qkv", "position", "mlp", "transformer"],
+    },
+    {
+      id: "part-3",
+      number: "3",
+      title: "Training, parameters, and using the model",
+      shortTitle: "Part 3: Training and using it",
+      description:
+        "Now we’ll see how the model learns, where its knowledge is stored, why it has no memory, and how it builds one token at a time.",
+      time: "About 6–8 minutes",
+      sectionIds: [
+        "training",
+        "learns",
+        "parameters",
+        "pipeline",
+        "knowledge",
+        "context-window",
+        "understanding",
+      ],
+    },
+  ],
+};
 
-export const GLOSSARY = [
-  {
-    title: "متن، توکن و معنی",
-    terms: [
-      {
-        term: "توکن (Token)",
-        def: "کوچیک‌ترین تیکه‌ای که مدل می‌خونه یا می‌سازه؛ می‌تونه یه کلمهٔ کامل باشه، بخشی از یه کلمه، یا حتی یه علامت.",
-      },
-      {
-        term: "توکنایزر (Tokenizer)",
-        def: "ابزاری که متن رو به توکن تبدیل می‌کنه و به هر توکن یه ID می‌ده.",
-      },
-      {
-        term: "Embedding",
-        def: "ردیفِ مربوط به هر توکن تو یه جدول بزرگ؛ یه لیست از عددها که بهش می‌گیم Vector.",
-      },
-      {
-        term: "Representation (بازنمایی)",
-        def: "Vector ای که مدل تو هر مرحله از پردازش برای یه توکن داره؛ اولش همون embedding ه، ولی بعد از Attention و MLP اطلاعات بیشتری توش جمع می‌شه.",
-      },
-    ],
-  },
-  {
-    title: "داخل ترنسفورمر",
-    terms: [
-      {
-        term: "Attention",
-        def: "مکانیزمی که به هر توکن اجازه می‌ده بسته به context از اطلاعات توکن‌های مرتبط استفاده کنه.",
-      },
-      {
-        term: "Query / Key / Value",
-        def: "سه نقشی که مدل از بازنمایی هر توکن می‌سازه: Query می‌پرسه چی لازم دارم، Key می‌گه چی دارم، Value محتواییه که اگه انتخاب بشه منتقل می‌شه.",
-      },
-      {
-        term: "Multi-head Attention",
-        def: "چند Attention موازی که هر کدوم یه جور به جمله نگاه می‌کنه؛ نتیجه‌شون آخرش با هم ترکیب می‌شه.",
-      },
-      {
-        term: "Positional Encoding",
-        def: "اطلاعاتی که به مدل می‌گه هر توکن کجای جمله اومده؛ چون Attention به‌تنهایی ترتیب رو نمی‌فهمه.",
-      },
-      {
-        term: "RoPE",
-        def: "یه روش مدرن برای دادن اطلاعات موقعیت که به جای جمع کردن یه Vector، Query و Key رو بسته به جایگاه توکن می‌چرخونه.",
-      },
-      {
-        term: "Residual Connection",
-        def: "یه مسیر میان‌بر که ورودی هر لایه رو با خروجی‌ش جمع می‌کنه؛ کمک می‌کنه شبکه‌های خیلی عمیق راحت‌تر train بشن و اطلاعات قدیمی گم نشن.",
-      },
-      {
-        term: "Normalization",
-        def: "یه تنظیم که مقیاس عددها رو تو هر لایه متعادل نگه می‌داره تا training پایدارتر و سریع‌تر بشه.",
-      },
-      {
-        term: "MLP / Feed-Forward",
-        def: "یه شبکهٔ عصبی کوچیک که بعد از Attention، روی بازنمایی هر توکن جداگانه کار می‌کنه و الگوها و ویژگی‌های مفیدتر رو بیرون می‌کشه.",
-      },
-    ],
-  },
-  {
-    title: "آموزش",
-    terms: [
-      {
-        term: "Loss",
-        def: "یه عدد که می‌گه مدل چقدر از جواب درست فاصله داره؛ training یعنی کم کردن همین عدد.",
-      },
-      {
-        term: "Gradient",
-        def: "جهت و مقدار تغییر هر وزن که به مدل می‌گه برای کمتر شدن loss، پارامترها رو به کدوم سمت ببره.",
-      },
-      {
-        term: "Learning Rate",
-        def: "اندازهٔ قدمی که موقع به‌روز کردن وزن‌ها برداشته می‌شه؛ خیلی کوچیک = کند، خیلی بزرگ = پرت و پلا.",
-      },
-      {
-        term: "Parameters",
-        def: "همون وزن‌ها و بایاس‌های یادگرفته‌شدهٔ مدل؛ تعدادشون اندازه و ظرفیت مدل رو مشخص می‌کنه.",
-      },
-      {
-        term: "RLHF",
-        def: "یه مرحلهٔ آموزش بعد از pretraining که با بازخورد انسانی به مدل یاد می‌دن جواب‌های مفیدتر و مطابق‌تر با خواستهٔ کاربر بده.",
-      },
-    ],
-  },
-  {
-    title: "استفاده و تولید",
-    terms: [
-      {
-        term: "Logits",
-        def: "امتیازهای خام مدل برای همهٔ توکن‌های ممکن، قبل از این که به احتمال تبدیل بشن.",
-      },
-      {
-        term: "Softmax",
-        def: "یه تابع که امتیازهای خام (logits) رو به احتمال‌هایی تبدیل می‌کنه که همه بین ۰ و ۱ان و جمعشون ۱ می‌شه.",
-      },
-      {
-        term: "Context Window",
-        def: "حداکثر تعداد توکن‌هایی که مدل تو یه لحظه می‌تونه ببینه؛ شامل system prompt، تاریخچهٔ مکالمه، سندها و خروجی ابزارها هم می‌شه.",
-      },
-      {
-        term: "Temperature",
-        def: "یه تنظیم موقع تولید متن که توزیع احتمال رو تیزتر یا پهن‌تر می‌کنه؛ پایین = قابل‌پیش‌بینی‌تر، بالا = متنوع‌تر و خلاق‌تر (و ریسکی‌تر).",
-      },
-      {
-        term: "Quantization (کوانتیزیشن)",
-        def: "ذخیرهٔ وزن‌ها با بیت کمتر (مثل INT8 یا INT4) تا حجم و مصرف حافظه کم بشه؛ معمولاً با کمی افت دقت همراهه.",
-      },
-      {
-        term: "Hallucination (توهم‌زنی)",
-        def: "وقتی مدل با اطمینان چیزی می‌گه که غلطه یا پشتوانهٔ کافی نداره؛ معمولاً نتیجهٔ ترکیب اشتباه الگوها یا نبود اطلاعات درست تو پارامترها یا context ه.",
-      },
-    ],
-  },
-] as const;
+export const GLOSSARY: Record<
+  Lang,
+  readonly {
+    title: string;
+    terms: readonly { term: string; def: string }[];
+  }[]
+> = {
+  fa: [
+    {
+      title: "متن، توکن و معنی",
+      terms: [
+        {
+          term: "توکن (Token)",
+          def: "کوچیک‌ترین تیکه‌ای که مدل می‌خونه یا می‌سازه؛ می‌تونه یه کلمهٔ کامل باشه، بخشی از یه کلمه، یا حتی یه علامت.",
+        },
+        {
+          term: "توکنایزر (Tokenizer)",
+          def: "ابزاری که متن رو به توکن تبدیل می‌کنه و به هر توکن یه ID می‌ده.",
+        },
+        {
+          term: "Embedding",
+          def: "ردیفِ مربوط به هر توکن تو یه جدول بزرگ؛ یه لیست از عددها که بهش می‌گیم Vector.",
+        },
+        {
+          term: "Representation (بازنمایی)",
+          def: "Vector ای که مدل تو هر مرحله از پردازش برای یه توکن داره؛ اولش همون embedding ه، ولی بعد از Attention و MLP اطلاعات بیشتری توش جمع می‌شه.",
+        },
+      ],
+    },
+    {
+      title: "داخل ترنسفورمر",
+      terms: [
+        {
+          term: "Attention",
+          def: "مکانیزمی که به هر توکن اجازه می‌ده بسته به context از اطلاعات توکن‌های مرتبط استفاده کنه.",
+        },
+        {
+          term: "Query / Key / Value",
+          def: "سه نقشی که مدل از بازنمایی هر توکن می‌سازه: Query می‌پرسه چی لازم دارم، Key می‌گه چی دارم، Value محتواییه که اگه انتخاب بشه منتقل می‌شه.",
+        },
+        {
+          term: "Multi-head Attention",
+          def: "چند Attention موازی که هر کدوم یه جور به جمله نگاه می‌کنه؛ نتیجه‌شون آخرش با هم ترکیب می‌شه.",
+        },
+        {
+          term: "Positional Encoding",
+          def: "اطلاعاتی که به مدل می‌گه هر توکن کجای جمله اومده؛ چون Attention به‌تنهایی ترتیب رو نمی‌فهمه.",
+        },
+        {
+          term: "RoPE",
+          def: "یه روش مدرن برای دادن اطلاعات موقعیت که به جای جمع کردن یه Vector، Query و Key رو بسته به جایگاه توکن می‌چرخونه.",
+        },
+        {
+          term: "Residual Connection",
+          def: "یه مسیر میان‌بر که ورودی هر لایه رو با خروجی‌ش جمع می‌کنه؛ کمک می‌کنه شبکه‌های خیلی عمیق راحت‌تر train بشن و اطلاعات قدیمی گم نشن.",
+        },
+        {
+          term: "Normalization",
+          def: "یه تنظیم که مقیاس عددها رو تو هر لایه متعادل نگه می‌داره تا training پایدارتر و سریع‌تر بشه.",
+        },
+        {
+          term: "MLP / Feed-Forward",
+          def: "یه شبکهٔ عصبی کوچیک که بعد از Attention، روی بازنمایی هر توکن جداگانه کار می‌کنه و الگوها و ویژگی‌های مفیدتر رو بیرون می‌کشه.",
+        },
+      ],
+    },
+    {
+      title: "آموزش",
+      terms: [
+        {
+          term: "Loss",
+          def: "یه عدد که می‌گه مدل چقدر از جواب درست فاصله داره؛ training یعنی کم کردن همین عدد.",
+        },
+        {
+          term: "Gradient",
+          def: "جهت و مقدار تغییر هر وزن که به مدل می‌گه برای کمتر شدن loss، پارامترها رو به کدوم سمت ببره.",
+        },
+        {
+          term: "Learning Rate",
+          def: "اندازهٔ قدمی که موقع به‌روز کردن وزن‌ها برداشته می‌شه؛ خیلی کوچیک = کند، خیلی بزرگ = پرت و پلا.",
+        },
+        {
+          term: "Parameters",
+          def: "همون وزن‌ها و بایاس‌های یادگرفته‌شدهٔ مدل؛ تعدادشون اندازه و ظرفیت مدل رو مشخص می‌کنه.",
+        },
+        {
+          term: "RLHF",
+          def: "یه مرحلهٔ آموزش بعد از pretraining که با بازخورد انسانی به مدل یاد می‌دن جواب‌های مفیدتر و مطابق‌تر با خواستهٔ کاربر بده.",
+        },
+      ],
+    },
+    {
+      title: "استفاده و تولید",
+      terms: [
+        {
+          term: "Logits",
+          def: "امتیازهای خام مدل برای همهٔ توکن‌های ممکن، قبل از این که به احتمال تبدیل بشن.",
+        },
+        {
+          term: "Softmax",
+          def: "یه تابع که امتیازهای خام (logits) رو به احتمال‌هایی تبدیل می‌کنه که همه بین ۰ و ۱ان و جمعشون ۱ می‌شه.",
+        },
+        {
+          term: "Context Window",
+          def: "حداکثر تعداد توکن‌هایی که مدل تو یه لحظه می‌تونه ببینه؛ شامل system prompt، تاریخچهٔ مکالمه، سندها و خروجی ابزارها هم می‌شه.",
+        },
+        {
+          term: "Temperature",
+          def: "یه تنظیم موقع تولید متن که توزیع احتمال رو تیزتر یا پهن‌تر می‌کنه؛ پایین = قابل‌پیش‌بینی‌تر، بالا = متنوع‌تر و خلاق‌تر (و ریسکی‌تر).",
+        },
+        {
+          term: "Quantization (کوانتیزیشن)",
+          def: "ذخیرهٔ وزن‌ها با بیت کمتر (مثل INT8 یا INT4) تا حجم و مصرف حافظه کم بشه؛ معمولاً با کمی افت دقت همراهه.",
+        },
+        {
+          term: "Hallucination (توهم‌زنی)",
+          def: "وقتی مدل با اطمینان چیزی می‌گه که غلطه یا پشتوانهٔ کافی نداره؛ معمولاً نتیجهٔ ترکیب اشتباه الگوها یا نبود اطلاعات درست تو پارامترها یا context ه.",
+        },
+      ],
+    },
+  ],
+  en: [
+    {
+      title: "Text, tokens, and meaning",
+      terms: [
+        {
+          term: "Token",
+          def: "The smallest chunk the model reads or produces; it can be a whole word, part of a word, or even a punctuation mark.",
+        },
+        {
+          term: "Tokenizer",
+          def: "The tool that turns text into tokens and gives each token an ID.",
+        },
+        {
+          term: "Embedding",
+          def: "The row for each token in a big table; a list of numbers we call a vector.",
+        },
+        {
+          term: "Representation",
+          def: "The vector the model has for a token at any stage of processing; at first it’s just the embedding, but after Attention and MLP it gathers more information.",
+        },
+      ],
+    },
+    {
+      title: "Inside the Transformer",
+      terms: [
+        {
+          term: "Attention",
+          def: "A mechanism that lets each token use information from related tokens depending on the context.",
+        },
+        {
+          term: "Query / Key / Value",
+          def: "Three roles the model builds from each token’s representation: Query asks what do I need, Key says what do I have, and Value is the content that gets passed along if selected.",
+        },
+        {
+          term: "Multi-head Attention",
+          def: "Several parallel Attentions, each looking at the sentence in a different way; their results get combined at the end.",
+        },
+        {
+          term: "Positional Encoding",
+          def: "Information that tells the model where each token showed up in the sentence, since Attention on its own doesn’t understand order.",
+        },
+        {
+          term: "RoPE",
+          def: "A modern way to give position info that rotates Query and Key depending on the token’s position instead of adding a position vector.",
+        },
+        {
+          term: "Residual Connection",
+          def: "A shortcut that adds a layer’s input to its output; it helps very deep networks train more easily and keeps old information from getting lost.",
+        },
+        {
+          term: "Normalization",
+          def: "An adjustment that keeps the scale of numbers balanced in every layer so training is more stable and faster.",
+        },
+        {
+          term: "MLP / Feed-Forward",
+          def: "A small neural network that runs after Attention on each token’s representation separately and pulls out more useful patterns and features.",
+        },
+      ],
+    },
+    {
+      title: "Training",
+      terms: [
+        {
+          term: "Loss",
+          def: "A number that says how far the model’s prediction is from the correct answer; training means lowering that number.",
+        },
+        {
+          term: "Gradient",
+          def: "The direction and amount each weight should change — it tells the model which way to move the parameters to lower the loss.",
+        },
+        {
+          term: "Learning Rate",
+          def: "The step size taken when updating weights; too small = slow, too large = all over the place.",
+        },
+        {
+          term: "Parameters",
+          def: "The model’s learned weights and biases; their count shows the model’s size and capacity.",
+        },
+        {
+          term: "RLHF",
+          def: "A training stage after pretraining where human feedback teaches the model to give more helpful answers that better match what the user wants.",
+        },
+      ],
+    },
+    {
+      title: "Using and generating",
+      terms: [
+        {
+          term: "Logits",
+          def: "The model’s raw scores for every possible token before they’re turned into probabilities.",
+        },
+        {
+          term: "Softmax",
+          def: "A function that turns raw scores (logits) into probabilities between 0 and 1 that add up to 1.",
+        },
+        {
+          term: "Context Window",
+          def: "The maximum number of tokens the model can see at once; it also includes the system prompt, conversation history, documents, and tool outputs.",
+        },
+        {
+          term: "Temperature",
+          def: "A generation setting that makes the probability distribution sharper or flatter; low = more predictable, high = more varied and creative (and riskier).",
+        },
+        {
+          term: "Quantization",
+          def: "Storing weights with fewer bits (like INT8 or INT4) to cut size and memory use; usually comes with a small accuracy drop.",
+        },
+        {
+          term: "Hallucination",
+          def: "When the model confidently says something wrong or unsupported; usually from mixing up patterns or missing the right info in its parameters or context.",
+        },
+      ],
+    },
+  ],
+};
 
-export const TOKENIZER_PRESETS = [
-  { label: "فارسی ساده", text: "سلام، حال شما چطور است؟" },
-  { label: "انگلیسی ساده", text: "Tokenization is how language models read text." },
-  { label: "کلمات بلند فارسی", text: "یادگیری ماشین و پردازش زبان طبیعی" },
-  {
-    label: "کلمات بلند انگلیسی",
-    text: "unbelievable responsibility internationalization",
-  },
-] as const;
+export const TOKENIZER_PRESETS: Record<
+  Lang,
+  readonly { label: string; text: string }[]
+> = {
+  fa: [
+    { label: "فارسی ساده", text: "سلام، حال شما چطور است؟" },
+    { label: "انگلیسی ساده", text: "Tokenization is how language models read text." },
+    { label: "کلمات بلند فارسی", text: "یادگیری ماشین و پردازش زبان طبیعی" },
+    {
+      label: "کلمات بلند انگلیسی",
+      text: "unbelievable responsibility internationalization",
+    },
+  ],
+  en: [
+    { label: "Simple English", text: "Tokenization is how language models read text." },
+    { label: "Simple Persian", text: "سلام، حال شما چطور است؟" },
+    {
+      label: "Long English words",
+      text: "unbelievable responsibility internationalization",
+    },
+    { label: "Long Persian words", text: "یادگیری ماشین و پردازش زبان طبیعی" },
+  ],
+};
 
 export const COMPARE_PAIRS = [
   { fa: "سلام، حال شما چطور است؟", en: "Hello, how are you?" },
@@ -299,109 +545,153 @@ export type BankSentence = {
   context: BankContextWord[];
 };
 
-export const BANK_SENTENCES: BankSentence[] = [
-  {
-    id: "finance",
-    text: "I went to the bank to deposit money.",
-    meaning: "💰 نهاد مالی (بانک)",
-    pole: "finance",
-    context: [
-      { word: "deposit", weight: 60 },
-      { word: "money", weight: 40 },
-    ],
-  },
-  {
-    id: "river",
-    text: "I sat on the bank of the river.",
-    meaning: "🏞️ کنار رودخانه",
-    pole: "river",
-    context: [
-      { word: "river", weight: 65 },
-      { word: "sat", weight: 35 },
-    ],
-  },
-];
+export const BANK_SENTENCES: Record<Lang, readonly BankSentence[]> = {
+  fa: [
+    {
+      id: "finance",
+      text: "I went to the bank to deposit money.",
+      meaning: "💰 نهاد مالی (بانک)",
+      pole: "finance",
+      context: [
+        { word: "deposit", weight: 60 },
+        { word: "money", weight: 40 },
+      ],
+    },
+    {
+      id: "river",
+      text: "I sat on the bank of the river.",
+      meaning: "🏞️ کنار رودخانه",
+      pole: "river",
+      context: [
+        { word: "river", weight: 65 },
+        { word: "sat", weight: 35 },
+      ],
+    },
+  ],
+  en: [
+    {
+      id: "finance",
+      text: "I went to the bank to deposit money.",
+      meaning: "💰 Financial institution (bank)",
+      pole: "finance",
+      context: [
+        { word: "deposit", weight: 60 },
+        { word: "money", weight: 40 },
+      ],
+    },
+    {
+      id: "river",
+      text: "I sat on the bank of the river.",
+      meaning: "🏞️ Riverbank",
+      pole: "river",
+      context: [
+        { word: "river", weight: 65 },
+        { word: "sat", weight: 35 },
+      ],
+    },
+  ],
+};
 
 export const ATTN_TOKENS = [
   {
     id: "the1",
     text: "The",
     label: "The (1)",
-    key: "یه حرف تعریف",
-    query:
-      "من یه حرف تعریفم و دنبال اینم که بفهمم به کدوم اسم اشاره می‌کنم؛ برای همین بیشتر به اسم‌ها توجه می‌کنم.",
+    key: { fa: "یه حرف تعریف", en: "an article" },
+    query: {
+      fa: "من یه حرف تعریفم و دنبال اینم که بفهمم به کدوم اسم اشاره می‌کنم؛ برای همین بیشتر به اسم‌ها توجه می‌کنم.",
+      en: "I’m an article, and I’m trying to figure out which noun I point to, so I pay more attention to nouns.",
+    },
   },
   {
     id: "animal",
     text: "animal",
     label: "animal",
-    key: "یه موجود جاندار",
-    query:
-      "من یه اسمم و دنبال اینم که بفهمم چه اتفاقی برام افتاده یا چه ویژگی‌ای دارم؛ دنبال فعل‌ها و صفت‌های مرتبط با خودم می‌گردم.",
+    key: { fa: "یه موجود جاندار", en: "a living creature" },
+    query: {
+      fa: "من یه اسمم و دنبال اینم که بفهمم چه اتفاقی برام افتاده یا چه ویژگی‌ای دارم؛ دنبال فعل‌ها و صفت‌های مرتبط با خودم می‌گردم.",
+      en: "I’m a noun, and I’m trying to figure out what happened to me or what property I have; I look for verbs and adjectives related to me.",
+    },
   },
   {
     id: "didnt",
     text: "didn't",
     label: "didn't",
-    key: "یه نفی",
-    query:
-      "من یه نفیم و دنبال اینم که بفهمم چه فعلی نفی شده و چه کسی اون کار رو انجام نداده.",
+    key: { fa: "یه نفی", en: "a negation" },
+    query: {
+      fa: "من یه نفیم و دنبال اینم که بفهمم چه فعلی نفی شده و چه کسی اون کار رو انجام نداده.",
+      en: "I’m a negation, and I’m trying to figure out which verb is being negated and who didn’t do it.",
+    },
   },
   {
     id: "cross",
     text: "cross",
     label: "cross",
-    key: "یه فعل (عبور کردن)",
-    query:
-      "من یه فعلم و دنبال اینم که بفهمم کی این کار رو انجام داده و کجا اتفاق افتاده.",
+    key: { fa: "یه فعل (عبور کردن)", en: "a verb (to cross)" },
+    query: {
+      fa: "من یه فعلم و دنبال اینم که بفهمم کی این کار رو انجام داده و کجا اتفاق افتاده.",
+      en: "I’m a verb, and I’m trying to figure out who did this and where it happened.",
+    },
   },
   {
     id: "the2",
     text: "the",
     label: "the (2)",
-    key: "یه حرف تعریف",
-    query:
-      "من یه حرف تعریفم و دنبال اینم که بفهمم به کدوم اسم اشاره می‌کنم؛ برای همین بیشتر به اسم‌ها توجه می‌کنم.",
+    key: { fa: "یه حرف تعریف", en: "an article" },
+    query: {
+      fa: "من یه حرف تعریفم و دنبال اینم که بفهمم به کدوم اسم اشاره می‌کنم؛ برای همین بیشتر به اسم‌ها توجه می‌کنم.",
+      en: "I’m an article, and I’m trying to figure out which noun I point to, so I pay more attention to nouns.",
+    },
   },
   {
     id: "street",
     text: "street",
     label: "street",
-    key: "یه مکان",
-    query:
-      "من یه اسم مکانه‌م و دنبال اینم که بفهمم چه اتفاقی تو این مکان افتاده یا چه چیزی بهش مربوطه.",
+    key: { fa: "یه مکان", en: "a place" },
+    query: {
+      fa: "من یه اسم مکانه‌م و دنبال اینم که بفهمم چه اتفاقی تو این مکان افتاده یا چه چیزی بهش مربوطه.",
+      en: "I’m a place noun, and I’m trying to figure out what happened in this place or what relates to it.",
+    },
   },
   {
     id: "because",
     text: "because",
     label: "because",
-    key: "یه حرف ربط",
-    query:
-      "من یه حرف ربطم و دنبال اینم که دو بخش جمله رو به هم وصل کنم؛ دنبال علت و نتیجه می‌گردم.",
+    key: { fa: "یه حرف ربط", en: "a conjunction" },
+    query: {
+      fa: "من یه حرف ربطم و دنبال اینم که دو بخش جمله رو به هم وصل کنم؛ دنبال علت و نتیجه می‌گردم.",
+      en: "I’m a conjunction, and I’m trying to connect two parts of the sentence; I look for a cause and a result.",
+    },
   },
   {
     id: "it",
     text: "it",
     label: "it",
-    key: "یه ضمیر",
-    query:
-      "من یه ضمیرم و دنبال اینم که به چی اشاره می‌کنم. دنبال یه موجود جاندار می‌گردم که بتونه «خسته» بشه، نه یه مکان و نه یه فعل.",
+    key: { fa: "یه ضمیر", en: "a pronoun" },
+    query: {
+      fa: "من یه ضمیرم و دنبال اینم که به چی اشاره می‌کنم. دنبال یه موجود جاندار می‌گردم که بتونه «خسته» بشه، نه یه مکان و نه یه فعل.",
+      en: "I’m a pronoun, and I’m trying to figure out what I refer to. I look for a living creature that can get “tired” — not a place and not a verb.",
+    },
   },
   {
     id: "was",
     text: "was",
     label: "was",
-    key: "یه فعل کمکی",
-    query:
-      "من یه فعل کمکی‌ام و دنبال اینم که بفهمم چه کسی یا چیزی چه حالتی داشته.",
+    key: { fa: "یه فعل کمکی", en: "an auxiliary verb" },
+    query: {
+      fa: "من یه فعل کمکی‌ام و دنبال اینم که بفهمم چه کسی یا چیزی چه حالتی داشته.",
+      en: "I’m an auxiliary verb, and I’m trying to figure out who or what was in some state.",
+    },
   },
   {
     id: "tired",
     text: "tired",
     label: "tired",
-    key: "یه حالت (خستگی)",
-    query:
-      "من یه صفتم و دنبال اینم که بفهمم چه کسی یا چیزی خسته‌ست؛ دنبال یه موجود جاندار یا ضمیری که بهش اشاره کنه می‌گردم.",
+    key: { fa: "یه حالت (خستگی)", en: "a state (tiredness)" },
+    query: {
+      fa: "من یه صفتم و دنبال اینم که بفهمم چه کسی یا چیزی خسته‌ست؛ دنبال یه موجود جاندار یا ضمیری که بهش اشاره کنه می‌گردم.",
+      en: "I’m an adjective, and I’m trying to figure out who or what is tired; I look for a living creature or a pronoun that points to one.",
+    },
   },
 ] as const;
 
@@ -554,27 +844,70 @@ export function getAttentionRow(queryId: AttnTokenId) {
 export const ORDER_A = ["dog", "bites", "man"] as const;
 export const ORDER_B = ["man", "bites", "dog"] as const;
 
-export const CTX_MESSAGES = [
-  {
-    role: "system",
-    label: "System prompt",
-    tokens: ["تو", "یه", "دستیار", "مفید", "باش"],
-  },
-  {
-    role: "user",
-    label: "کاربر — پیام ۱",
-    tokens: ["سلام", "،", "من", "سارا", "هستم", "."],
-  },
-  {
-    role: "user",
-    label: "کاربر — پیام ۲",
-    tokens: ["هوا", "خیلی", "خوبه", "،", "یه", "فیلم", "پیشنهاد", "بده", "."],
-  },
-  {
-    role: "user",
-    label: "کاربر — پیام جدید",
-    tokens: ["راستی", "،", "اسم", "من", "چی", "بود", "؟"],
-  },
-] as const;
+export type CtxMessage = {
+  role: "system" | "user";
+  label: string;
+  tokens: readonly string[];
+};
 
-export const CTX_NAME_TOKEN = "سارا";
+export const CTX_MESSAGES: Record<Lang, readonly CtxMessage[]> = {
+  fa: [
+    {
+      role: "system",
+      label: "System prompt",
+      tokens: ["تو", "یه", "دستیار", "مفید", "باش"],
+    },
+    {
+      role: "user",
+      label: "کاربر — پیام ۱",
+      tokens: ["سلام", "،", "من", "سارا", "هستم", "."],
+    },
+    {
+      role: "user",
+      label: "کاربر — پیام ۲",
+      tokens: ["هوا", "خیلی", "خوبه", "،", "یه", "فیلم", "پیشنهاد", "بده", "."],
+    },
+    {
+      role: "user",
+      label: "کاربر — پیام جدید",
+      tokens: ["راستی", "،", "اسم", "من", "چی", "بود", "؟"],
+    },
+  ],
+  en: [
+    {
+      role: "system",
+      label: "System prompt",
+      tokens: ["You", "are", "a", "helpful", "assistant"],
+    },
+    {
+      role: "user",
+      label: "User — message 1",
+      tokens: ["Hi", ",", "I'm", "Sara", "."],
+    },
+    {
+      role: "user",
+      label: "User — message 2",
+      tokens: [
+        "The",
+        "weather",
+        "is",
+        "nice",
+        ".",
+        "Suggest",
+        "a",
+        "movie",
+        ".",
+      ],
+    },
+    {
+      role: "user",
+      label: "User — new message",
+      tokens: ["By", "the", "way", ",", "what", "was", "my", "name", "?"],
+    },
+  ],
+};
+
+export const CTX_NAME_TOKEN: Record<Lang, string> = {
+  fa: "سارا",
+  en: "Sara",
+};

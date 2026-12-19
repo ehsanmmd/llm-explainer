@@ -2,30 +2,16 @@
 
 import { useState } from "react";
 import { COMPARE_PAIRS } from "@/lib/content";
+import {
+  formatDecimal,
+  formatNumber,
+  type Lang,
+} from "@/lib/format";
 import { useNearViewport, useRealTokenizer } from "@/lib/useRealTokenizer";
 import { TokenChips } from "./TokenChips";
 
-const PERSIAN_DIGITS = [
-  "۰",
-  "۱",
-  "۲",
-  "۳",
-  "۴",
-  "۵",
-  "۶",
-  "۷",
-  "۸",
-  "۹",
-] as const;
-
-function toFa(value: string | number) {
-  return String(value).replace(
-    /\d/g,
-    (digit) => PERSIAN_DIGITS[Number(digit)] ?? digit,
-  );
-}
-
-export function CompareDemo() {
+export function CompareDemo({ lang }: { lang: Lang }) {
+  const isFa = lang === "fa";
   const [pairIndex, setPairIndex] = useState(0);
   const pair = COMPARE_PAIRS[pairIndex];
   const { ref, near } = useNearViewport<HTMLDivElement>();
@@ -38,13 +24,23 @@ export function CompareDemo() {
 
   let summary: string;
   if (isLoading) {
-    summary = "توکنایزر واقعی داره آماده می‌شه…";
+    summary = isFa
+      ? "توکنایزر واقعی داره آماده می‌شه…"
+      : "Getting the real tokenizer ready…";
   } else if (faCount > enCount) {
-    summary = `تو این مثال، نسخهٔ فارسی تقریباً ${toFa((faCount / enCount).toFixed(1))} برابر نسخهٔ انگلیسی توکن مصرف کرده — با این که همون معنا رو می‌رسونه.`;
+    const ratio = formatDecimal(faCount / enCount, lang, 1);
+    summary = isFa
+      ? `تو این مثال، نسخهٔ فارسی تقریباً ${ratio} برابر نسخهٔ انگلیسی توکن مصرف کرده — با این که همون معنا رو می‌رسونه.`
+      : `In this example, the Persian version uses roughly ${ratio}× as many tokens as the English one — even though it says the same thing.`;
   } else if (enCount > faCount) {
-    summary = `تو این مثال، نسخهٔ انگلیسی تقریباً ${toFa((enCount / faCount).toFixed(1))} برابر نسخهٔ فارسی توکن مصرف کرده.`;
+    const ratio = formatDecimal(enCount / faCount, lang, 1);
+    summary = isFa
+      ? `تو این مثال، نسخهٔ انگلیسی تقریباً ${ratio} برابر نسخهٔ فارسی توکن مصرف کرده.`
+      : `In this example, the English version uses roughly ${ratio}× as many tokens as the Persian one.`;
   } else {
-    summary = "تو این مثال، تعداد توکن دو زبون تقریباً برابره.";
+    summary = isFa
+      ? "تو این مثال، تعداد توکن دو زبون تقریباً برابره."
+      : "In this example, both languages use about the same number of tokens.";
   }
 
   return (
@@ -55,17 +51,20 @@ export function CompareDemo() {
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-[0.9rem] font-semibold text-ink">
-          مقایسهٔ فارسی و انگلیسی
+          {isFa ? "مقایسهٔ فارسی و انگلیسی" : "Persian vs. English"}
         </p>
         {status === "ready" && (
           <span className="text-[0.7rem] text-muted">
-            o200k_base · توکنایزر واقعی
+            {isFa
+              ? "o200k_base · توکنایزر واقعی"
+              : "o200k_base · real tokenizer"}
           </span>
         )}
       </div>
       <p className="mt-2 text-[0.88rem] leading-loose text-muted">
-        همون جمله رو به دو زبون ببین — چون سهم فارسی تو دادهٔ آموزش توکنایزر
-        کمتره، معمولاً به توکن‌های بیشتری تقسیم می‌شه.
+        {isFa
+          ? "همون جمله رو به دو زبون ببین — چون سهم فارسی تو دادهٔ آموزش توکنایزر کمتره، معمولاً به توکن‌های بیشتری تقسیم می‌شه."
+          : "See the same sentence in both languages — since Persian has a smaller share of the tokenizer’s training data, it usually gets split into more tokens."}
       </p>
 
       <div className="mt-3 flex flex-wrap gap-2">
@@ -81,39 +80,50 @@ export function CompareDemo() {
                 : "border-border bg-surface-2 text-ink hover:border-accent"
             }`}
           >
-            مثال {toFa(index + 1)}
+            {isFa
+              ? `مثال ${formatNumber(index + 1, lang)}`
+              : `Example ${formatNumber(index + 1, lang)}`}
           </button>
         ))}
       </div>
 
       {status === "fallback" && (
         <p className="mt-3 rounded-lg bg-accent-soft px-3 py-2 text-[0.78rem] leading-loose text-accent">
-          توکنایزر واقعی لود نشد؛ برای همین فعلاً تقسیم‌بندی تقریبی رو
-          می‌بینی.
+          {isFa
+            ? "توکنایزر واقعی لود نشد؛ برای همین فعلاً تقسیم‌بندی تقریبی رو می‌بینی."
+            : "The real tokenizer didn’t load, so you’re seeing an approximate split for now."}
         </p>
       )}
 
       <div className="mt-4">
-        <p className="mb-1.5 text-[0.8rem] text-muted">فارسی</p>
+        <p className="mb-1.5 text-[0.8rem] text-muted">
+          {isFa ? "فارسی" : "Persian"}
+        </p>
         <div className="flex min-h-10 flex-wrap items-center gap-1.5">
           {isLoading ? (
-            <span className="text-sm text-muted">در حال آماده‌سازی…</span>
+            <span className="text-sm text-muted">
+              {isFa ? "در حال آماده‌سازی…" : "Getting ready…"}
+            </span>
           ) : (
-            <TokenChips tokens={faTokens ?? []} showIds={false} />
+            <TokenChips tokens={faTokens ?? []} showIds={false} lang={lang} />
           )}
         </div>
         <div className="mt-2.5 grid grid-cols-2 gap-2.5">
           <div className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-center">
             <span className="block text-lg font-extrabold text-accent">
-              {isLoading ? "…" : toFa(faCount)}
+              {isLoading ? "…" : formatNumber(faCount, lang)}
             </span>
-            <span className="text-[0.7rem] text-muted">توکن</span>
+            <span className="text-[0.7rem] text-muted">
+              {isFa ? "توکن" : "tokens"}
+            </span>
           </div>
           <div className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-center">
             <span className="block text-lg font-extrabold text-accent">
-              {toFa(pair.fa.length)}
+              {formatNumber(Array.from(pair.fa).length, lang)}
             </span>
-            <span className="text-[0.7rem] text-muted">کاراکتر</span>
+            <span className="text-[0.7rem] text-muted">
+              {isFa ? "کاراکتر" : "characters"}
+            </span>
           </div>
         </div>
       </div>
@@ -125,23 +135,29 @@ export function CompareDemo() {
           className="flex min-h-10 flex-wrap items-center justify-start gap-1.5"
         >
           {isLoading ? (
-            <span className="text-sm text-muted">Loading…</span>
+            <span className="text-sm text-muted">
+              {isFa ? "در حال آماده‌سازی…" : "Getting ready…"}
+            </span>
           ) : (
-            <TokenChips tokens={enTokens ?? []} showIds={false} />
+            <TokenChips tokens={enTokens ?? []} showIds={false} lang={lang} />
           )}
         </div>
         <div className="mt-2.5 grid grid-cols-2 gap-2.5">
           <div className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-center">
             <span className="block text-lg font-extrabold text-accent">
-              {isLoading ? "…" : toFa(enCount)}
+              {isLoading ? "…" : formatNumber(enCount, lang)}
             </span>
-            <span className="text-[0.7rem] text-muted">توکن</span>
+            <span className="text-[0.7rem] text-muted">
+              {isFa ? "توکن" : "tokens"}
+            </span>
           </div>
           <div className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-center">
             <span className="block text-lg font-extrabold text-accent">
-              {toFa(pair.en.length)}
+              {formatNumber(Array.from(pair.en).length, lang)}
             </span>
-            <span className="text-[0.7rem] text-muted">کاراکتر</span>
+            <span className="text-[0.7rem] text-muted">
+              {isFa ? "کاراکتر" : "characters"}
+            </span>
           </div>
         </div>
       </div>

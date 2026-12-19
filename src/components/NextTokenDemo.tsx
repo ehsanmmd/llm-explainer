@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { PREDICT_CHAINS, type PredictOption } from "@/lib/content";
-import { toFa } from "@/lib/format";
+import { formatNumber, formatPct, type Lang } from "@/lib/format";
 
 type HistoryItem = { text: string; pct: number; byModel: boolean };
 
@@ -12,8 +12,9 @@ function topOption(options: readonly PredictOption[]) {
   );
 }
 
-export function NextTokenDemo() {
-  const [chainKey, setChainKey] = useState<"fa" | "en">("fa");
+export function NextTokenDemo({ lang }: { lang: Lang }) {
+  const isFa = lang === "fa";
+  const [chainKey, setChainKey] = useState<"fa" | "en">(lang);
   const [history, setHistory] = useState<HistoryItem[]>([]);
 
   const chain = PREDICT_CHAINS[chainKey];
@@ -25,9 +26,7 @@ export function NextTokenDemo() {
   const fullText = chain.start + history.map((item) => item.text).join("");
 
   const last = history.length > 0 ? history[history.length - 1] : null;
-  const lastTop = last
-    ? topOption(chain.steps[history.length - 1])
-    : null;
+  const lastTop = last ? topOption(chain.steps[history.length - 1]) : null;
   const lastWasTop = last && lastTop ? last.text === lastTop.text : false;
 
   const startChain = (key: "fa" | "en") => {
@@ -58,7 +57,9 @@ export function NextTokenDemo() {
     <div className="card-shadow rounded-2xl border border-border bg-surface p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <label className="text-[0.9rem] font-semibold text-ink">
-          آزمایش کن: خودت جای مدل، توکن بعدی رو انتخاب کن
+          {isFa
+            ? "آزمایش کن: خودت جای مدل، توکن بعدی رو انتخاب کن"
+            : "Try it: you be the model and pick the next token"}
         </label>
         <div className="flex gap-1.5">
           {(["fa", "en"] as const).map((key) => (
@@ -73,7 +74,7 @@ export function NextTokenDemo() {
                   : "border-border bg-surface-2 text-ink hover:border-accent"
               }`}
             >
-              {key === "fa" ? "فارسی" : "English"}
+              {key === "fa" ? (isFa ? "فارسی" : "Persian") : "English"}
             </button>
           ))}
         </div>
@@ -98,8 +99,12 @@ export function NextTokenDemo() {
       <div className="mt-3 flex items-center justify-between gap-2">
         <span className="text-[0.78rem] font-semibold text-muted">
           {done
-            ? "جمله کامل شد"
-            : `قدم ${toFa(step + 1)} از ${toFa(totalSteps)}`}
+            ? isFa
+              ? "جمله کامل شد"
+              : "Sentence complete"
+            : isFa
+              ? `قدم ${formatNumber(step + 1, lang)} از ${formatNumber(totalSteps, lang)}`
+              : `Step ${formatNumber(step + 1, lang)} of ${formatNumber(totalSteps, lang)}`}
         </span>
         <div className="flex items-center gap-1.5" aria-hidden>
           {chain.steps.map((_, index) => (
@@ -116,7 +121,7 @@ export function NextTokenDemo() {
       <div
         className="mt-3 flex flex-col gap-2"
         role="group"
-        aria-label="گزینه‌های توکن بعدی"
+        aria-label={isFa ? "گزینه‌های توکن بعدی" : "Next token options"}
       >
         {options.map((option) => {
           const isTop = top?.text === option.text;
@@ -136,12 +141,12 @@ export function NextTokenDemo() {
                 <span dir={chain.dir}>{option.text.trim()}</span>
                 {isTop && (
                   <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[0.65rem] font-bold text-accent">
-                    محتمل‌ترین
+                    {isFa ? "محتمل‌ترین" : "Most likely"}
                   </span>
                 )}
               </span>
               <span className="relative z-10 shrink-0 text-xs text-muted">
-                {toFa(option.pct)}٪
+                {formatPct(option.pct, lang)}
               </span>
             </button>
           );
@@ -154,23 +159,47 @@ export function NextTokenDemo() {
           className="mt-3 rounded-xl bg-surface-2 px-3.5 py-2.5 text-[0.84rem] leading-loose text-ink"
         >
           {last.byModel ? (
-            <>
-              مدل بقیهٔ جمله رو با محتمل‌ترین گزینه‌ها کامل کرد؛ یعنی هر بار
-              گزینه‌ای رو انتخاب کرد که بالاترین احتمال رو داشت.
-            </>
+            isFa ? (
+              <>
+                مدل بقیهٔ جمله رو با محتمل‌ترین گزینه‌ها کامل کرد؛ یعنی هر بار
+                گزینه‌ای رو انتخاب کرد که بالاترین احتمال رو داشت.
+              </>
+            ) : (
+              <>
+                The model finished the sentence with the most likely options —
+                each time it picked the one with the highest probability.
+              </>
+            )
           ) : lastWasTop ? (
+            isFa ? (
+              <>
+                تو <b dir="auto">«{last.text.trim()}»</b> رو انتخاب کردی که
+                محتمل‌ترین گزینه بود ({formatPct(last.pct, lang)}). مدل واقعی هم
+                معمولاً همین گزینهٔ با بالاترین احتمال رو برمی‌داره.
+              </>
+            ) : (
+              <>
+                You picked <b dir="auto">“{last.text.trim()}”</b>, which was the
+                most likely option ({formatPct(last.pct, lang)}). A real model
+                usually picks that highest-probability option too.
+              </>
+            )
+          ) : isFa ? (
             <>
-              تو <b dir="auto">«{last.text.trim()}»</b> رو انتخاب کردی که
-              محتمل‌ترین گزینه بود ({toFa(last.pct)}٪). مدل واقعی هم معمولاً
-              همین گزینهٔ با بالاترین احتمال رو برمی‌داره.
+              تو <b dir="auto">«{last.text.trim()}»</b> رو انتخاب کردی (
+              {formatPct(last.pct, lang)})؛ ولی محتمل‌ترین گزینه{" "}
+              <b dir="auto">«{lastTop.text.trim()}»</b> بود (
+              {formatPct(lastTop.pct, lang)}). مدل واقعی معمولاً بالاترین احتمال
+              رو انتخاب می‌کنه، ولی گاهی از گزینه‌های دیگه هم نمونه می‌گیره.
             </>
           ) : (
             <>
-              تو <b dir="auto">«{last.text.trim()}»</b> رو انتخاب کردی (
-              {toFa(last.pct)}٪)؛ ولی محتمل‌ترین گزینه{" "}
-              <b dir="auto">«{lastTop.text.trim()}»</b> بود (
-              {toFa(lastTop.pct)}٪). مدل واقعی معمولاً بالاترین احتمال رو
-              انتخاب می‌کنه، ولی گاهی از گزینه‌های دیگه هم نمونه می‌گیره.
+              You picked <b dir="auto">“{last.text.trim()}”</b> (
+              {formatPct(last.pct, lang)}); but the most likely option was{" "}
+              <b dir="auto">“{lastTop.text.trim()}”</b> (
+              {formatPct(lastTop.pct, lang)}). A real model usually picks the
+              highest probability, though sometimes it samples from the other
+              options too.
             </>
           )}
         </p>
@@ -181,7 +210,9 @@ export function NextTokenDemo() {
           aria-live="polite"
           className="mt-3 rounded-xl bg-accent-soft px-3.5 py-2.5 text-[0.86rem] leading-loose font-semibold text-ink"
         >
-          تموم شد — همین جوری، توکن به توکن، یه جملهٔ کامل ساخته شد! 🎉{" "}
+          {isFa
+            ? "تموم شد — همین جوری، توکن به توکن، یه جملهٔ کامل ساخته شد! 🎉"
+            : "Done — just like that, token by token, a whole sentence got built! 🎉"}{" "}
           <span dir={chain.dir} className="font-normal">
             ({fullText.trim()})
           </span>
@@ -195,14 +226,16 @@ export function NextTokenDemo() {
           disabled={done}
           className="cursor-pointer rounded-full border border-border bg-surface-2 px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-border"
         >
-          بذار مدل بقیه رو کامل کنه
+          {isFa
+            ? "بذار مدل بقیه رو کامل کنه"
+            : "Let the model finish the rest"}
         </button>
         <button
           type="button"
           onClick={() => startChain(chainKey)}
           className="cursor-pointer rounded-full border border-border bg-surface-2 px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent"
         >
-          شروع دوباره
+          {isFa ? "شروع دوباره" : "Start over"}
         </button>
       </div>
     </div>

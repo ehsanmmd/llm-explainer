@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ORDER_A, ORDER_B } from "@/lib/content";
-import { toFa } from "@/lib/format";
+import { formatNumber, type Lang } from "@/lib/format";
 
 type OrderWord = (typeof ORDER_A)[number];
 
@@ -12,12 +12,14 @@ function WordChip({
   withPos,
   highlighted,
   onSelect,
+  lang,
 }: {
   word: OrderWord;
   position: number;
   withPos: boolean;
   highlighted: boolean;
   onSelect: () => void;
+  lang: Lang;
 }) {
   return (
     <button
@@ -34,7 +36,7 @@ function WordChip({
       {word}
       {withPos && (
         <span className="rounded-full bg-accent px-2 py-0.5 text-[0.68rem] font-bold text-white">
-          {toFa(position)}
+          {formatNumber(position, lang)}
         </span>
       )}
     </button>
@@ -47,12 +49,14 @@ function SentenceRow({
   withPos,
   highlight,
   onSelect,
+  lang,
 }: {
   label: string;
   words: readonly OrderWord[];
   withPos: boolean;
   highlight: OrderWord | null;
   onSelect: (word: OrderWord) => void;
+  lang: Lang;
 }) {
   return (
     <div className="rounded-xl border border-border bg-surface-2 px-4 py-3">
@@ -66,6 +70,7 @@ function SentenceRow({
             withPos={withPos}
             highlighted={highlight === word}
             onSelect={() => onSelect(word)}
+            lang={lang}
           />
         ))}
       </div>
@@ -77,10 +82,12 @@ function ModelInput({
   label,
   words,
   highlight,
+  lang,
 }: {
   label: string;
   words: readonly OrderWord[];
   highlight: OrderWord | null;
+  lang: Lang;
 }) {
   return (
     <div className="rounded-lg border border-border bg-surface-2 px-3 py-2.5">
@@ -97,7 +104,7 @@ function ModelInput({
           >
             {word}
             <span className="rounded bg-accent px-1.5 text-[0.62rem] font-bold text-white">
-              +{toFa(index + 1)}
+              +{formatNumber(index + 1, lang)}
             </span>
           </span>
         ))}
@@ -106,7 +113,8 @@ function ModelInput({
   );
 }
 
-export function OrderDemo() {
+export function OrderDemo({ lang }: { lang: Lang }) {
+  const isFa = lang === "fa";
   const [withPos, setWithPos] = useState(false);
   const [highlight, setHighlight] = useState<OrderWord | null>("dog");
 
@@ -117,7 +125,9 @@ export function OrderDemo() {
     <div className="card-shadow rounded-2xl border border-border bg-surface p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <p className="text-[0.82rem] font-semibold text-muted">
-          روی هر کلمه کلیک کن تا جایگاهش رو تو دو جمله ببینی
+          {isFa
+            ? "روی هر کلمه کلیک کن تا جایگاهش رو تو دو جمله ببینی"
+            : "Click any word to see its position in the two sentences"}
         </p>
         <button
           type="button"
@@ -129,33 +139,43 @@ export function OrderDemo() {
               : "border-border bg-surface-2 text-ink hover:border-accent"
           }`}
         >
-          {withPos
-            ? "حذف اطلاعات موقعیت"
-            : "اضافه کردن اطلاعات موقعیت"}
+          {isFa
+            ? withPos
+              ? "حذف اطلاعات موقعیت"
+              : "اضافه کردن اطلاعات موقعیت"
+            : withPos
+              ? "Remove position info"
+              : "Add position info"}
         </button>
       </div>
 
       <div className="flex flex-col gap-3">
         <SentenceRow
-          label="جملهٔ A: «سگ، مرد رو گاز گرفت»"
+          label={
+            isFa ? "جملهٔ A: «سگ، مرد رو گاز گرفت»" : "Sentence A: “dog bites man”"
+          }
           words={ORDER_A}
           withPos={withPos}
           highlight={highlight}
           onSelect={setHighlight}
+          lang={lang}
         />
         <SentenceRow
-          label="جملهٔ B: «مرد، سگ رو گاز گرفت»"
+          label={
+            isFa ? "جملهٔ B: «مرد، سگ رو گاز گرفت»" : "Sentence B: “man bites dog”"
+          }
           words={ORDER_B}
           withPos={withPos}
           highlight={highlight}
           onSelect={setHighlight}
+          lang={lang}
         />
       </div>
 
       <div className="mt-4 rounded-xl border border-dashed border-border bg-surface p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-[0.86rem] font-semibold text-ink">
-            مدل چی می‌بینه؟
+            {isFa ? "مدل چی می‌بینه؟" : "What does the model see?"}
           </p>
           <span
             className={`rounded-full px-2.5 py-1 text-[0.68rem] font-bold ${
@@ -164,21 +184,37 @@ export function OrderDemo() {
                 : "bg-surface-2 text-muted"
             }`}
           >
-            {withPos
-              ? "با موقعیت: دو ورودی متفاوت"
-              : "بدون موقعیت: یک ورودی یکسان"}
+            {isFa
+              ? withPos
+                ? "با موقعیت: دو ورودی متفاوت"
+                : "بدون موقعیت: یک ورودی یکسان"
+              : withPos
+                ? "With position: two different inputs"
+                : "Without position: one identical input"}
           </span>
         </div>
 
         {withPos ? (
           <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-            <ModelInput label="ورودی جملهٔ A" words={ORDER_A} highlight={highlight} />
-            <ModelInput label="ورودی جملهٔ B" words={ORDER_B} highlight={highlight} />
+            <ModelInput
+              label={isFa ? "ورودی جملهٔ A" : "Input for Sentence A"}
+              words={ORDER_A}
+              highlight={highlight}
+              lang={lang}
+            />
+            <ModelInput
+              label={isFa ? "ورودی جملهٔ B" : "Input for Sentence B"}
+              words={ORDER_B}
+              highlight={highlight}
+              lang={lang}
+            />
           </div>
         ) : (
           <div className="mt-3 rounded-lg border border-border bg-surface-2 px-3.5 py-3 text-center">
             <p className="text-[0.8rem] text-muted">
-              ورودی مدل برای هر دو جمله:
+              {isFa
+                ? "ورودی مدل برای هر دو جمله:"
+                : "Model input for both sentences:"}
             </p>
             <p
               dir="ltr"
@@ -189,8 +225,9 @@ export function OrderDemo() {
               {" }"}
             </p>
             <p className="mt-1.5 text-[0.8rem] leading-loose text-muted">
-              هر دو جمله دقیقاً همین مجموعه‌ان؛ فقط ترتیبشون فرق داره که مدل
-              بدون موقعیت نمی‌بینتش.
+              {isFa
+                ? "هر دو جمله دقیقاً همین مجموعه‌ان؛ فقط ترتیبشون فرق داره که مدل بدون موقعیت نمی‌بینتش."
+                : "Both sentences are exactly this set; only the order differs, which the model can’t see without position."}
             </p>
           </div>
         )}
@@ -201,27 +238,57 @@ export function OrderDemo() {
         >
           {withPos ? (
             highlight && posA && posB ? (
-              <>
-                کلمهٔ <b dir="ltr">{highlight}</b> تو جملهٔ A جایگاه{" "}
-                {toFa(posA)} و تو جملهٔ B جایگاه {toFa(posB)} داره. برای همین
-                ورودی مدل برای دو جمله فرق می‌کنه و می‌تونه فاعل و مفعول رو
-                جدا کنه.
-              </>
-            ) : (
+              isFa ? (
+                <>
+                  کلمهٔ <b dir="ltr">{highlight}</b> تو جملهٔ A جایگاه{" "}
+                  {formatNumber(posA, lang)} و تو جملهٔ B جایگاه{" "}
+                  {formatNumber(posB, lang)} داره. برای همین ورودی مدل برای دو
+                  جمله فرق می‌کنه و می‌تونه فاعل و مفعول رو جدا کنه.
+                </>
+              ) : (
+                <>
+                  The word <b dir="ltr">{highlight}</b> is in position{" "}
+                  {formatNumber(posA, lang)} in Sentence A and position{" "}
+                  {formatNumber(posB, lang)} in Sentence B. So the model’s input
+                  differs between the two sentences, and it can tell the subject
+                  from the object.
+                </>
+              )
+            ) : isFa ? (
               <>
                 حالا هر توکن علاوه بر معنی، یه نشونهٔ موقعیت هم داره. ورودی دو
                 جمله با هم فرق داره و مدل می‌تونه فاعل و مفعول رو جدا کنه.
               </>
+            ) : (
+              <>
+                Now every token has a position tag in addition to its meaning.
+                The two sentences get different inputs, and the model can tell
+                the subject from the object.
+              </>
             )
           ) : highlight ? (
-            <>
-              کلمهٔ <b dir="ltr">{highlight}</b> تو هر دو جمله هست، ولی بدون
-              موقعیت مدل نمی‌تونه بفهمه تو کدوم جمله اول اومده.
-            </>
-          ) : (
+            isFa ? (
+              <>
+                کلمهٔ <b dir="ltr">{highlight}</b> تو هر دو جمله هست، ولی بدون
+                موقعیت مدل نمی‌تونه بفهمه تو کدوم جمله اول اومده.
+              </>
+            ) : (
+              <>
+                The word <b dir="ltr">{highlight}</b> is in both sentences, but
+                without position the model can’t tell which sentence it came
+                first in.
+              </>
+            )
+          ) : isFa ? (
             <>
               بدون موقعیت، مدل فقط می‌فهمه این سه کلمه تو جمله هستن؛ نمی‌فهمه
               کی فاعله و کی مفعول.
+            </>
+          ) : (
+            <>
+              Without position, the model only knows these three words are in
+              the sentence; it can’t tell who’s the subject and who’s the
+              object.
             </>
           )}
         </p>

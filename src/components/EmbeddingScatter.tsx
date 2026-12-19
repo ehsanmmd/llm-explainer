@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { EMBED_WORDS } from "@/lib/content";
-import { toFa } from "@/lib/format";
+import { formatDecimal, type Lang } from "@/lib/format";
 import { euclidean } from "@/lib/tokenizer";
 import { SimulationNote } from "./ui";
 
@@ -13,11 +13,8 @@ const LABEL_POSITION: Record<string, string> = {
   banana: "left-full top-1/2 ml-1 -translate-y-1/2",
 };
 
-function formatNumber(value: number) {
-  return toFa(value.toFixed(2)).replace(".", "٫");
-}
-
-export function EmbeddingScatter() {
+export function EmbeddingScatter({ lang }: { lang: Lang }) {
+  const isFa = lang === "fa";
   const [selected, setSelected] = useState<string[]>([]);
 
   const positions = useMemo(
@@ -58,24 +55,34 @@ export function EmbeddingScatter() {
   if (selected.length === 2) {
     const [first, second] = selected;
     distance = euclidean(EMBED_WORDS[first], EMBED_WORDS[second]);
-    if (distance < maxDistance * 0.35) verdict = "خیلی نزدیک";
-    else if (distance < maxDistance * 0.7) verdict = "نسبتاً دور";
-    else verdict = "خیلی دور";
+    if (distance < maxDistance * 0.35) verdict = isFa ? "خیلی نزدیک" : "very close";
+    else if (distance < maxDistance * 0.7)
+      verdict = isFa ? "نسبتاً دور" : "fairly far";
+    else verdict = isFa ? "خیلی دور" : "very far";
   }
 
-  let result = "دو کلمه رو انتخاب کن تا فاصلهٔ اون‌ها تو فضای vector حساب بشه.";
+  let result = isFa
+    ? "دو کلمه رو انتخاب کن تا فاصلهٔ اون‌ها تو فضای vector حساب بشه."
+    : "Pick two words and we’ll compute the distance between them in vector space.";
   if (selected.length === 2 && distance !== null) {
     const [first, second] = selected;
-    result = `فاصلهٔ ${first} و ${second} = ${formatNumber(distance)} — یعنی از نظر مدل ${verdict} هستن.`;
+    const formattedDistance = formatDecimal(distance, lang, 2);
+    result = isFa
+      ? `فاصلهٔ ${first} و ${second} = ${formattedDistance} — یعنی از نظر مدل ${verdict} هستن.`
+      : `Distance between ${first} and ${second} = ${formattedDistance} — which means, to the model, they’re ${verdict}.`;
   } else if (selected.length === 1) {
-    result = `«${selected[0]}» انتخاب شد؛ یه کلمهٔ دیگه هم انتخاب کن تا فاصله‌شون حساب بشه.`;
+    result = isFa
+      ? `«${selected[0]}» انتخاب شد؛ یه کلمهٔ دیگه هم انتخاب کن تا فاصله‌شون حساب بشه.`
+      : `“${selected[0]}” selected; pick one more word and we’ll compute the distance.`;
   }
 
   return (
     <div className="card-shadow rounded-2xl border border-border bg-surface p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-[0.9rem] font-semibold text-ink">
-          Vector (Embedding) — دو کلمه انتخاب کن تا فاصلهٔ واقعی رو ببینی
+          {isFa
+            ? "Vector (Embedding) — دو کلمه انتخاب کن تا فاصلهٔ واقعی رو ببینی"
+            : "Vector (Embedding) — pick two words to see their actual distance"}
         </p>
         {selected.length > 0 && (
           <button
@@ -83,13 +90,15 @@ export function EmbeddingScatter() {
             onClick={() => setSelected([])}
             className="cursor-pointer rounded-full border border-border bg-surface-2 px-3 py-1 text-[0.72rem] font-medium text-muted transition-colors hover:border-accent hover:text-ink"
           >
-            پاک کردن انتخاب
+            {isFa ? "پاک کردن انتخاب" : "Clear selection"}
           </button>
         )}
       </div>
 
       <p className="mt-1 text-[0.8rem] text-muted">
-        روی نقطه‌های نمودار یا دکمه‌های پایین کلیک کن.
+        {isFa
+          ? "روی نقطه‌های نمودار یا دکمه‌های پایین کلیک کن."
+          : "Click the dots on the chart or the buttons below."}
       </p>
 
       <div
@@ -125,7 +134,7 @@ export function EmbeddingScatter() {
               type="button"
               onClick={() => toggle(name)}
               aria-pressed={isSelected}
-              aria-label={`انتخاب ${name}`}
+              aria-label={isFa ? `انتخاب ${name}` : `Pick ${name}`}
               style={{ left: `${position.x}%`, top: `${position.y}%` }}
               className="group absolute z-10 flex size-8 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
@@ -154,7 +163,7 @@ export function EmbeddingScatter() {
       <div
         className="mt-4 flex flex-wrap justify-center gap-2"
         role="group"
-        aria-label="انتخاب کلمه‌ها"
+        aria-label={isFa ? "انتخاب کلمه‌ها" : "Pick words"}
       >
         {Object.keys(EMBED_WORDS).map((name) => {
           const isSelected = selected.includes(name);
@@ -186,14 +195,18 @@ export function EmbeddingScatter() {
 
       {distance !== null && (
         <div className="mt-2 flex items-center gap-3">
-          <span className="shrink-0 text-[0.72rem] text-muted">نزدیک</span>
+          <span className="shrink-0 text-[0.72rem] text-muted">
+            {isFa ? "نزدیک" : "Close"}
+          </span>
           <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-2">
             <div
               className="h-full rounded-full bg-accent transition-all duration-300"
               style={{ width: `${(distance / maxDistance) * 100}%` }}
             />
           </div>
-          <span className="shrink-0 text-[0.72rem] text-muted">دور</span>
+          <span className="shrink-0 text-[0.72rem] text-muted">
+            {isFa ? "دور" : "Far"}
+          </span>
         </div>
       )}
 
@@ -212,7 +225,7 @@ export function EmbeddingScatter() {
                   {name}
                 </span>
                 <span className="text-[0.68rem] text-muted">
-                  vector نمونه (۵ بُعد)
+                  {isFa ? "vector نمونه (۵ بُعد)" : "sample vector (5 dims)"}
                 </span>
               </div>
               <div dir="ltr" className="mt-2 grid grid-cols-5 gap-1.5">
@@ -228,7 +241,7 @@ export function EmbeddingScatter() {
                       />
                     </div>
                     <span className="font-mono text-[0.64rem] text-muted">
-                      {value.toFixed(2)}
+                      {formatDecimal(value, lang, 2)}
                     </span>
                   </div>
                 ))}
@@ -238,11 +251,10 @@ export function EmbeddingScatter() {
         </div>
       )}
 
-      <SimulationNote className="mt-3">
-        این vectorها نمونهٔ دستی‌ساخته‌ان و نمودار فقط دو بُعد اولشون رو نشون
-        می‌ده (محور افقی بُعد ۱ و محور عمودی بُعد ۲). تو یه LLM واقعی این تعداد
-        صدها یا هزاره؛ ولی همین برش دوبعدی هم نشون می‌ده cat و dog به هم
-        نزدیکن و این نزدیکی ربطی به شمارهٔ IDشون نداره و از معنا میاد.
+      <SimulationNote className="mt-3" lang={lang}>
+        {isFa
+          ? "این vectorها نمونهٔ دستی‌ساخته‌ان و نمودار فقط دو بُعد اولشون رو نشون می‌ده (محور افقی بُعد ۱ و محور عمودی بُعد ۲). تو یه LLM واقعی این تعداد صدها یا هزاره؛ ولی همین برش دوبعدی هم نشون می‌ده cat و dog به هم نزدیکن و این نزدیکی ربطی به شمارهٔ IDشون نداره و از معنا میاد."
+          : "These vectors are hand-made samples, and the chart only shows their first two dimensions (horizontal axis = dimension 1, vertical axis = dimension 2). In a real LLM there are hundreds or thousands; but even this 2D slice shows cat and dog are close together, and that closeness has nothing to do with their IDs — it comes from meaning."}
       </SimulationNote>
     </div>
   );

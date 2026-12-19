@@ -1,5 +1,7 @@
 "use client";
 
+import type { Lang } from "@/lib/format";
+
 function toggleTheme() {
   const current =
     document.documentElement.dataset.theme === "dark" ? "dark" : "light";
@@ -12,13 +14,20 @@ function toggleTheme() {
   }
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({ lang }: { lang: Lang }) {
+  const label =
+    lang === "fa"
+      ? "تغییر بین حالت روشن و تاریک"
+      : "Switch between light and dark mode";
+  const title =
+    lang === "fa" ? "تغییر حالت روشن / تاریک" : "Toggle light / dark mode";
+
   return (
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label="تغییر بین حالت روشن و تاریک"
-      title="تغییر حالت روشن / تاریک"
+      aria-label={label}
+      title={title}
       className="theme-toggle flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-ink transition-colors hover:border-accent hover:text-accent"
     >
       <svg

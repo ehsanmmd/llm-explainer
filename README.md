@@ -1,6 +1,9 @@
 # توکن چیه؟ — LLM Explainer
 
-A Persian (RTL) interactive guide to how large language models work — from tokens and embeddings to attention, transformers, training, parameters, and context windows.
+A bilingual interactive guide to how large language models work — from tokens and embeddings to attention, transformers, training, parameters, and context windows.
+
+- Persian (RTL): [http://localhost:3000/](http://localhost:3000/)
+- English (LTR): [http://localhost:3000/en](http://localhost:3000/en)
 
 Built with Next.js (App Router), React, TypeScript, and Tailwind CSS. Vazirmatn is self-hosted, so the site makes no external font requests.
 
@@ -18,7 +21,8 @@ Built with Next.js (App Router), React, TypeScript, and Tailwind CSS. Vazirmatn 
 - 9-step pipeline walkthrough from text to next-token probabilities
 - Context window demo and a collapsible 23-term glossary
 - Light/dark theme, sticky desktop TOC, mobile drawer navigation, and a reading progress bar
-- RTL layout, accessible controls and live regions, reduced-motion support
+- Persian (RTL) and English (LTR) versions with a language switcher that preserves the current section
+- Accessible controls and live regions, reduced-motion support
 
 ## Notes on accuracy
 
@@ -33,7 +37,7 @@ pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000) for Persian or [http://localhost:3000/en](http://localhost:3000/en) for English.
 
 ## Build
 

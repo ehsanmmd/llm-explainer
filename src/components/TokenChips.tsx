@@ -1,3 +1,4 @@
+import type { Lang } from "@/lib/format";
 import { TOKEN_COLORS, type TokenPiece } from "@/lib/tokenizer";
 
 function formatTokenText(text: string) {
@@ -11,10 +12,14 @@ function formatTokenText(text: string) {
 export function TokenChips({
   tokens,
   showIds = true,
+  lang,
 }: {
   tokens: TokenPiece[];
   showIds?: boolean;
+  lang: Lang;
 }) {
+  const isFa = lang === "fa";
+
   return (
     <>
       {tokens.map((token, index) => {
@@ -22,9 +27,13 @@ export function TokenChips({
         const isPartial = token.text === "" || token.text.includes("\uFFFD");
         const isWhitespaceOnly = /^\s+$/.test(token.text);
         const label = isPartial
-          ? "بخشی از یک کاراکتر"
+          ? isFa
+            ? "بخشی از یک کاراکتر"
+            : "part of a character"
           : isWhitespaceOnly
-            ? "فاصله یا خط جدید"
+            ? isFa
+              ? "فاصله یا خط جدید"
+              : "space or newline"
             : token.text;
 
         return (
@@ -34,11 +43,17 @@ export function TokenChips({
             style={{ background: `var(--${color})` }}
             title={
               token.id !== null
-                ? `توکن ${JSON.stringify(token.text)} — ID ${token.id}`
+                ? isFa
+                  ? `توکن ${JSON.stringify(token.text)} — ID ${token.id}`
+                  : `token ${JSON.stringify(token.text)} — ID ${token.id}`
                 : undefined
             }
             aria-label={
-              token.id !== null ? `${label}، شناسه ${token.id}` : label
+              token.id !== null
+                ? isFa
+                  ? `${label}، شناسه ${token.id}`
+                  : `${label}, ID ${token.id}`
+                : label
             }
           >
             <span
