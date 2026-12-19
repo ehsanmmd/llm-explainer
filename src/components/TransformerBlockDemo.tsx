@@ -136,7 +136,7 @@ export function TransformerBlockDemo({ lang }: { lang: Lang }) {
                   aria-pressed={isActive}
                   className={`min-h-10 cursor-pointer rounded-lg border px-3 py-2 text-center text-[0.8rem] font-medium transition-colors ${
                     isActive
-                      ? "border-accent bg-accent text-white"
+                      ? "border-accent bg-accent text-on-accent"
                       : "border-border bg-surface-2 text-ink hover:border-accent"
                   }`}
                 >

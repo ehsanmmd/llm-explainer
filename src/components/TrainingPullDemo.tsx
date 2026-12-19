@@ -118,7 +118,7 @@ export function TrainingPullDemo({ lang }: { lang: Lang }) {
       >
         <div className="absolute inset-x-0 top-8 h-0.5 bg-border" />
         <div
-          className="numline-dot absolute top-4 flex size-8 -translate-x-1/2 items-center justify-center rounded-full bg-accent text-base text-white shadow"
+          className="numline-dot absolute top-4 flex size-8 -translate-x-1/2 items-center justify-center rounded-full bg-accent text-base text-on-accent shadow"
           style={{ left: "16%" }}
         >
           🐱
@@ -130,7 +130,7 @@ export function TrainingPullDemo({ lang }: { lang: Lang }) {
           cat
         </div>
         <div
-          className="numline-dot absolute top-4 flex size-8 -translate-x-1/2 items-center justify-center rounded-full bg-accent text-base text-white shadow transition-[left] duration-500 ease-out"
+          className="numline-dot absolute top-4 flex size-8 -translate-x-1/2 items-center justify-center rounded-full bg-accent text-base text-on-accent shadow transition-[left] duration-500 ease-out"
           style={{ left: `${dogLeft}%` }}
         >
           🐶

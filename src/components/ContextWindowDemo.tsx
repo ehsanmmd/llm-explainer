@@ -58,13 +58,13 @@ export function ContextWindowDemo({ lang }: { lang: Lang }) {
         {isFa ? (
           <>
             پنجره از آخرین توکن به عقب شمرده می‌شه؛ هر چی قدیمی‌تر باشه،
-            اول‌تر از پنجره بیرون می‌ره. کلمهٔ «سارا» با کادر نارنجی مشخص شده.
+            اول‌تر از پنجره بیرون می‌ره. کلمهٔ «سارا» با کادر آبی مشخص شده.
           </>
         ) : (
           <>
             The window counts backward from the latest token; the older
             something is, the sooner it falls out. The name “Sara” is marked
-            with an orange outline.
+            with a blue outline.
           </>
         )}
       </p>

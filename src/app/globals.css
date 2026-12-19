@@ -2,46 +2,48 @@
 
 :root {
   color-scheme: light;
-  --bg: #f7f3ec;
-  --surface: #fffdf9;
-  --surface-2: #f1ebe1;
-  --ink: #1c1b19;
-  --muted: #6f6a61;
-  --border: #e6dfd3;
-  --border-strong: #d6cdbe;
-  --accent: #b83a0b;
-  --accent-strong: #9a3412;
-  --accent-soft: #fde8d7;
-  --tok1: #fde2c8;
-  --tok2: #cfe8d5;
-  --tok3: #d6e4f0;
-  --tok4: #f3d9e6;
-  --tok5: #e6dcf5;
-  --tok6: #fcebb5;
-  --card-shadow: 0 1px 2px rgba(28, 27, 25, 0.04),
-    0 12px 32px -24px rgba(28, 27, 25, 0.22);
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --surface-2: #eaf0f8;
+  --ink: #0f1b2d;
+  --muted: #55657a;
+  --border: #dce5f0;
+  --border-strong: #c2d0e2;
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --accent-soft: #e3edff;
+  --on-accent: #ffffff;
+  --tok1: #dbeafe;
+  --tok2: #d3f0e4;
+  --tok3: #e0e7ff;
+  --tok4: #f2e3fb;
+  --tok5: #d5f2f8;
+  --tok6: #e3e9f2;
+  --card-shadow: 0 1px 2px rgba(15, 27, 45, 0.05),
+    0 12px 32px -24px rgba(15, 27, 45, 0.25);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #171614;
-  --surface: #211f1c;
-  --surface-2: #1c1a18;
-  --ink: #f1efe9;
-  --muted: #a8a296;
-  --border: #36332d;
-  --border-strong: #4a463d;
-  --accent: #ff7a3d;
-  --accent-strong: #fdba74;
-  --accent-soft: #3a2416;
-  --tok1: #4a3420;
-  --tok2: #28402f;
-  --tok3: #243444;
-  --tok4: #432634;
-  --tok5: #332845;
-  --tok6: #453a1c;
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25),
-    0 16px 40px -28px rgba(0, 0, 0, 0.8);
+  --bg: #0b1220;
+  --surface: #111a2b;
+  --surface-2: #0e1626;
+  --ink: #e8eefb;
+  --muted: #93a4bd;
+  --border: #1f2d44;
+  --border-strong: #2c3e5c;
+  --accent: #6aa8ff;
+  --accent-strong: #9cc4ff;
+  --accent-soft: #152744;
+  --on-accent: #071022;
+  --tok1: #1c3252;
+  --tok2: #17392f;
+  --tok3: #232f55;
+  --tok4: #33244a;
+  --tok5: #143a45;
+  --tok6: #28344a;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35),
+    0 16px 40px -28px rgba(0, 0, 0, 0.9);
 }
 
 @theme inline {
@@ -55,6 +57,7 @@
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
   --color-tok1: var(--tok1);
   --color-tok2: var(--tok2);
   --color-tok3: var(--tok3);
@@ -79,7 +82,7 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 :focus-visible {

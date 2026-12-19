@@ -62,7 +62,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
         >
           <span
             aria-hidden
-            className="flex size-7 items-center justify-center rounded-lg bg-accent text-sm font-extrabold text-white shadow-sm transition-transform group-hover:-rotate-6"
+            className="flex size-7 items-center justify-center rounded-lg bg-accent text-sm font-extrabold text-on-accent shadow-sm transition-transform group-hover:-rotate-6"
           >
             {copy.brandMark}
           </span>

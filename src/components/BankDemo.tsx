@@ -78,7 +78,7 @@ export function BankDemo({ lang }: { lang: Lang }) {
             aria-pressed={index === itemIndex}
             className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs transition-colors ${
               index === itemIndex
-                ? "border-accent bg-accent text-white"
+                ? "border-accent bg-accent text-on-accent"
                 : "border-border bg-surface-2 text-ink hover:border-accent"
             }`}
           >
@@ -216,7 +216,7 @@ export function BankDemo({ lang }: { lang: Lang }) {
                 aria-pressed={active}
                 className={`min-h-9 cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   active
-                    ? "border-accent bg-accent text-white"
+                    ? "border-accent bg-accent text-on-accent"
                     : "border-border bg-surface text-muted hover:border-accent"
                 }`}
               >

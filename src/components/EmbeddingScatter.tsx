@@ -176,7 +176,7 @@ export function EmbeddingScatter({ lang }: { lang: Lang }) {
               aria-pressed={isSelected}
               className={`min-h-9 cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors ${
                 isSelected
-                  ? "border-accent bg-accent text-white"
+                  ? "border-accent bg-accent text-on-accent"
                   : "border-border bg-surface-2 text-ink hover:border-accent"
               }`}
             >

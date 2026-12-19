@@ -9,7 +9,7 @@ export function PartDivider({ part, lang }: { part: Part; lang: Lang }) {
       className="mt-16 scroll-mt-24 rounded-2xl border border-accent/20 bg-accent-soft/50 px-5 py-5 sm:px-6 sm:py-6"
     >
       <div className="flex flex-wrap items-center gap-2.5">
-        <span className="rounded-full bg-accent px-3 py-1 text-[0.72rem] font-bold text-white">
+        <span className="rounded-full bg-accent px-3 py-1 text-[0.72rem] font-bold text-on-accent">
           {lang === "fa" ? `بخش ${part.number} از ۳` : `Part ${part.number} of 3`}
         </span>
         <span className="text-[0.74rem] font-medium text-muted">
@@ -133,7 +133,7 @@ export function Aside({
     >
       <span
         aria-hidden
-        className="absolute start-4 top-4 flex size-7 items-center justify-center rounded-full bg-accent font-serif text-base font-bold italic text-white"
+        className="absolute start-4 top-4 flex size-7 items-center justify-center rounded-full bg-accent font-serif text-base font-bold italic text-on-accent"
       >
         i
       </span>

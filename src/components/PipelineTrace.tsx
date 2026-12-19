@@ -262,7 +262,7 @@ function StepVisual({ id, lang }: { id: Step["id"]; lang: Lang }) {
               className="inline-flex items-center gap-2 rounded-lg bg-tok3 px-3 py-1.5 font-mono text-[0.85rem] font-semibold text-ink"
             >
               {token.display}
-              <span className="rounded-full bg-accent px-2 py-0.5 text-[0.65rem] font-bold text-white">
+              <span className="rounded-full bg-accent px-2 py-0.5 text-[0.65rem] font-bold text-on-accent">
                 {formatNumber(index + 1, lang)}
               </span>
             </span>
@@ -404,7 +404,7 @@ export function PipelineTrace({ lang }: { lang: Lang }) {
               }
               className={`flex size-11 cursor-pointer items-center justify-center rounded-full border text-xs font-bold transition-colors ${
                 isActive
-                  ? "border-accent bg-accent text-white"
+                  ? "border-accent bg-accent text-on-accent"
                   : isDone
                     ? "border-accent/30 bg-accent-soft text-accent"
                     : "border-border bg-surface-2 text-muted hover:border-accent"
@@ -446,7 +446,7 @@ export function PipelineTrace({ lang }: { lang: Lang }) {
               prev === steps.length - 1 ? 0 : prev + 1,
             )
           }
-          className="min-h-11 cursor-pointer rounded-full border border-accent bg-accent px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+          className="min-h-11 cursor-pointer rounded-full border border-accent bg-accent px-4 py-2 text-xs font-semibold text-on-accent transition-opacity hover:opacity-90"
         >
           {isLast
             ? isFa

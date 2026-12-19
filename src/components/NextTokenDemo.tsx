@@ -70,7 +70,7 @@ export function NextTokenDemo({ lang }: { lang: Lang }) {
               aria-pressed={chainKey === key}
               className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                 chainKey === key
-                  ? "border-accent bg-accent text-white"
+                  ? "border-accent bg-accent text-on-accent"
                   : "border-border bg-surface-2 text-ink hover:border-accent"
               }`}
             >

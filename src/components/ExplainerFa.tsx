@@ -245,7 +245,7 @@ export function ExplainerFa() {
               <div key={point.label}>
                 <span
                   style={{ insetInlineStart: point.position }}
-                  className="absolute top-4 flex size-7 -translate-x-1/2 items-center justify-center rounded-full bg-accent text-xs font-bold text-white"
+                  className="absolute top-4 flex size-7 -translate-x-1/2 items-center justify-center rounded-full bg-accent text-xs font-bold text-on-accent"
                 >
                   {point.value}
                 </span>
@@ -681,7 +681,7 @@ export function ExplainerFa() {
             </FlowStep>
             <FlowArrow />
             <div className="relative my-2 w-full max-w-xs rounded-2xl border-[1.5px] border-dashed border-accent p-3.5 pt-5">
-              <span className="absolute -top-2.5 end-3 rounded-full bg-accent px-2.5 py-0.5 text-[0.68rem] font-bold text-white">
+              <span className="absolute -top-2.5 end-3 rounded-full bg-accent px-2.5 py-0.5 text-[0.68rem] font-bold text-on-accent">
                 N بار تکرار
               </span>
               <div className="flex flex-col gap-2">

@@ -232,7 +232,7 @@ export function TrainingStepDemo({ lang }: { lang: Lang }) {
             setTargetPct(next);
             setSteps((prev) => prev + 1);
           }}
-          className="min-h-11 cursor-pointer rounded-full border border-accent bg-accent px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+          className="min-h-11 cursor-pointer rounded-full border border-accent bg-accent px-4 py-2 text-xs font-semibold text-on-accent transition-opacity hover:opacity-90"
         >
           {isFa ? "یه قدم آموزش بزن" : "Run a training step"}
         </button>

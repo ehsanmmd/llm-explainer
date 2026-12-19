@@ -76,7 +76,7 @@ export function CompareDemo({ lang }: { lang: Lang }) {
             aria-pressed={pairIndex === index}
             className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs transition-colors ${
               pairIndex === index
-                ? "border-accent bg-accent text-white"
+                ? "border-accent bg-accent text-on-accent"
                 : "border-border bg-surface-2 text-ink hover:border-accent"
             }`}
           >

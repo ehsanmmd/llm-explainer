@@ -37,7 +37,7 @@ export function AttentionDemo({ lang }: { lang: Lang }) {
               aria-pressed={selectedId === token.id}
               className={`cursor-pointer rounded-md px-1 py-0.5 font-sans text-[1.08rem] transition-colors ${
                 selectedId === token.id
-                  ? "bg-accent font-bold text-white"
+                  ? "bg-accent font-bold text-on-accent"
                   : "font-medium text-ink hover:bg-accent-soft"
               }`}
             >
@@ -51,7 +51,7 @@ export function AttentionDemo({ lang }: { lang: Lang }) {
       <p className="mt-3 text-[0.88rem] leading-loose text-muted">
         {isFa ? (
           <>
-            کلمهٔ انتخاب‌شده (نارنجی) داره «سؤال» می‌پرسه و به کلمه‌هایی که
+            کلمهٔ انتخاب‌شده (آبی) داره «سؤال» می‌پرسه و به کلمه‌هایی که
             اطلاعات مرتبط دارن توجه می‌کنه. مثلاً وقتی روی{" "}
             <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[0.85em]">
               it
@@ -64,7 +64,7 @@ export function AttentionDemo({ lang }: { lang: Lang }) {
           </>
         ) : (
           <>
-            The selected word (orange) is asking a “question” and paying
+            The selected word (blue) is asking a “question” and paying
             attention to the words that carry relevant info. For example, click
             on{" "}
             <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[0.85em]">

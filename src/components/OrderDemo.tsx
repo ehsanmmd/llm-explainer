@@ -35,7 +35,7 @@ function WordChip({
     >
       {word}
       {withPos && (
-        <span className="rounded-full bg-accent px-2 py-0.5 text-[0.68rem] font-bold text-white">
+        <span className="rounded-full bg-accent px-2 py-0.5 text-[0.68rem] font-bold text-on-accent">
           {formatNumber(position, lang)}
         </span>
       )}
@@ -103,7 +103,7 @@ function ModelInput({
             }`}
           >
             {word}
-            <span className="rounded bg-accent px-1.5 text-[0.62rem] font-bold text-white">
+            <span className="rounded bg-accent px-1.5 text-[0.62rem] font-bold text-on-accent">
               +{formatNumber(index + 1, lang)}
             </span>
           </span>
@@ -135,7 +135,7 @@ export function OrderDemo({ lang }: { lang: Lang }) {
           aria-pressed={withPos}
           className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
             withPos
-              ? "border-accent bg-accent text-white hover:opacity-90"
+              ? "border-accent bg-accent text-on-accent hover:opacity-90"
               : "border-border bg-surface-2 text-ink hover:border-accent"
           }`}
         >
