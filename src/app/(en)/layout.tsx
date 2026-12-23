@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "../globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
+import { siteUrl } from "@/lib/site";
 
 const vazirmatn = localFont({
   src: "../fonts/Vazirmatn[wght].woff2",
@@ -11,6 +12,7 @@ const vazirmatn = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "What’s a Token? | An interactive guide to how LLMs work",
   description:
     "A friendly, interactive guide to how LLMs actually work: from tokens and embeddings to attention, Transformers, training, and context windows.",
@@ -38,6 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
+    url: "/en",
     siteName: "What’s a Token?",
     title: "What’s a Token? | An interactive guide to how LLMs work",
     description:

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "../globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
+import { siteUrl } from "@/lib/site";
 
 const vazirmatn = localFont({
   src: "../fonts/Vazirmatn[wght].woff2",
@@ -11,6 +12,7 @@ const vazirmatn = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "توکن چیه؟ | راهنمای تعاملی LLM از توکن تا ترنسفورمر",
   description:
     "یک راهنمای تعاملی و فارسی برای فهمیدن اینکه LLM چطور کار می کند: از توکن و embedding تا attention، ترنسفورمر، training و context window.",
@@ -38,6 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "fa_IR",
+    url: "/",
     siteName: "توکن چیه؟",
     title: "توکن چیه؟ | راهنمای تعاملی LLM",
     description:
